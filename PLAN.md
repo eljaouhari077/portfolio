@@ -65,7 +65,7 @@ Commit and push after each step. The user looks after steps 2 to 6.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
-5. Link preview image (the app machine) and final checks. Built, not yet approved. Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. A real cheap phone and a test email are left for the user.
+5. Link preview image (the app machine) and final checks. Built, not yet approved. Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. A real cheap phone and a test email are left for the user.
 6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
 7. Launch on Cloudflare, only after the user's yes.
 

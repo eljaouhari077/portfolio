@@ -25,7 +25,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Home**, in this order:
 
-1. Intro: small photo (asked for by the user, 29 December 2026; the only copy is 100 px wide, so it stays small), name, role and "open to remote roles", email, one short headline. The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
+1. Intro: name, role and "open to remote roles", email, one short headline. No photo for now (user, 29 December 2026). The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
    - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, AI writing, Integrations, Team access, Keeping it running (AI writing moved up by the user, 29 December 2026). The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
    - Seera: one drawing and four steps.

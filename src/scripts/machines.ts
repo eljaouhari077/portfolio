@@ -4,6 +4,7 @@ const onScreen = new Set<HTMLElement>();
 const played = new Set<HTMLElement>();
 let queue: HTMLElement[] = [];
 let active: HTMLElement | undefined;
+let held = false;
 
 function stop() {
   active?.classList.remove('go');
@@ -11,8 +12,8 @@ function stop() {
 }
 
 async function start(machine: HTMLElement) {
+  if (still.matches || held) return;
   stop();
-  if (still.matches) return;
   active = machine;
   played.add(machine);
   machine.classList.add('go');
@@ -24,8 +25,16 @@ async function start(machine: HTMLElement) {
 }
 
 function next() {
+  if (held) return;
   const machine = queue.shift();
   if (machine) start(machine);
+}
+
+// Keeps every drawing still while something else on the page moves.
+export function hold(on: boolean) {
+  held = on;
+  if (held) stop();
+  else if (!active) next();
 }
 
 const observer = new IntersectionObserver(

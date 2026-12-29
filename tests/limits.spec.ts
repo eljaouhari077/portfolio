@@ -14,12 +14,14 @@ test('home page loads under 500 KB and each machine stays under 60 KB', async ({
   expect(Math.max(...sizes)).toBeLessThan(60_000);
 });
 
-for (const width of [320, 390, 768, 1440]) {
-  test(`nothing sticks out sideways at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto('/');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-  });
+for (const path of ['/', '/hypefury/publishing']) {
+  for (const width of [320, 390, 768, 1440]) {
+    test(`nothing sticks out sideways on ${path} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    });
+  }
 }
 
 test('the only contact details in the built site are the public ones', () => {

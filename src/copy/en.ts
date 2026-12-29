@@ -3,10 +3,11 @@ export const home = {
   description:
     'Senior full-stack engineer in Agadir, Morocco. Open to remote senior full-stack roles, and available for freelance projects.',
   name: 'El Mahdi El Jaouhari',
-  role: 'Senior full-stack engineer, open to remote roles',
+  role: 'Senior full-stack engineer with 7+ years of experience, open to remote roles',
   headline: 'I build web products and keep them running.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',
   projects: 'Projects',
+  partLink: 'See how it works',
   ai: {
     title: 'How I work with AI',
     intro: 'AI helps write the code. I make the decisions and check what could hurt a customer.',
@@ -58,4 +59,10 @@ export const home = {
     text: 'The link may be old, or the address may have a typo.',
     link: 'Go to the home page',
   },
+};
+
+export const part = {
+  back: 'Back to all parts',
+  steps: 'How it worked',
+  hard: 'The hard part',
 };

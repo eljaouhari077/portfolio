@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = Pick<CollectionEntry<'parts'>['data']['hard'], 'orders' | 'fails'>;
+const { orders, fails } = Astro.props;
+---
+
+<div class="mt-12 grid gap-12 sm:mt-16">
+  {
+    orders.map((order) => ({ ...order, failsAt: order.steps.indexOf(order.failsAt) })).map((order) => (
+      <div class="grid gap-x-10 gap-y-4 md:grid-cols-[7rem_1fr]">
+        <h3 class="text-[clamp(24px,3vw,32px)] md:pt-4">{order.label}</h3>
+        <div>
+          <ol class="order">
+            {order.steps.map((step, i) => (
+              <li class:list={[i === order.failsAt && 'fails', i > order.failsAt && 'missed']}>
+                {step}
+                {i === order.failsAt && <strong>{fails}</strong>}
+              </li>
+            ))}
+          </ol>
+          <p class="mt-5 max-w-[34em] text-lg">{order.result}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>

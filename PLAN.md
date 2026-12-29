@@ -25,7 +25,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Home**, in this order:
 
-1. Intro: name, role and "open to remote roles", email, one short headline. The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
+1. Intro: name, role and "open to remote roles", email, one short headline. The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
    - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, Integrations, Team access, AI writing, Keeping it running. The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
    - Seera: one drawing and four steps.
@@ -57,9 +57,9 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
-2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`, waiting for the user's review.
-3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page.
-4. The other six part pages.
+2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
+3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page. Built, waiting for the user's review.
+4. The other six part pages, with a link from each page to the next.
 5. French, once all the English is approved.
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.

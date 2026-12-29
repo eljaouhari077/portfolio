@@ -129,3 +129,70 @@
   color: inherit;
   box-decoration-break: clone;
 }
+
+/* The post that travels down the steps when the visitor makes something fail. */
+.steps .marker {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  z-index: 2;
+  padding: 0;
+  opacity: 0;
+}
+.steps .marker::before,
+.steps li:has(+ .marker)::after {
+  content: none;
+}
+.steps:has(.marker) li::before {
+  background: white;
+}
+.marker .sheet {
+  top: 5px;
+  left: 0;
+  opacity: 1;
+}
+.steps [aria-current] h3 {
+  text-decoration: underline var(--color-accent) 4px;
+  text-underline-offset: 5px;
+}
+.steps [data-failed] h3 {
+  text-decoration: line-through 3px;
+}
+
+/* The same three steps in two orders. What comes after the failure never happened. */
+.order {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 3vw, 36px);
+  max-width: 760px;
+}
+.order li {
+  position: relative;
+  min-height: 5.5rem;
+  padding: 0.8rem clamp(0.5rem, 1.6vw, 1.1rem);
+  border: 3px solid;
+  border-radius: 8px;
+  font-size: clamp(15px, 2vw, 19px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.order li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 3px);
+  width: clamp(12px, 3vw, 36px);
+  height: 3px;
+  background: var(--color-ink);
+}
+.order .fails {
+  background: var(--color-accent);
+}
+.order strong {
+  display: block;
+  font-weight: 900;
+}
+.order .missed {
+  border-style: dashed;
+  color: var(--color-quiet);
+}

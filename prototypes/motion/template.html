@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>
+*{box-sizing:border-box}html,body{margin:0}
+.m{background:#fff;color:#111;border-radius:var(--radius,12px);padding:16px;font-family:var(--font-sans,system-ui,sans-serif)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font-family:inherit;font-weight:700;font-size:15px;line-height:1;padding:12px 16px;min-height:44px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer}
+button.p{background:#ff9100}button:focus-visible,.cap:focus-visible{outline:3px solid #1c5cff;outline-offset:2px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,52%) minmax(0,1fr);column-gap:18px}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.l{transition:transform .9s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.axis{stroke:#111;stroke-width:3;stroke-dasharray:9 7;transition:opacity .5s}
+.closed .axis{opacity:0}
+.caps{position:relative}
+.cap{position:absolute;left:0;right:0;background:none;border:0;padding:4px 0;min-height:0;text-align:left;line-height:1.25;transform:translateY(-50%);transition:opacity .4s .25s;border-radius:4px}
+.cap b{display:block;font-size:clamp(16px,3.2vw,21px);letter-spacing:-.02em}.cap span{font-weight:400;font-size:14.5px;line-height:1.35;display:block}
+.closed .cap{opacity:0;pointer-events:none;transition-delay:0s}
+.cap[aria-pressed=true] b{text-decoration:underline;text-decoration-color:#ff9100;text-decoration-thickness:4px;text-underline-offset:4px}
+.say{margin:12px 0 0;font-size:16px;line-height:1.4;min-height:2.8em}
+@media(max-width:560px){.cap span{display:none}}
+@keyframes bell{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+.ring{animation:bell .28s 4}
+#bell{transform-origin:129px 58px;transform-box:view-box}
+#arm{transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-origin:110px 30px;transform-box:view-box}
+.up #arm{transform:rotate(-13deg)}
+@media(prefers-reduced-motion:reduce){.l,#arm,.cap,.axis{transition:none}.ring{animation:none}}
+</style></head><body><div class="m">
+<div class="bar"><button class="p" id="fail">Make a post fail</button><button id="open" aria-expanded="false">Take it apart</button></div>
+<div class="stage closed" id="s"><svg viewBox="0 0 440 850" role="img" aria-label="A machine with six layers: interface, publishing, billing, data, releases and production">
+<line class="axis" x1="242" y1="190" x2="242" y2="770"/>
+<g class="l" data-i="0"><image href="{{interface}}" width="440" height="200"/></g>
+<g class="l" data-i="1"><image href="{{publishing}}" width="440" height="170"/><path d="M80 27Q112 6 146 27" fill="none" stroke="#111" stroke-width="13"/><path d="M78 29Q112 8 148 29" fill="none" stroke="#fff" stroke-width="7"/><image id="card" href="{{card}}" width="57" height="49" x="84" y="3"/></g>
+<g class="l" data-i="2"><image href="{{billing}}" width="440" height="98"/></g>
+<g class="l" data-i="3"><image href="{{data}}" width="440" height="118"/></g>
+<g class="l" data-i="4"><image id="slip" href="{{slip}}" width="94" height="42" x="173" y="43"/><image href="{{releases}}" width="440" height="86" style="mix-blend-mode:multiply"/><path d="M336 13V44" stroke="#111" stroke-width="4"/><image id="arm" href="{{arm}}" width="215" height="30" x="120" y="14" style="mix-blend-mode:multiply"/></g>
+<g class="l" data-i="5"><image href="{{production}}" width="440" height="118"/><path d="M84 33H176" stroke="#111" stroke-width="4"/><image id="bell" href="{{bell}}" width="78" height="58" x="90" y="4"/></g>
+</svg><div class="caps" id="c"></div></div>
+<p class="say" id="say" aria-live="polite"></p></div>
+<script>
+const T=[["Interface","Scheduling, drafts, and one workspace for posts, messages and mentions."],["Publishing","Queues, workers and retries for 6 social networks."],["Billing","Built the first Paddle backend. Stripe customers move over gradually."],["Data","PostgreSQL schemas and migrations. Post search with Elasticsearch."],["Releases","Set up the first release pipeline. Failed tests stop a release."],["Production","Trace failures from logs to code, then repair customer data."]];
+const open=[0,196,352,456,592,712],shut=[60,218,356,438,540,606],mid=[100,100,50,60,45,65];
+const $=i=>document.getElementById(i),s=$('s'),L=[...document.querySelectorAll('.l')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let isOpen=false,busy=false;
+T.forEach(([h,t],i)=>{const b=document.createElement('button');b.className='cap';b.innerHTML='<b>'+h+'</b><span>'+t+'</span>';b.style.top=(open[i]+mid[i])/850*100+'%';b.setAttribute('aria-pressed','false');b.onclick=()=>pick(i);$('c').append(b);L[i].onclick=()=>{set(true);pick(i)}});
+function pick(i){[...$('c').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('say').textContent=T[i][0]+': '+T[i][1];act(i)}
+function set(o){isOpen=o;s.classList.toggle('closed',!o);L.forEach((g,i)=>g.style.transform='translateY('+(o?open:shut)[i]+'px)');$('open').textContent=o?'Put it together':'Take it apart';$('open').setAttribute('aria-expanded',o);[...$('c').children].forEach(b=>b.tabIndex=o?0:-1)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),an=(e,k,o)=>still?Promise.resolve():e.animate(k,{easing:'ease-in-out',...o}).finished;
+const loop=[[0,0],[-34,14],[-72,46],[-84,84],[-52,100],[0,60],[60,46],[90,30],[60,4],[0,0]].map(([x,y])=>({transform:`translate(${x}px,${y}px)`}));
+const retry=n=>an($('card'),loop,{duration:1500,iterations:n,easing:'linear'});
+async function gate(){s.classList.add('up');await wait(450);await an($('slip'),[{transform:'translateX(0)'},{transform:'translateX(130px)',opacity:0,offset:.6},{transform:'translateX(-110px)',opacity:0,offset:.61},{transform:'translateX(0)',opacity:1}],{duration:1300});s.classList.remove('up')}
+function ring(){const b=$('bell');b.classList.remove('ring');b.getBoundingClientRect();b.classList.add('ring')}
+function act(i){if(busy)return;if(i==1)retry(1);if(i==4)gate();if(i==5)ring()}
+$('open').onclick=()=>{set(!isOpen);$('say').textContent=isOpen?'Tap a part to see what it does.':''};
+$('fail').onclick=async()=>{if(busy)return;busy=true;set(true);$('say').textContent='One network did not accept the post. The alert rings.';ring();await wait(1400);$('say').textContent='The post goes back into the queue and is tried again.';await retry(2);$('say').textContent='Sent. The other posts did not have to wait.';busy=false};
+L.slice().reverse().forEach(g=>g.parentNode.append(g));set(false);setTimeout(()=>{if(!isOpen&&!busy){set(true);$('say').textContent='Tap a part to see what it does.'}},900);
+</script></body></html>

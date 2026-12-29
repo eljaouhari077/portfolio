@@ -1,0 +1,414 @@
+{
+ "parts": [
+  {
+   "id": "publishing",
+   "t": "Publishing",
+   "s": "Thousands of posts a day, to 6 networks.",
+   "steps": [
+    [
+     "Schedule",
+     "The user picks a time for the post."
+    ],
+    [
+     "Find",
+     "Every minute, a job looks for posts that are due."
+    ],
+    [
+     "Queue",
+     "Each network has its own queue and its own worker."
+    ],
+    [
+     "Publish",
+     "The worker sends the post and saves the ID it gets back. Threads go out one post at a time."
+    ],
+    [
+     "Retry",
+     "Temporary errors are tried again. If the post itself is the problem, it stops and the user sees why."
+    ]
+   ],
+   "hard": "A network can accept a post and still answer with an error. For text posts, the system checked the user's latest posts before trying again.",
+   "choice": "The queue lives inside PostgreSQL instead of Redis. The load was low, and it meant one less service to run. The cost: if the database goes down, the queue does too.",
+   "mine": "I suggested the queue and built the first version. Teammates extended it.",
+   "tech": "TypeScript, Node.js and PostgreSQL.",
+   "sim": [
+    "Make a network fail",
+    [
+     0,
+     1,
+     2,
+     "3!",
+     4,
+     3
+    ],
+    [
+     "The network did not answer. The post goes back.",
+     "Only this post is tried again. This time it is sent."
+    ]
+   ]
+  },
+  {
+   "id": "integrations",
+   "t": "Integrations",
+   "s": "Six networks, each with its own rules.",
+   "steps": [
+    [
+     "Log in",
+     "Users connect X, LinkedIn, Threads, Bluesky, Instagram and TikTok."
+    ],
+    [
+     "Stay connected",
+     "Logins renew by themselves. If one is about to expire for good, the user gets an email."
+    ],
+    [
+     "Import",
+     "Past posts are brought in when the user first joins."
+    ],
+    [
+     "Upload",
+     "Large files go straight from the browser to storage, in parts. An interrupted upload continues where it stopped."
+    ],
+    [
+     "Publish",
+     "Each network gets the post in the format it accepts."
+    ]
+   ],
+   "hard": "The Threads API was only a few months old, and our login library did not support it. I added it myself with a small patch.",
+   "choice": "We patched the library instead of copying the whole project. The cost: the patch has to be checked at every update.",
+   "mine": "I built most of the logins and the first publishers. TikTok was mine from login to publishing. A teammate built the Instagram login.",
+   "tech": "TypeScript, OAuth and AWS S3.",
+   "sim": [
+    "Let a login run out",
+    [
+     0,
+     "1!",
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     "The login is about to expire. The user gets an email.",
+     "The user connects again, and posts keep going out."
+    ]
+   ]
+  },
+  {
+   "id": "billing",
+   "t": "Billing",
+   "s": "Stripe and Paddle, for 10,000+ subscriptions.",
+   "steps": [
+    [
+     "Choose",
+     "The customer picks a plan."
+    ],
+    [
+     "Pay",
+     "Payment happens in the Stripe or Paddle checkout. Card details never reach our servers."
+    ],
+    [
+     "Confirm",
+     "The provider sends a signed message. Without a valid signature, it is refused."
+    ],
+    [
+     "Update",
+     "The new plan is saved, and the page updates within a few seconds."
+    ]
+   ],
+   "hard": "Payment messages can arrive twice or in the wrong order. Each one saves the latest state, and older ones are ignored.",
+   "choice": "We added Paddle because it handles sales tax. New and returning customers went there, and active Stripe customers stayed. The cost: a bigger fee, and two systems side by side.",
+   "mine": "I built the first Stripe version and the first Paddle backend. Teammates extended both and built most of the later screens.",
+   "tech": "Stripe, then Paddle with Express and PostgreSQL.",
+   "sim": [
+    "Send the payment message twice",
+    [
+     0,
+     1,
+     2,
+     3,
+     "2!",
+     3
+    ],
+    [
+     "The same message arrives again.",
+     "The plan is already saved, so nothing changes."
+    ]
+   ]
+  },
+  {
+   "id": "production",
+   "t": "Production",
+   "s": "Find it, stop it, fix it, tell the customer.",
+   "steps": [
+    [
+     "Notice",
+     "Sentry shows an error when it happens, with what the user did just before."
+    ],
+    [
+     "Stop",
+     "If a release caused it, roll back first."
+    ],
+    [
+     "Trace",
+     "Start from the user and follow the logs to the step that failed."
+    ],
+    [
+     "Reproduce",
+     "Copy the post to a test account and make it fail the same way."
+    ],
+    [
+     "Fix",
+     "Fix it, add a test, release, then tell the customer."
+    ]
+   ],
+   "hard": "Users often found errors before we did, and some never told us. That is why I added Sentry.",
+   "choice": "Failed tests stop a release. Staging updates by itself, but a person starts every production release.",
+   "mine": "I was on call. I set up the first release pipeline, the end-to-end tests and Sentry.",
+   "tech": "Sentry, Playwright, GitHub Actions and Google Cloud.",
+   "sim": [
+    "Release a bug",
+    [
+     "0!",
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     "Sentry shows the error. The release is rolled back first.",
+     "The cause is fixed, a test is added, and the customer is told."
+    ]
+   ]
+  },
+  {
+   "id": "ai",
+   "t": "AI writing",
+   "s": "New drafts that sound like the user.",
+   "steps": [
+    [
+     "Import",
+     "The user's past posts are saved when they join."
+    ],
+    [
+     "Index",
+     "Each post is turned into numbers that describe its meaning, stored in PostgreSQL."
+    ],
+    [
+     "Find",
+     "For a new idea, the system finds the closest past posts. This is RAG."
+    ],
+    [
+     "Write",
+     "GPT, Claude or Gemini gets those posts as examples, with the topic, the tone and what to avoid."
+    ],
+    [
+     "Choose",
+     "The user gets several versions and picks, edits or schedules one."
+    ]
+   ],
+   "hard": "The prompt. The model ignored the length, went off topic or sounded like AI. It took many rounds to get right.",
+   "choice": "Code checks the length, and we judged the quality by hand. Today I would add automatic quality tests.",
+   "mine": "I built this version.",
+   "tech": "PostgreSQL with pgvector, and GPT, Claude or Gemini."
+  },
+  {
+   "id": "access",
+   "t": "Team access",
+   "s": "Who can draft, approve and edit.",
+   "steps": [
+    [
+     "Invite",
+     "The owner adds a manager or a ghostwriter."
+    ],
+    [
+     "Draft",
+     "A ghostwriter can only prepare posts."
+    ],
+    [
+     "Decide",
+     "The owner accepts, rejects or asks for changes."
+    ],
+    [
+     "Lock",
+     "Once a draft is accepted, the writer can no longer edit it."
+    ]
+   ],
+   "hard": "Hiding a button protects nothing. A request made by hand has to be refused too, so the real check runs away from the screen.",
+   "choice": "In the second product, permission checks live in our own server code. The cost: every new endpoint has to remember its check.",
+   "mine": "I built the drafting and approval flow. In a code review, I also caught that a user could edit a post in someone else's workspace.",
+   "tech": "Firestore rules in the first product, server code in the second.",
+   "sim": [
+    "Let the ghostwriter approve",
+    [
+     0,
+     1,
+     "2!"
+    ],
+    [
+     "Refused. Only the owner can accept a draft.",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "app",
+   "t": "The app",
+   "s": "Plan posts, reply and see results.",
+   "steps": [
+    [
+     "Plan",
+     "Users write posts, save drafts and place them on a calendar."
+    ],
+    [
+     "Reply",
+     "One inbox brings tweets, messages and mentions together."
+    ],
+    [
+     "Measure",
+     "Each post's numbers are saved once a day for its first week, so users can see it grow."
+    ],
+    [
+     "Stay in sync",
+     "When a post is scheduled, moved or published, open pages update by themselves."
+    ]
+   ],
+   "hard": "The first product had live updates built in. The second runs on PostgreSQL, so I had to add them. The server only says that something changed, and the page then fetches the new data.",
+   "choice": "Analytics are stored in Elasticsearch, which is made for adding up numbers and searching text. The cost: a second system to run. We also stopped counting after a week, so a post that took off later was missed.",
+   "mine": "I built the inbox and set up the live updates in the second product. I also worked on the editor, the calendar and the analytics.",
+   "tech": "Vue 2 and Firebase, then Vue 3, Nuxt 3, Supabase Realtime and Elasticsearch."
+  }
+ ],
+ "ai": [
+  [
+   "question",
+   "Question the plan",
+   "Me and AI",
+   "Before any code, an AI interviews me about the plan and looks for weak points. I make the decisions, and we write them down so nobody has to argue them again."
+  ],
+  [
+   "specify",
+   "Write the spec",
+   "Me and AI",
+   "The spec says what the feature must do, using the same words as the rest of the project. Everything later is checked against it."
+  ],
+  [
+   "split",
+   "Split and build",
+   "AI",
+   "The work is cut into small tickets. An agent builds one ticket at a time and writes its tests, so each change stays easy to read."
+  ],
+  [
+   "review",
+   "Test and review",
+   "AI",
+   "Playwright runs the same checks every time. Another agent opens the app and tries unusual cases. Then different models review the code against the spec."
+  ],
+  [
+   "check",
+   "Check the risky parts",
+   "Me",
+   "I check retries, payments, permissions and private data by hand. When the same mistake comes back, I turn it into an automatic check."
+  ]
+ ],
+ "tools": [
+  [
+   "PostgreSQL",
+   [
+    "publishing",
+    "billing",
+    "ai",
+    "access"
+   ],
+   "It holds the posts, the queues, the plans and the past posts the AI searches."
+  ],
+  [
+   "Node.js",
+   [
+    "publishing",
+    "integrations",
+    "billing"
+   ],
+   "It runs the workers that publish, and the first Paddle backend."
+  ],
+  [
+   "TypeScript",
+   [
+    "publishing",
+    "integrations"
+   ],
+   "The publishing system and its links to six networks are written in it."
+  ],
+  [
+   "Vue and Nuxt",
+   [
+    "app"
+   ],
+   "Vue 2 in the first product, then Vue 3 and Nuxt 3 in the second."
+  ],
+  [
+   "React and Next.js",
+   [
+    "seera"
+   ],
+   "The whole resume editor, with its live preview."
+  ],
+  [
+   "RAG",
+   [
+    "ai"
+   ],
+   "It finds the user's closest past posts before the AI writes."
+  ],
+  [
+   "Stripe and Paddle",
+   [
+    "billing"
+   ],
+   "Two payment providers, running side by side."
+  ],
+  [
+   "Elasticsearch",
+   [
+    "app"
+   ],
+   "It stores each post's daily numbers and searches the text."
+  ],
+  [
+   "Firebase",
+   [
+    "access",
+    "app",
+    "production"
+   ],
+   "The first product ran on it: data, live updates and access rules."
+  ],
+  [
+   "AWS S3",
+   [
+    "integrations"
+   ],
+   "Large files go there straight from the browser."
+  ],
+  [
+   "Playwright",
+   [
+    "production"
+   ],
+   "It clicks through the app and catches what a change broke."
+  ],
+  [
+   "Sentry",
+   [
+    "production"
+   ],
+   "It shows an error with what the user did just before."
+  ],
+  [
+   "GitHub Actions",
+   [
+    "production"
+   ],
+   "It runs the tests and stops a release if one fails."
+  ]
+ ]
+}

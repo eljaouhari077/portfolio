@@ -1,0 +1,9 @@
+__pycache__/
+node_modules/
+dist/
+.astro/
+.env*
+
+# Captures of other people's sites: large, and only needed locally
+research/**/*.png
+research/**/*.html

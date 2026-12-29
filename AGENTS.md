@@ -4,14 +4,14 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 ## Where things stand (29 December 2026)
 
-- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Step 3 (the Publishing story, opening in place on the home page) is built and waits for the user's review. Next: step 4.
+- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and wait for the user's review. Next: step 5, French, once the English is approved.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
 
 ## The site
 
 - Text: `src/copy/en.ts` and `src/content/projects/en/*.md` (`draft: true` hides a project). Contact links: `src/site.ts`.
-- Stories: one file per part in `src/content/stories/en/`, named after the part's drawing. The button appears once the file exists. `src/scripts/stories.ts` opens them, `src/scripts/break.ts` runs the break button.
+- Stories: one file per part in `src/content/stories/en/`, named after the part's drawing. The button appears once the file exists. `break` and `hard.compare` are optional. `src/scripts/stories.ts` opens them, `src/scripts/break.ts` runs the break button.
 - `npm run dev`, `npm run check` (types), `npm test` (builds, then runs Playwright on the built site).
 - `src/scripts/machines.ts` runs the drawings: one at a time, only on screen. A moving piece needs a CSS animation under `.go` in `src/styles/drawings.css`.
 

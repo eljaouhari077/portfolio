@@ -32,6 +32,12 @@ test('the address of an open story opens it again', async ({ page }) => {
   await expect(part(page).getByRole('heading', { name: 'Publishing' })).toBeInViewport({ ratio: 1 });
 });
 
+test('no two things on the page share an address', async ({ page }) => {
+  await page.goto('/');
+  const ids = await page.locator('[id]').evaluateAll((all) => all.map((e) => e.id));
+  expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+});
+
 test('making a network fail shows the failure, the check, then the post going out', async ({ page }) => {
   await page.goto('/#publishing');
   const step = story(page).locator('[aria-current=step]');
@@ -70,19 +76,65 @@ test('a visitor who scrolls away finds the result, and nothing keeps running', a
   await expect(says(page)).toContainText('This time it works', { timeout: 1000 });
 });
 
-test('on a phone, the step that fails is on screen when it fails', async ({ page }) => {
+const breaks = [
+  { id: 'publishing', button: 'Make a network fail', last: 'This time it works' },
+  { id: 'billing', button: 'Send the payment message twice', last: 'nothing changes' },
+  { id: 'integrations', button: 'Let a login run out', last: 'posts keep going out' },
+  { id: 'access', button: 'Let the ghostwriter approve', last: 'no longer edit' },
+  { id: 'production', button: 'Release a bug', last: 'customer is told' },
+];
+for (const { id, button, last } of breaks) {
+  test(`on a phone, each message of ${id} is on screen with the step it is about`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(`/#${id}`);
+    const open = page.locator(`#${id}-story`);
+    const message = open.locator('[aria-live]');
+    let text = await message.innerText();
+    await open.getByRole('button', { name: button }).click();
+    while (!text.includes(last)) {
+      await expect(message).not.toHaveText(text);
+      text = await message.innerText();
+      await expect(async () => {
+        await expect(message).toBeInViewport({ ratio: 1, timeout: 100 });
+        const step = (await open.locator('[aria-current=step] h4').boundingBox())!;
+        const bar = (await open.locator('.break-bar').boundingBox())!;
+        expect(step.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+        expect(step.y + step.height).toBeLessThanOrEqual(664);
+      }).toPass({ timeout: 1500 });
+    }
+  });
+}
+
+test('a visitor who scrolls during a simulation is not pulled back', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/#publishing');
   await fail(page).click();
   await expect(says(page)).toContainText('no clear answer');
-  await expect(story(page).getByRole('heading', { name: 'Publish', exact: true })).toBeInViewport({ ratio: 1 });
-  await expect(says(page)).toBeInViewport({ ratio: 1 });
+  await page.mouse.move(200, 500);
+  await page.mouse.wheel(0, -250);
+  await page.waitForTimeout(400);
+  const top = await page.evaluate(() => scrollY);
+  await expect(says(page)).toContainText('This time it works', { timeout: 10_000 });
+  expect(await page.evaluate(() => scrollY)).toBe(top);
+});
+
+test('opening a second story closes the first and keeps the pressed button in place', async ({ page }) => {
+  await page.goto('/#billing');
+  const button = part(page).locator('.story-button');
+  await button.scrollIntoViewIfNeeded();
+  const before = (await button.boundingBox())!.y;
+  await button.click();
+  await expect(story(page)).toBeVisible();
+  await expect(page.locator('#billing-story')).toBeHidden();
+  expect(Math.abs((await button.boundingBox())!.y - before)).toBeLessThan(2);
+  expect(new URL(page.url()).hash).toBe('#publishing');
 });
 
 test('a story closed halfway shows the post at its last step when opened again', async ({ page }) => {
   await page.goto('/#publishing');
   await fail(page).click();
   await part(page).getByRole('button', { name: 'Close' }).first().click();
+  await expect(story(page)).toBeHidden();
   await part(page).getByRole('button', { name: 'See how it works' }).click();
   await expect(says(page)).toContainText('This time it works');
   const top = async (selector: string) => (await story(page).locator(selector).boundingBox())!.y;

@@ -26,16 +26,17 @@ break:
       say: "Only this post is sent again. This time it works."
 hard:
   text: "Twitter threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent it again. The fix, in April 2025, was a new order."
-  orders:
-    - label: Before
-      steps: ["Send the post", "Save its ID", "Remove the job"]
-      failsAt: Save its ID
-      result: "The job was still in the queue, so the post went out again."
-    - label: After
-      steps: ["Send the post", "Remove the job", "Save its ID"]
-      failsAt: Save its ID
-      result: "The job was gone, so nothing was sent again. The cost: the thread could stop partway."
-  failLabel: fails here
+  compare:
+    failLabel: fails here
+    orders:
+      - label: Before
+        steps: ["Send the post", "Save its ID", "Remove the job"]
+        failsAt: Save its ID
+        result: "The job was still in the queue, so the post went out again."
+      - label: After
+        steps: ["Send the post", "Remove the job", "Save its ID"]
+        failsAt: Save its ID
+        result: "The job was gone, so nothing was sent again. The cost: the thread could stop partway."
 notes:
   - title: The choice
     text: "The queue lived inside PostgreSQL, not Redis. One less service to run, but if the database went down, so did the queue."

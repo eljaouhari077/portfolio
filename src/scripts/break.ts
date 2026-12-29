@@ -22,6 +22,7 @@ function setUp(section: HTMLElement) {
   const path: Stop[] = JSON.parse(section.dataset.path!);
   let run = 0;
   let running = false;
+  let following = false;
   const place = (stop: Stop) => `translateY(${steps[stop.step].offsetTop}px)`;
 
   function show(stop: Stop) {
@@ -31,6 +32,16 @@ function setUp(section: HTMLElement) {
       else step.removeAttribute('aria-current');
     }
     if (stop.say) says.textContent = stop.say;
+  }
+
+  // On a phone, the later steps are below the screen.
+  function follow(stop: Stop) {
+    if (following) steps[stop.step].scrollIntoView({ block: 'nearest' });
+  }
+
+  // A visitor who scrolls keeps control of the page.
+  for (const event of ['wheel', 'touchmove', 'keydown']) {
+    addEventListener(event, () => (following = false), { passive: true });
   }
 
   function move(from: Stop | undefined, to: Stop) {
@@ -69,10 +80,10 @@ function setUp(section: HTMLElement) {
     watcher.observe(section);
     hold(section, true);
     says.textContent = hint;
-    // On a phone, the step that fails is below the button.
-    list.scrollIntoView({ block: 'nearest' });
+    following = true;
     for (const [i, stop] of path.entries()) {
       move(path[i - 1], stop);
+      follow(stop);
       if (i > 0) await wait(MOVE);
       if (id !== run) return;
       show(stop);

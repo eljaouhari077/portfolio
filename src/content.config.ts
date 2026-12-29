@@ -27,22 +27,29 @@ const stories = defineCollection({
   schema: z
     .object({
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
-      break: z.object({
-        button: z.string(),
-        hint: z.string(),
-        path: z.array(z.object({ at: z.string(), fails: z.boolean().default(false), say: z.string().optional() })),
-      }),
+      // Without it, the story only explains: nothing in it can fail.
+      break: z
+        .object({
+          button: z.string(),
+          hint: z.string(),
+          path: z.array(z.object({ at: z.string(), fails: z.boolean().default(false), say: z.string().optional() })),
+        })
+        .optional(),
       hard: z.object({
         text: z.string(),
-        failLabel: z.string(),
-        orders: z.array(z.object({ label: z.string(), steps: z.array(z.string()), failsAt: z.string(), result: z.string() })),
+        compare: z
+          .object({
+            failLabel: z.string(),
+            orders: z.array(z.object({ label: z.string(), steps: z.array(z.string()), failsAt: z.string(), result: z.string() })),
+          })
+          .optional(),
       }),
       notes: z.array(z.object({ title: z.string(), text: z.string() })),
     })
-    .refine(({ steps, break: { path } }) => path.every((stop) => steps.some((step) => step.title === stop.at)), {
+    .refine(({ steps, break: scenario }) => !scenario || scenario.path.every((stop) => steps.some((step) => step.title === stop.at)), {
       message: 'Every "at" in break.path must be the title of a step',
     })
-    .refine(({ hard }) => hard.orders.every((order) => order.steps.includes(order.failsAt)), {
+    .refine(({ hard }) => !hard.compare || hard.compare.orders.every((order) => order.steps.includes(order.failsAt)), {
       message: 'Every "failsAt" must be one of the steps in its order',
     }),
 });

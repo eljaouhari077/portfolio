@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { story as copy } from '../copy/en';
 import BreakIt from './BreakIt.astro';
 import Orders from './Orders.astro';
+import Steps from './Steps.astro';
 
 interface Props {
   part: string;
@@ -12,10 +13,14 @@ const { part, story } = Astro.props;
 ---
 
 <section class="story mt-4 mb-8 border-y-3 py-8 sm:mt-8 sm:py-12" id={`${part}-story`} aria-labelledby={`${part}-title`} hidden>
-  <BreakIt steps={story.steps} scenario={story.break} />
-  <h4 class="mt-6 text-[clamp(28px,4vw,40px)] sm:mt-10">{copy.hard}</h4>
-  <p class="mt-4 max-w-[32em] text-lg">{story.hard.text}</p>
-  <Orders orders={story.hard.orders} failLabel={story.hard.failLabel} />
+  <div class:list={[!story.break && 'grid gap-x-16 md:grid-cols-2']}>
+    {story.break ? <BreakIt steps={story.steps} scenario={story.break} /> : <Steps steps={story.steps} />}
+    <div class:list={['mt-6 sm:mt-10', !story.break && 'md:sticky md:top-32 md:mt-0 md:self-start']}>
+      <h4 class="text-[clamp(28px,4vw,40px)]">{copy.hard}</h4>
+      <p class="mt-4 max-w-[32em] text-lg">{story.hard.text}</p>
+      {story.hard.compare && <Orders {...story.hard.compare} />}
+    </div>
+  </div>
   <dl class="mt-12 grid max-w-[44em] gap-3">
     {
       story.notes.map((note) => (

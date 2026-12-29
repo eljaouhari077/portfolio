@@ -1,6 +1,6 @@
 # Portfolio plan
 
-Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Nothing is online.
+Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and wait for the user's review. Nothing is online.
 
 Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style and motion.
 
@@ -36,7 +36,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
 - "See how it works" opens the story under its part and becomes "Close". One story is open at a time. It unrolls in about half a second (asked for by the user, 29 December 2026).
-- Short: the steps with a break button, the hard part, then the choice and the tools in one line each.
+- Short: the steps with a break button (none in AI writing and The app), the hard part, then the choice and the tools in one line each.
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.
 
@@ -64,7 +64,7 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 1. Save the plan. Done.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built, waiting for the user's review.
-4. The other six stories.
+4. The other six stories. Built, waiting for the user's review.
 5. French, once all the English is approved.
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.
@@ -97,7 +97,7 @@ The user says the contract does not stop them talking about the work, including 
 
 ## What visitors can break
 
-Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
+Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The app just run. The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
 
 ## Limits, so it never gets heavy
 

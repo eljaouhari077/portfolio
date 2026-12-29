@@ -1,10 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Steps from './Steps.astro';
 
 type Data = CollectionEntry<'stories'>['data'];
 interface Props {
   steps: Data['steps'];
-  scenario: Data['break'];
+  scenario: NonNullable<Data['break']>;
 }
 const { steps, scenario } = Astro.props;
 const path = scenario.path.map(({ at, ...stop }) => ({ ...stop, step: steps.findIndex((s) => s.title === at) }));
@@ -17,17 +18,9 @@ const path = scenario.path.map(({ at, ...stop }) => ({ ...stop, step: steps.find
       {scenario.hint}
     </p>
   </div>
-  <ol class="steps relative mt-3 scroll-mt-56 md:mt-0 md:scroll-mt-24">
-    {
-      steps.map((step) => (
-        <li>
-          <h4 class="text-[clamp(22px,3vw,32px)]">{step.title}</h4>
-          <p class="mt-1.5 max-w-[30em]">{step.text}</p>
-        </li>
-      ))
-    }
+  <Steps steps={steps} class="relative mt-3 md:mt-0 [&>li]:scroll-mt-60 md:[&>li]:scroll-mt-24">
     <li class="marker" role="presentation" aria-hidden="true"><i class="sheet"></i></li>
-  </ol>
+  </Steps>
 </div>
 <noscript>
   <style>

@@ -5,9 +5,7 @@ export const home = {
   name: 'El Mahdi El Jaouhari',
   role: 'Senior full-stack engineer',
   headline: 'I build web products from the database to the screen, and keep them running.',
-  intro: 'At Hypefury, that meant publishing, billing, AI writing, team access and the app itself.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',
-  aiLine: 'I use AI to help write code, and I check the risky parts by hand.',
   aiLink: 'See how I work with AI',
   projects: 'Projects',
   ai: {

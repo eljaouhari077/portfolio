@@ -20,16 +20,10 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
   <main>
     <section class="wrap pt-14 sm:pt-20">
       <h1 class="max-w-[13.5em] text-[clamp(38px,7vw,82px)]">{home.headline}</h1>
-      <div class="mt-9 grid gap-8 sm:mt-11 md:grid-cols-2 md:gap-12">
-        <div class="max-w-[32em]">
-          <p class="text-xl leading-snug">{home.intro}</p>
-          <p class="mt-4">{home.aiLine}</p>
-          <a class="link" href="#ai">{home.aiLink}</a>
-        </div>
-        <div class="max-w-[32em]">
-          <p class="text-xl leading-snug font-bold">{home.availability}</p>
-          <a class="button mt-5 bg-accent hover:bg-white" href={`mailto:${email}`}>{email}</a>
-        </div>
+      <p class="mt-8 max-w-[30em] text-xl leading-snug text-balance sm:mt-10">{home.availability}</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a class="button bg-accent hover:bg-white" href={`mailto:${email}`}>{email}</a>
+        <a class="link" href="#ai">{home.aiLink}</a>
       </div>
     </section>
     <section class="wrap mt-24 sm:mt-32" id="projects">

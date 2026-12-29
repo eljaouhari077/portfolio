@@ -9,6 +9,6 @@ link:
   label: See how Hypefury works
 ---
 
-The first product was built around Twitter. I helped build a second one, on PostgreSQL, where every network stands on its own.
+I worked on publishing, billing, AI writing, team access and the app itself. The first product was built around Twitter. I helped build a second one, where every network stands on its own.
 
 I also mentored 3 developers. Before a big feature, they brought me their plan and we fixed the problems before any code was written.

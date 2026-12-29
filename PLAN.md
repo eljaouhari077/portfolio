@@ -25,7 +25,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Home**, in this order:
 
-1. Intro: name, role, headline, availability, email, and one line about AI that links down to the AI section.
+1. Intro: name, role, headline, availability, then the email and a link down to the AI section. Nothing else: the user found the first version cluttered (29 December 2026).
 2. Project cards: Hypefury large, with one drawing that moves briefly, a few lines including one on mentoring, and a link to its page. Seera small, all its text on the card, no page of its own.
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it.
@@ -40,9 +40,9 @@ Also a "page not found" page. French pages sit under `/fr/`, each with its own l
 ### Draft wording for the intro
 
 - Headline: "I build web products from the database to the screen, and keep them running."
-- Below it: "At Hypefury, that meant publishing, billing, AI writing, team access and the app itself."
+- The list of Hypefury parts moved to the Hypefury card.
 - Availability (approved): "Open to remote senior full-stack roles. Also available for freelance projects."
-- AI line: "I use AI to help write code, and I check the risky parts by hand."
+- AI link: "See how I work with AI". The sentence about it stays in the AI section.
 
 ### Decided, with reasons
 

@@ -27,7 +27,6 @@ const parts = defineCollection({
   schema: z
     .object({
       title: z.string(),
-      drawing: z.string(),
       description: z.string(),
       intro: z.array(z.string()),
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
@@ -38,13 +37,16 @@ const parts = defineCollection({
       }),
       hard: z.object({
         text: z.string(),
-        fails: z.string(),
+        failLabel: z.string(),
         orders: z.array(z.object({ label: z.string(), steps: z.array(z.string()), failsAt: z.string(), result: z.string() })),
       }),
       notes: z.array(z.object({ title: z.string(), text: z.string() })),
     })
     .refine(({ steps, break: { path } }) => path.every((stop) => steps.some((step) => step.title === stop.at)), {
       message: 'Every "at" in break.path must be the title of a step',
+    })
+    .refine(({ hard }) => hard.orders.every((order) => order.steps.includes(order.failsAt)), {
+      message: 'Every "failsAt" must be one of the steps in its order',
     }),
 });
 

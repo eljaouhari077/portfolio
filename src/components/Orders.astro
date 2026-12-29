@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-type Props = Pick<CollectionEntry<'parts'>['data']['hard'], 'orders' | 'fails'>;
-const { orders, fails } = Astro.props;
+type Props = Pick<CollectionEntry<'parts'>['data']['hard'], 'orders' | 'failLabel'>;
+const { orders, failLabel } = Astro.props;
 ---
 
 <div class="mt-12 grid gap-12 sm:mt-16">
@@ -15,7 +15,7 @@ const { orders, fails } = Astro.props;
             {order.steps.map((step, i) => (
               <li class:list={[i === order.failsAt && 'fails', i > order.failsAt && 'missed']}>
                 {step}
-                {i === order.failsAt && <strong>{fails}</strong>}
+                {i === order.failsAt && <strong>{failLabel}</strong>}
               </li>
             ))}
           </ol>

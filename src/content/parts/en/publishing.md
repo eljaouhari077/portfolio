@@ -1,7 +1,6 @@
 ---
 title: Publishing
-drawing: publishing
-description: How Hypefury sent thousands of posts a day to six social networks, and how I stopped threads from posting twice.
+description: How Hypefury sent thousands of posts a day to six social networks, and how I fixed Twitter threads that posted twice.
 intro:
   - "Thousands of posts a day, to X, LinkedIn, Instagram, Threads, Bluesky and TikTok."
   - "Hypefury's first product was built around Twitter, so LinkedIn users had to connect a Twitter account first. In the second product, every network stood on its own. I designed and built its publishing system."
@@ -13,9 +12,9 @@ steps:
   - title: Queue
     text: "Each network had its own queue and its own worker."
   - title: Publish
-    text: "The worker sent the post and saved the ID it got back. Threads went out one post at a time."
+    text: "The worker sent the post and saved the ID it got back. A Twitter thread went out one post at a time."
   - title: Retry
-    text: "Temporary errors were tried again. If a network asked us to wait, the retry waited. If the post itself was the problem, it stopped and the user saw why."
+    text: "Temporary errors were tried again. If a text post got no clear answer, the system checked the user's latest posts before sending it again. If the post itself was the problem, it stopped and the user saw why."
 break:
   button: Make a network fail
   hint: "A small simulation. One text post goes through the steps, and the network fails."
@@ -31,7 +30,7 @@ break:
     - at: Publish
       say: "Only this post is sent again. This time it works."
 hard:
-  text: "Threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent the same post again. In April 2025 I changed the order: remove the job first, then save the ID."
+  text: "Twitter threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent the same post again. In April 2025 I changed the order: once Twitter confirms, remove the job, then save the ID."
   orders:
     - label: Before
       steps: ["Send the post", "Save its ID", "Remove the job"]
@@ -41,7 +40,7 @@ hard:
       steps: ["Send the post", "Remove the job", "Save its ID"]
       failsAt: Save its ID
       result: "The job was gone, so nothing was sent again. The cost: the thread could stop partway."
-  fails: fails here
+  failLabel: fails here
 notes:
   - title: The choice
     text: "I suggested keeping the queue inside PostgreSQL instead of adding Redis. The load was low enough, and it meant one less service to run. The cost: if the database went down, the queue went down too."

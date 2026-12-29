@@ -35,6 +35,7 @@ function show(stop: Stop) {
 }
 
 function move(from: Stop | undefined, to: Stop) {
+  for (const animation of marker.getAnimations()) animation.cancel();
   marker.style.opacity = '1';
   marker.style.transform = place(to);
   if (from && !still.matches) {
@@ -51,7 +52,6 @@ function shake(stop: Stop) {
 function finish() {
   run++;
   running = false;
-  for (const animation of marker.getAnimations()) animation.cancel();
   move(undefined, path.at(-1)!);
   show(path.at(-1)!);
   hold(false);

@@ -77,3 +77,55 @@
     transition: none;
   }
 }
+
+/* A project told as steps on one line, for projects with a single drawing. */
+.steps li {
+  position: relative;
+  padding: 0 0 2.75rem 2.75rem;
+}
+.steps li::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  border: 3px solid;
+  border-radius: 50%;
+  background: white;
+}
+.steps li:last-child::before {
+  background: var(--color-accent);
+}
+.steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: -0.6rem;
+  left: 8px;
+  width: 3px;
+  background: var(--color-ink);
+}
+
+.closing:has(p) {
+  margin-top: clamp(4rem, 10vw, 7rem);
+}
+.closing p:first-child {
+  max-width: 21em;
+  font-size: clamp(27px, 4.4vw, 46px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.closing p + p {
+  max-width: 34em;
+  margin-top: 1.25rem;
+}
+.closing mark {
+  padding: 0 0.12em;
+  background: var(--color-accent);
+  color: inherit;
+  box-decoration-break: clone;
+}

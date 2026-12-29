@@ -1,16 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import AiSteps from '../components/AiSteps.astro';
 import EmailLink from '../components/EmailLink.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Projects from '../components/Projects.astro';
 import ToolPicker from '../components/ToolPicker.astro';
 import { home } from '../copy/en';
 import Page from '../layouts/Page.astro';
 import { email, github, linkedin } from '../site';
-
-const projects = (await getCollection('projects', ({ id, data }) => id.startsWith('en/') && !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
 ---
 
 <Page title={home.title} description={home.description}>
@@ -23,12 +18,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
   </header>
   <main>
     <h1 class="wrap pt-12 text-[clamp(40px,8vw,94px)] leading-none sm:pt-20">{home.headline}</h1>
-    <section class="wrap mt-12 sm:mt-16" id="projects">
-      <h2 class="sr-only">{home.projects}</h2>
-      <div class="grid gap-6 lg:grid-cols-3">
-        {projects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </section>
+    <div class="mt-9 sm:mt-12"><Projects /></div>
     <AiSteps />
     <ToolPicker />
     <section class="wrap mt-28 pb-24 sm:mt-40 sm:pb-32" id="contact">

@@ -1,0 +1,26 @@
+import { expect, test } from '@playwright/test';
+
+for (const width of [390, 1440]) {
+  test(`the project buttons follow the scroll and open the other project from its start at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const seera = page.getByRole('tab', { name: 'Seera' });
+    await expect(page.getByRole('tabpanel')).toContainText('Social media scheduling');
+
+    await page.getByRole('heading', { name: 'The app' }).evaluate((h) => h.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect(seera).toBeInViewport({ ratio: 1 });
+    await seera.click();
+
+    await expect(page.getByRole('tabpanel')).toHaveCount(1);
+    await expect(page.getByRole('tabpanel').getByText('A resume and cover letter builder')).toBeInViewport({ ratio: 1 });
+    await expect(seera).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('arrow keys switch between projects', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Hypefury' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Seera' })).toBeFocused();
+  await expect(page.getByRole('tabpanel')).toContainText('A resume and cover letter builder');
+});

@@ -10,7 +10,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 - **For:** hiring managers for remote senior full-stack roles first, freelance clients second.
 - **Style:** white page, black line drawing, one orange accent, bold sans type (Figtree).
-- **At launch:** Hypefury (large) and Seera (small). The user's own AI projects stay hidden until finished, then join as new cards.
+- **At launch:** Hypefury (opens first) and Seera. The user's own AI projects stay hidden until finished, then join as new project buttons.
 - **Languages:** English and French launch together. The user approves the English, then the French is written and the user checks it.
 
 ## Stack
@@ -26,12 +26,12 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 **Home**, in this order:
 
 1. Intro: name, role and "open to remote roles", email, one short headline. The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
-2. Project cards: Hypefury large, with one drawing that moves briefly, a few lines including one on mentoring, and a link to its page. Seera small, all its text on the card, no page of its own.
+2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
+   - Hypefury: the seven parts, each with its drawing, one line on what it does and one on the user's part. Then mentoring and technical decisions.
+   - Seera: one drawing and four steps.
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it.
 5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
-
-**Hypefury page** (`/hypefury`): short intro, the seven parts, then mentoring and technical decisions.
 
 **Seven part pages** (such as `/hypefury/publishing`), each linking to the next: Publishing, Integrations, Billing, Production, AI writing, Team access, The app.
 
@@ -40,7 +40,6 @@ Also a "page not found" page. French pages sit under `/fr/`, each with its own l
 ### Draft wording for the intro
 
 - Headline: "I build web products and keep them running."
-- The list of Hypefury parts moved to the Hypefury card.
 - Availability (approved, now in the contact section): "Open to remote senior full-stack roles. Also available for freelance projects."
 
 ### Decided, with reasons
@@ -58,8 +57,8 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
-2. Home page in English, with one new drawing. Built, waiting for review. The new drawing is the conveyor (`src/components/drawings/Publishing.astro`). The others are still the sample's images, in `src/assets/sample/`. The Hypefury link shows the "page not found" page until step 3.
-3. Hypefury page and the Publishing page.
+2. Home page in English, with one new drawing. Built, waiting for review. The new drawing is the conveyor (`src/components/drawings/Publishing.astro`). The others are still the sample's images, in `src/assets/sample/`.
+3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page.
 4. The other six part pages and their drawings.
 5. French, once all the English is approved.
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.

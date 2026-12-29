@@ -1,0 +1,51 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Curve from './Curve.astro';
+import Drawing from './Drawing.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { summary, drawing, parts } = project.data;
+const { Content } = await render(project);
+---
+
+<p class="text-xl leading-snug font-bold text-balance">{summary}</p>
+{
+  drawing ? (
+    <div class="mt-10 grid items-start gap-10 sm:mt-14 md:grid-cols-2 md:gap-16">
+      <div data-hover data-autoplay class="max-w-[70%] md:sticky md:top-32 md:max-w-none">
+        <Drawing name={drawing} />
+      </div>
+      <ol class="steps">
+        {parts.map((part) => (
+          <li>
+            <h3 class="text-[clamp(28px,4vw,40px)]">{part.title}</h3>
+            <p class="mt-2 max-w-[30em]">{part.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : (
+    <ol class="mt-8 sm:mt-10">
+      {parts.map((part, i) => (
+        <li>
+          {i > 0 && <Curve toRight={i % 2 === 1} />}
+          <div class="grid items-center gap-5 py-3 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
+            <Drawing
+              name={part.drawing!}
+              class={`w-[72%] md:w-full md:max-w-[480px] ${i % 2 ? 'ml-auto md:order-2' : ''}`}
+            />
+            <div class:list={[i % 2 === 1 && 'md:order-1']}>
+              <h3 class="text-[clamp(32px,5vw,52px)]">{part.title}</h3>
+              <p class="mt-3 text-xl leading-snug">{part.text}</p>
+              <p class="mt-2 max-w-[28em]">{part.mine}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+<div class="closing"><Content /></div>

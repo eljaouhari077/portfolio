@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import { home } from '../copy/en';
+import ProjectPanel from './ProjectPanel.astro';
+
+const projects = (await getCollection('projects', ({ id, data }) => id.startsWith('en/') && !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((project) => ({ project, key: project.id.split('/').pop() }));
+---
+
+<section id="projects">
+  <h2 class="sr-only">{home.projects}</h2>
+  <div class="sticky top-0 z-10 bg-white py-3" id="project-bar">
+    <div class="wrap">
+      <div role="tablist" aria-label={home.projects} class="flex w-full overflow-hidden rounded-lg border-3 sm:w-fit">
+        {
+          projects.map(({ project, key }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${key}`}
+              aria-controls={`panel-${key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="flex-1 cursor-pointer px-7 py-2.5 text-xl font-black tracking-[-0.02em] not-first:border-l-3 focus-visible:-outline-offset-4 aria-selected:bg-accent sm:flex-none"
+            >
+              {project.data.title}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  {
+    projects.map(({ project, key }, i) => (
+      <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} class="wrap pt-6 sm:pt-8" hidden={i > 0}>
+        <ProjectPanel project={project} />
+      </div>
+    ))
+  }
+</section>
+<noscript>
+  <style>
+    [role='tabpanel'][hidden] {
+      display: block !important;
+    }
+  </style>
+</noscript>
+<script>
+  import '../scripts/projects';
+</script>

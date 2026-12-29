@@ -20,8 +20,8 @@ test.beforeEach(async ({ page }) => {
 
 const moving = (page: Page) => page.evaluate(() => window.movingMachines());
 const jump = (page: Page, top: number) => page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top);
-const cardTop = (page: Page) =>
-  page.locator('#projects article').first().evaluate((card) => card.getBoundingClientRect().top + scrollY);
+const firstPart = (page: Page) => page.getByRole('tabpanel').getByRole('listitem').first();
+const partTop = (page: Page) => firstPart(page).evaluate((part) => part.getBoundingClientRect().top + scrollY - 120);
 
 test('machines play when scrolled to, one at a time', async ({ page }) => {
   await page.goto('/');
@@ -43,7 +43,7 @@ test('machines play when scrolled to, one at a time', async ({ page }) => {
 
 test('a machine stops when it leaves the screen', async ({ page }) => {
   await page.goto('/');
-  await jump(page, await cardTop(page));
+  await jump(page, await partTop(page));
   await expect.poll(() => moving(page)).toEqual(['publishing']);
   await jump(page, await page.evaluate(() => document.body.scrollHeight));
   await expect.poll(() => moving(page), { timeout: 400 }).toEqual([]);
@@ -51,17 +51,18 @@ test('a machine stops when it leaves the screen', async ({ page }) => {
 
 test('hovering a finished machine plays it again', async ({ page }) => {
   await page.goto('/');
-  await jump(page, await cardTop(page));
+  await jump(page, await partTop(page));
   await expect.poll(() => moving(page)).toEqual(['publishing']);
   await expect.poll(() => moving(page)).toEqual([]);
-  await page.locator('#projects article').first().hover();
+  await firstPart(page).hover();
   await expect.poll(() => moving(page)).toEqual(['publishing']);
 });
 
-test('hovering a card does not play its drawing while that is off screen', async ({ page }) => {
+test('hovering a part does not play its drawing while that is off screen', async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 800 });
   await page.goto('/');
-  await jump(page, (await cardTop(page)) + 400);
-  await page.getByText('I also mentored 3 developers').hover();
+  await jump(page, (await partTop(page)) + 260);
+  await firstPart(page).getByText('I suggested the queue').hover();
   await page.waitForTimeout(200);
   expect(await moving(page)).not.toContain('publishing');
 });

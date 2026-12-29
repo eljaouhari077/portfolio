@@ -8,9 +8,16 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
-    size: z.enum(['large', 'small']),
-    drawing: z.string(),
-    link: z.object({ href: z.string(), label: z.string() }).optional(),
+    // One drawing for the whole project. Without it, each part brings its own.
+    drawing: z.string().optional(),
+    parts: z.array(
+      z.object({
+        title: z.string(),
+        text: z.string(),
+        mine: z.string().optional(),
+        drawing: z.string().optional(),
+      }),
+    ),
     draft: z.boolean().default(false),
   }),
 });

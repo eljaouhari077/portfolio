@@ -25,12 +25,12 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Home**, in this order:
 
-1. Intro: name, role and "open to remote roles", email, one short headline. The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
+1. Intro: small photo (asked for by the user, 29 December 2026; the only copy is 100 px wide, so it stays small), name, role and "open to remote roles", email, one short headline. The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
    - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, AI writing, Integrations, Team access, Keeping it running (AI writing moved up by the user, 29 December 2026). The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
    - Seera: one drawing and four steps.
 3. How I work with AI (five steps).
-4. Pick a tool: choosing one lights up the parts that used it.
+4. Pick a tool: choosing one lights up the parts that used it. Kept to 13 important tools: the user found 22 too many (29 December 2026). NestJS and Redis stay out: never used at work.
 5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
 
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
@@ -116,4 +116,3 @@ If a feature breaks a limit, the feature goes.
 
 - CV: the user will send it when it is done. Its web copy shows the site email and no phone number. Until then the button stays hidden. Check the site text against the final CV.
 - The user has to send a test email to the site address and check that it arrives. Replying from that address may need a separate email service.
-- TypeScript lights up only Publishing and Integrations in "Pick a tool". The user may name more.

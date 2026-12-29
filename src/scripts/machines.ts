@@ -4,7 +4,7 @@ const onScreen = new Set<HTMLElement>();
 const played = new Set<HTMLElement>();
 let queue: HTMLElement[] = [];
 let active: HTMLElement | undefined;
-let held = false;
+const holders = new Set<unknown>();
 
 function stop() {
   active?.classList.remove('go');
@@ -12,7 +12,7 @@ function stop() {
 }
 
 async function start(machine: HTMLElement) {
-  if (still.matches || held) return;
+  if (still.matches || holders.size) return;
   stop();
   active = machine;
   played.add(machine);
@@ -25,15 +25,16 @@ async function start(machine: HTMLElement) {
 }
 
 function next() {
-  if (held) return;
+  if (holders.size) return;
   const machine = queue.shift();
   if (machine) start(machine);
 }
 
 // Keeps every drawing still while something else on the page moves.
-export function hold(on: boolean) {
-  held = on;
-  if (held) stop();
+export function hold(holder: unknown, on: boolean) {
+  if (on) holders.add(holder);
+  else holders.delete(holder);
+  if (holders.size) stop();
   else if (!active) next();
 }
 

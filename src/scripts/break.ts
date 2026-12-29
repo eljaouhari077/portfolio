@@ -53,7 +53,7 @@ function setUp(section: HTMLElement) {
     running = false;
     move(undefined, path.at(-1)!);
     show(path.at(-1)!);
-    hold(false);
+    hold(section, false);
   }
 
   // Nothing runs off screen: a visitor who leaves finds the result, not the middle.
@@ -67,7 +67,7 @@ function setUp(section: HTMLElement) {
     // Observing again always reports once, even if the visitor has already left.
     watcher.disconnect();
     watcher.observe(section);
-    hold(true);
+    hold(section, true);
     says.textContent = hint;
     // On a phone, the step that fails is below the button.
     list.scrollIntoView({ block: 'nearest' });

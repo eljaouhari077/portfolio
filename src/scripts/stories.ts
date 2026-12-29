@@ -1,13 +1,52 @@
+import { hold } from './machines';
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const rolls = new Map<HTMLElement, Animation>();
 const toggles = [...document.querySelectorAll<HTMLElement>('.story-button')];
 const storyOf = (button: HTMLElement) => document.getElementById(button.getAttribute('aria-controls')!)!;
 const partOf = (button: HTMLElement) => button.closest('li')!;
 
-function toggle(button: HTMLElement, open: boolean) {
+// Only the part on screen unrolls. The rest is as tall as it likes, below the fold.
+function roll(story: HTMLElement, open: boolean) {
+  story.hidden = false;
+  const seen = Math.min(story.offsetHeight, Math.max(innerHeight - story.getBoundingClientRect().top, 0));
+  const flat = { height: '0', paddingBlock: '0', overflow: 'clip' };
+  const full = { height: `${seen}px`, overflow: 'clip' };
+  const animation = story.animate(open ? [flat, full] : [full, flat], {
+    duration: open ? 550 : 260,
+    easing: open ? 'cubic-bezier(.3,0,.15,1)' : 'cubic-bezier(.4,0,.6,1)',
+  });
+  rolls.set(story, animation);
+  hold(story, true);
+  animation.onfinish = () => {
+    rolls.delete(story);
+    story.hidden = !open;
+    hold(story, false);
+  };
+  if (!open) return;
+  for (const [i, step] of story.querySelectorAll('.steps li:not(.marker)').entries()) {
+    step.animate(
+      { opacity: [0, 1], transform: ['translateY(-22px)', 'none'] },
+      { duration: 340, delay: 130 + i * 75, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'backwards' },
+    );
+  }
+}
+
+function set(story: HTMLElement, open: boolean, animated: boolean) {
+  rolls.get(story)?.cancel();
+  rolls.delete(story);
+  hold(story, false);
+  if (animated && !still.matches) roll(story, open);
+  else story.hidden = !open;
+}
+
+function toggle(button: HTMLElement, open: boolean, animated = false) {
   const top = button.getBoundingClientRect().top;
   for (const b of toggles) {
     const on = open && b === button;
     b.setAttribute('aria-expanded', String(on));
-    storyOf(b).hidden = !on;
+    // Another story closing at the same moment closes at once, so only one thing moves.
+    if (on || !storyOf(b).hidden) set(storyOf(b), on, animated && b === button);
   }
   // Closing a story higher up would otherwise pull the page from under the visitor.
   scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
@@ -15,7 +54,7 @@ function toggle(button: HTMLElement, open: boolean) {
 }
 
 for (const button of toggles) {
-  button.addEventListener('click', () => toggle(button, button.getAttribute('aria-expanded') === 'false'));
+  button.addEventListener('click', () => toggle(button, button.getAttribute('aria-expanded') === 'false', true));
   storyOf(button).querySelector('[data-close]')!.addEventListener('click', () => {
     toggle(button, false);
     button.focus({ preventScroll: true });

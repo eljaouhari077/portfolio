@@ -35,7 +35,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
-- "See how it works" opens the story under its part and becomes "Close". One story is open at a time.
+- "See how it works" opens the story under its part and becomes "Close". One story is open at a time. It unrolls in about half a second (asked for by the user, 29 December 2026).
 - Short: the steps with a break button, the hard part, then the choice and the tools in one line each.
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.

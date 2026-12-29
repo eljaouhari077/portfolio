@@ -88,3 +88,28 @@ test('a story closed halfway shows the post at its last step when opened again',
   const top = async (selector: string) => (await story(page).locator(selector).boundingBox())!.y;
   await expect.poll(async () => Math.abs((await top('.marker')) - (await top('[aria-current=step]')))).toBeLessThan(2);
 });
+
+test('pressing the button again while a story is still opening or closing leaves the last choice', async ({ page }) => {
+  await page.goto('/');
+  const button = part(page).locator('.story-button');
+  await button.scrollIntoViewIfNeeded();
+  const press = (times: number) => button.evaluate((b: HTMLElement, n) => { for (let i = 0; i < n; i++) b.click(); }, times);
+  await press(2);
+  await expect(story(page)).toBeHidden();
+  await press(3);
+  await expect.poll(async () => (await story(page).boundingBox())?.height).toBeGreaterThan(900);
+  await page.waitForTimeout(700);
+  await expect(story(page)).toBeVisible();
+});
+
+test('a story unrolls, and does so at once with reduced motion', async ({ page }) => {
+  const height = () => part(page).locator('.story-button').evaluate((b: HTMLElement) => {
+    b.click();
+    return document.querySelector('#publishing-story')!.getBoundingClientRect().height;
+  });
+  await page.goto('/');
+  expect(await height()).toBeLessThan(100);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?still');
+  expect(await height()).toBeGreaterThan(900);
+});

@@ -5,7 +5,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 ## Where things stand (29 December 2026)
 
 - The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and approved. Step 5 (link preview image and final checks) is built and the image is approved. The phone test passed. The user reviewed all the English text and approved the Seera demo (29 December 2026). Left for the user: a test email. French (step 6) is on hold: do not start it until the user says everything else is done.
-- To discuss with the user on 30 December 2026: CV button, light and dark theme, French. See `PLAN.md`.
+- To discuss with the user on 30 December 2026: top navigation, CV button, light and dark theme, French. See `PLAN.md`.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
 

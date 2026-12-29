@@ -59,7 +59,7 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 
 ## Build steps
 
-Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
+Commit and push after each step. The user looks after steps 2 to 6.
 
 1. Save the plan. Done.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.

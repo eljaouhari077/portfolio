@@ -1,0 +1,52 @@
+// Runs the drawing animations: one machine at a time, only while it is on screen.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const played = new Set<HTMLElement>();
+let queue: HTMLElement[] = [];
+let active: HTMLElement | undefined;
+
+function stop() {
+  active?.classList.remove('go');
+  active = undefined;
+}
+
+async function start(machine: HTMLElement) {
+  stop();
+  if (still.matches) return;
+  active = machine;
+  played.add(machine);
+  machine.classList.add('go');
+  await Promise.allSettled(machine.getAnimations({ subtree: true }).map((a) => a.finished));
+  // Another machine may have taken over while this one was finishing.
+  if (active !== machine) return;
+  stop();
+  next();
+}
+
+function next() {
+  const machine = queue.shift();
+  if (machine) start(machine);
+}
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      const machine = entry.target as HTMLElement;
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+        if (!played.has(machine) && machine.closest('[data-autoplay]') && !queue.includes(machine)) queue.push(machine);
+      } else if (!entry.isIntersecting) {
+        queue = queue.filter((m) => m !== machine);
+        if (machine === active) stop();
+      }
+    }
+    if (!active) next();
+  },
+  { threshold: [0, 0.6] },
+);
+for (const machine of document.querySelectorAll<HTMLElement>('[data-machine]')) observer.observe(machine);
+
+for (const area of document.querySelectorAll<HTMLElement>('[data-hover]')) {
+  area.addEventListener('pointerenter', (event) => {
+    const machine = area.querySelector<HTMLElement>('[data-machine]');
+    if (event.pointerType === 'mouse' && machine && machine !== active) start(machine);
+  });
+}

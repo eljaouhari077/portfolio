@@ -1,0 +1,36 @@
+---
+// Traced from the approved conveyor image. The belt is drawn level, then tilted as a whole.
+const step = 173;
+const posts = [0, 1, 2, 3, 4, 5];
+const holes = [0, 1, 2, 3, 4, 5];
+const sheet = 'M53 0H157Q179 0 173 21L137 139Q131 157 112 157H18Q-4 157 2 136L31 18Q36 0 53 0Z';
+const lines = 'M66 45H126M55 80H115M44 115H104';
+---
+
+<svg viewBox="30 40 1400 625" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M172 572C78 508 47 440 52 368C60 246 160 148 305 143V112L388 162L306 218V180C196 186 108 262 104 370C101 424 125 474 182 518" fill="#fff"/>
+  <g class="retry">
+    <g transform="translate(394 66) rotate(4 90 80)"><path d={sheet} fill="#fff"/><path d={lines} stroke-width="13"/></g>
+  </g>
+  <g transform="rotate(-1.6 225 573)">
+    <path d="M172 512L216 459Q226 447 243 447H1286Q1302 447 1314 457L1366 514Z" fill="#ff9100"/>
+    <path d="M225 505H1330A70 70 0 0 1 1330 645H225A70 70 0 0 1 225 505Z" fill="#ff9100"/>
+    {/* The inner svg hides the holes that are past the ends of the belt. */}
+    <svg x="225" y="535" width="1105" height="80">
+      <g class="holes" stroke-width="12">
+        {holes.map((i) => <circle cx={i * step} cy="40" r="24" />)}
+      </g>
+    </svg>
+    {[225, 1330].map((x) => (
+      <g><circle cx={x} cy="575" r="62" fill="#ff9100" stroke-width="11"/><circle cx={x} cy="575" r="26" fill="#111" stroke="none"/></g>
+    ))}
+    {posts.map((i) => (
+      <g class:list={['post', i === 0 && 'post-in']}>
+        <g transform={`translate(${248 + i * step} 336)`}><path d={sheet} fill="#fff"/><path d={lines} stroke-width="13"/></g>
+      </g>
+    ))}
+    <g class="post-out">
+      <g transform={`translate(${248 + 5 * step} 336)`}><path d={sheet} fill="#fff"/><path d={lines} stroke-width="13"/></g>
+    </g>
+  </g>
+</svg>

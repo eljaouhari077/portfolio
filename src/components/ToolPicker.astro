@@ -1,0 +1,49 @@
+---
+import { home } from '../copy/en';
+import Drawing from './Drawing.astro';
+
+const { tools } = home;
+const first = tools.list[0];
+const names = (ids: string[]) =>
+  tools.places.filter((p) => ids.includes(p.id)).map((p) => p.name).join(', ');
+---
+
+<section class="wrap mt-20 sm:mt-32" id="tools">
+  <h2 class="text-[clamp(38px,6vw,64px)]">{tools.title}</h2>
+  <p class="mt-5">{tools.intro}</p>
+  <div class="mt-8 flex flex-wrap gap-2.5">
+    {
+      tools.list.map((tool, i) => (
+        <button
+          type="button"
+          class="button aria-pressed:bg-accent"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-tool
+          data-places={tool.places.join(' ')}
+          data-text={tool.text}
+          data-names={names(tool.places)}
+        >
+          {tool.name}
+        </button>
+      ))
+    }
+  </div>
+  <div aria-live="polite" class="mt-9 min-h-[4.1em] max-w-[34em] text-[clamp(20px,2.4vw,26px)] leading-snug sm:min-h-[2.8em]">
+    <p id="tool-text">{first.text}</p>
+    <p class="sr-only">{tools.usedIn} <span id="tool-names">{names(first.places)}</span></p>
+  </div>
+  <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4 sm:gap-x-10" aria-hidden="true">
+    {
+      tools.places.map((place) => (
+        <li class:list={['place', first.places.includes(place.id) && 'lit']} data-place={place.id} data-hover>
+          <Drawing name={place.id} class="flex h-[84px] items-center sm:h-[120px]" />
+          <span class="mt-3 inline-block font-bold">{place.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import '../scripts/tools';
+</script>

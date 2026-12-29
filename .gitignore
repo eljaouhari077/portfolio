@@ -7,3 +7,5 @@ dist/
 # Captures of other people's sites: large, and only needed locally
 research/**/*.png
 research/**/*.html
+test-results/
+playwright-report/

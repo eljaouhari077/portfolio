@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Drawing from './Drawing.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, size, drawing, link } = project.data;
+const { Content } = await render(project);
+const large = size === 'large';
+---
+
+<article class:list={['flex flex-col rounded-xl border-3 p-6 sm:p-8', large && 'lg:col-span-2']} data-hover data-autoplay>
+  <div class:list={['flex items-center', large ? 'mb-8 lg:h-[330px]' : 'mb-8 lg:h-[330px]']}>
+    <Drawing name={drawing} class={large ? 'mx-auto w-full max-w-[660px]' : 'w-[190px] lg:mx-auto lg:w-[86%]'} />
+  </div>
+  <h3 class:list={[large ? 'text-[clamp(34px,5vw,52px)]' : 'text-[34px]']}>{title}</h3>
+  <p class="mt-3 font-bold">{summary}</p>
+  <div class:list={['mt-3 grid gap-3', large && 'sm:grid-cols-2 sm:gap-8']}><Content /></div>
+  {link && <p class="mt-auto pt-5"><a class="link" href={link.href}>{link.label}</a></p>}
+</article>

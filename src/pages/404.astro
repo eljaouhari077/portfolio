@@ -1,0 +1,14 @@
+---
+import { home } from '../copy/en';
+import Page from '../layouts/Page.astro';
+
+const { notFound } = home;
+---
+
+<Page title={notFound.title} description={notFound.text}>
+  <main class="wrap py-24 sm:py-40">
+    <h1 class="max-w-[12em] text-[clamp(38px,7vw,82px)]">{notFound.title}</h1>
+    <p class="mt-7">{notFound.text}</p>
+    <a class="link mt-3" href="/">{notFound.link}</a>
+  </main>
+</Page>

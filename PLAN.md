@@ -1,6 +1,6 @@
 # Portfolio plan
 
-Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and waits for the user's review. Nothing is online.
+Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Nothing is online.
 
 Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style, motion and part-page layout.
 
@@ -57,7 +57,7 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
-2. Home page in English, with one new drawing. Built, waiting for review. Two drawings are redrawn, the conveyor and the app (`src/components/drawings/`). The others are still the sample's images, in `src/assets/sample/`.
+2. Home page in English, with one new drawing. Built and approved. Two drawings are redrawn, the conveyor and the app (`src/components/drawings/`). The others are still the sample's images, in `src/assets/sample/`.
 3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page.
 4. The other six part pages and their drawings.
 5. French, once all the English is approved.

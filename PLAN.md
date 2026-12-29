@@ -52,7 +52,7 @@ Also a "page not found" page. French pages sit under `/fr/`, each with its own l
 
 ## Drawings
 
-Redraw all of them as clean vector lines, traced from the approved images, with the same look. No new image generation. Animations are short and fast: each plays when it appears, on mouse-over and when its page opens, then stops. The user approves one drawing before the rest are made.
+Redraw all of them as clean vector lines, traced from the approved images, with the same look. No new image generation. Animations are short and fast: each plays when it appears, on mouse-over and when its page opens, then stops. The user approves one drawing before the rest are made. The small drawings in "Pick a tool" play only on mouse-over: eight in a row would be too much.
 
 ## Build steps
 
@@ -63,7 +63,7 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 3. Hypefury page and the Publishing page.
 4. The other six part pages and their drawings.
 5. French, once all the English is approved.
-6. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
+6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.
 
 ## Hypefury facts, from `~/career-ops` (29 December 2026)

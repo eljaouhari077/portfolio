@@ -28,6 +28,9 @@
     @apply font-black tracking-[-0.03em] text-balance;
     line-height: 1.05;
   }
+  h2 {
+    font-size: clamp(38px, 6vw, 64px);
+  }
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;

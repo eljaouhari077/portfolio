@@ -33,7 +33,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
       </div>
     </section>
     <section class="wrap mt-24 sm:mt-32" id="projects">
-      <h2 class="text-[clamp(38px,6vw,64px)]">{home.projects}</h2>
+      <h2>{home.projects}</h2>
       <div class="mt-9 grid gap-6 lg:grid-cols-3">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
@@ -41,7 +41,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
     <AiSteps />
     <ToolPicker />
     <section class="wrap mt-28 pb-24 sm:mt-40 sm:pb-32" id="contact">
-      <h2 class="text-[clamp(38px,6vw,64px)]">{home.contact.title}</h2>
+      <h2>{home.contact.title}</h2>
       <p class="mt-5 max-w-[34em]">{home.contact.text}</p>
       <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
         <a class="button bg-accent hover:bg-white" href={`mailto:${email}`}>{email}</a>

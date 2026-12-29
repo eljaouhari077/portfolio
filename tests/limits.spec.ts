@@ -27,5 +27,5 @@ test('the only contact details in the built site are the public ones', () => {
   const text = files.map((f) => readFileSync(`dist/${f}`, 'utf8')).join('\n');
   const emails = new Set(text.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}\b/gi));
   expect([...emails]).toEqual(['elmahdi@eljaouhari.dev']);
-  expect(text).not.toMatch(/tel:|\+212/);
+  expect(text).not.toMatch(/tel:|\+212|\b0[67](?:[ .-]?\d\d){4}\b/);
 });

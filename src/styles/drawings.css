@@ -5,7 +5,7 @@
   overflow: visible;
 }
 
-/* Publishing: the belt moves on one place, stops, then moves on again. */
+/* 173px is the gap between two posts, so each run ends on the picture it started from. */
 .post-out {
   opacity: 0;
 }
@@ -63,7 +63,6 @@
   }
 }
 
-/* The sheet that slides from one AI step to the next. */
 .wire {
   position: relative;
   width: 3px;

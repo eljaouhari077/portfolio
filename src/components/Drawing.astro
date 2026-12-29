@@ -7,9 +7,12 @@ interface Props {
 }
 const { name, class: className } = Astro.props;
 
+const redrawn: Record<string, typeof Publishing> = { publishing: Publishing };
+const Redrawn = redrawn[name];
+
 const samples = import.meta.glob<string>('../assets/sample/*.svg', { query: '?raw', import: 'default', eager: true });
 const sample = samples[`../assets/sample/${name}.svg`];
-if (name !== 'publishing' && !sample) throw new Error(`No drawing named "${name}"`);
+if (!Redrawn && !sample) throw new Error(`No drawing named "${name}"`);
 
 // The same drawing can appear twice on a page, and SVG ids must stay unique.
 const uid = Math.random().toString(36).slice(2, 7);
@@ -20,5 +23,5 @@ const markup = sample
 ---
 
 <div class:list={['drawing', className]} data-machine={name}>
-  {name === 'publishing' ? <Publishing /> : <Fragment set:html={markup} />}
+  {Redrawn ? <Redrawn /> : <Fragment set:html={markup} />}
 </div>

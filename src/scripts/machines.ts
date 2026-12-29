@@ -1,5 +1,6 @@
-// Runs the drawing animations: one machine at a time, only while it is on screen.
+// One machine at a time keeps the page light on slow phones.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const onScreen = new Set<HTMLElement>();
 const played = new Set<HTMLElement>();
 let queue: HTMLElement[] = [];
 let active: HTMLElement | undefined;
@@ -31,6 +32,8 @@ const observer = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
       const machine = entry.target as HTMLElement;
+      if (entry.isIntersecting) onScreen.add(machine);
+      else onScreen.delete(machine);
       if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
         if (!played.has(machine) && machine.closest('[data-autoplay]') && !queue.includes(machine)) queue.push(machine);
       } else if (!entry.isIntersecting) {
@@ -47,6 +50,6 @@ for (const machine of document.querySelectorAll<HTMLElement>('[data-machine]')) 
 for (const area of document.querySelectorAll<HTMLElement>('[data-hover]')) {
   area.addEventListener('pointerenter', (event) => {
     const machine = area.querySelector<HTMLElement>('[data-machine]');
-    if (event.pointerType === 'mouse' && machine && machine !== active) start(machine);
+    if (event.pointerType === 'mouse' && machine && machine !== active && onScreen.has(machine)) start(machine);
   });
 }

@@ -12,7 +12,7 @@ const large = size === 'large';
 ---
 
 <article class:list={['flex flex-col rounded-xl border-3 p-6 sm:p-8', large && 'lg:col-span-2']} data-hover data-autoplay>
-  <div class:list={['flex items-center', large ? 'mb-8 lg:h-[330px]' : 'mb-8 lg:h-[330px]']}>
+  <div class="mb-8 flex items-center lg:h-[330px]">
     <Drawing name={drawing} class={large ? 'mx-auto w-full max-w-[660px]' : 'w-[190px] lg:mx-auto lg:w-[86%]'} />
   </div>
   <h3 class:list={[large ? 'text-[clamp(34px,5vw,52px)]' : 'text-[34px]']}>{title}</h3>

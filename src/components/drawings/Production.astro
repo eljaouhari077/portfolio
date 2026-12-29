@@ -1,0 +1,21 @@
+---
+const posts = [[515, 45], [1251, 23]];
+---
+
+<svg viewBox="10 6 1364 424" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="bell">
+    <circle cx="218" cy="78" r="35" fill="#fff"/>
+    <path d="M72 290C72 176 130 114 218 114C306 114 362 176 362 290Z" fill="#fff"/>
+    <path d="M72 277Q217 300 362 277Q406 290 406 321Q406 356 217 356Q28 356 28 321Q28 290 72 277Z" fill="#fff"/>
+  </g>
+  {posts.map(([x, top]) => (
+    <g>
+      <path d={`M${x - 47} 360V${top + 47}A47 47 0 0 1 ${x + 47} ${top + 47}V360`} fill="#fff"/>
+      <rect x={x - 100} y="360" width="200" height="56" rx="25" fill="#fff"/>
+    </g>
+  ))}
+  <g class="arm">
+    <rect x="529" y="110" width="710" height="112" rx="22" fill="#fff"/>
+    {[0, 1, 2, 3, 4].map((i) => <path d={`M${562 + i * 132} 214L${632 + i * 132} 118H${696 + i * 132}L${626 + i * 132} 214Z`} fill="#ff9100" stroke="none"/>)}
+  </g>
+</svg>

@@ -1,6 +1,5 @@
 ---
-import App from './drawings/App.astro';
-import Publishing from './drawings/Publishing.astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 interface Props {
   name: string;
@@ -8,21 +7,12 @@ interface Props {
 }
 const { name, class: className } = Astro.props;
 
-const redrawn: Record<string, typeof Publishing> = { app: App, publishing: Publishing };
-const Redrawn = redrawn[name];
-
-const samples = import.meta.glob<string>('../assets/sample/*.svg', { query: '?raw', import: 'default', eager: true });
-const sample = samples[`../assets/sample/${name}.svg`];
-if (!Redrawn && !sample) throw new Error(`No drawing named "${name}"`);
-
-// The same drawing can appear twice on a page, and SVG ids must stay unique.
-const uid = Math.random().toString(36).slice(2, 7);
-const markup = sample
-  ?.replaceAll('id="', `id="${uid}-`)
-  .replaceAll('url(#', `url(#${uid}-`)
-  .replace('<svg', '<svg aria-hidden="true"');
+const files = import.meta.glob<{ default: AstroComponentFactory }>('./drawings/*.astro', { eager: true });
+const file = Object.keys(files).find((path) => path.toLowerCase().endsWith(`/${name}.astro`));
+if (!file) throw new Error(`No drawing named "${name}"`);
+const Picture = files[file].default;
 ---
 
 <div class:list={['drawing', className]} data-machine={name}>
-  {Redrawn ? <Redrawn /> : <Fragment set:html={markup} />}
+  <Picture />
 </div>

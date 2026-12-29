@@ -57,9 +57,9 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
-2. Home page in English, with one new drawing. Built and approved. Two drawings are redrawn, the conveyor and the app (`src/components/drawings/`). The others are still the sample's images, in `src/assets/sample/`.
+2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`, waiting for the user's review.
 3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page.
-4. The other six part pages and their drawings.
+4. The other six part pages.
 5. French, once all the English is approved.
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.

@@ -1,0 +1,26 @@
+---
+const lines = ['M790 262H960', 'M782 324H905', 'M782 389H1046', 'M782 453H1056'];
+---
+
+<svg viewBox="14 28 1222 588" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M31 312Q34 262 100 246L560 240L618 306Q646 322 650 352L650 420L240 595L90 521Q31 494 31 440Z" fill="#fff"/>
+  {[0, 1, 2].map((i) => (
+    <g class="card" style={`--n:${i}`}>
+      <path transform={`translate(${i * 64} ${i * 56})`} d="M172 279Q100 286 112 232L134 118Q143 72 190 66L380 48Q426 44 424 92L400 300Z" fill="#ff9100"/>
+    </g>
+  ))}
+  <path d="M314 400L345 268Q352 236 390 233L586 222Q632 220 628 262L610 400Z" fill="#fff"/>
+  <path d="M418 308L540 293"/>
+  <path d="M45 290L238 392"/>
+  <g transform="matrix(1 -.125 0 1 0 0)">
+    <path d="M238 422H650V592Q650 634 608 634H280Q238 634 238 592Z" fill="#fff"/>
+    <rect x="367" y="496" width="186" height="70" rx="31"/>
+  </g>
+  <path d="M742 182H1070Q1096 182 1104 210L1188 525Q1194 555 1162 555H732Q700 555 701 522L711 212Q713 182 742 182Z" fill="#fff"/>
+  {lines.map((d, i) => <path class="ink" style={`--n:${i}`} pathLength="1" d={d}/>)}
+  <g class="writer">
+    <path d="M975 350L1008 266L1143 116Q1180 78 1208 104Q1236 132 1202 166L1056 312Z" fill="#fff"/>
+    <path d="M1008 266L1056 312M1143 116L1194 172" stroke-width="13"/>
+    <path d="M975 350L989 314L1010 332Z" fill="#111" stroke-width="8"/>
+  </g>
+</svg>

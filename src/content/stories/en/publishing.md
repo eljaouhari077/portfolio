@@ -1,9 +1,4 @@
 ---
-title: Publishing
-description: How Hypefury sent thousands of posts a day to six social networks, and how I fixed Twitter threads that posted twice.
-intro:
-  - "Thousands of posts a day, to X, LinkedIn, Instagram, Threads, Bluesky and TikTok."
-  - "Hypefury's first product was built around Twitter, so LinkedIn users had to connect a Twitter account first. In the second product, every network stood on its own. I designed and built its publishing system."
 steps:
   - title: Schedule
     text: "The user picked a time for the post."
@@ -30,7 +25,7 @@ break:
     - at: Publish
       say: "Only this post is sent again. This time it works."
 hard:
-  text: "Twitter threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent the same post again. In April 2025 I changed the order: once Twitter confirms, remove the job, then save the ID."
+  text: "Twitter threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent it again. The fix, in April 2025, was a new order."
   orders:
     - label: Before
       steps: ["Send the post", "Save its ID", "Remove the job"]
@@ -43,7 +38,7 @@ hard:
   failLabel: fails here
 notes:
   - title: The choice
-    text: "I suggested keeping the queue inside PostgreSQL instead of adding Redis. The load was low enough, and it meant one less service to run. The cost: if the database went down, the queue went down too."
+    text: "The queue lived inside PostgreSQL, not Redis. One less service to run, but if the database went down, so did the queue."
   - title: Built with
-    text: "TypeScript, Node.js and PostgreSQL, with PGMQ for the queues. Teammates extended the system later."
+    text: "TypeScript, Node.js, PostgreSQL and PGMQ."
 ---

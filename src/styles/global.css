@@ -24,7 +24,8 @@
   }
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     @apply font-black tracking-[-0.03em] text-balance;
     line-height: 1.05;
   }
@@ -151,11 +152,11 @@
   left: 0;
   opacity: 1;
 }
-.steps [aria-current] h3 {
+.steps [aria-current] h4 {
   text-decoration: underline var(--color-accent) 4px;
   text-underline-offset: 5px;
 }
-.steps [data-failed] h3 {
+.steps [data-failed] h4 {
   text-decoration: line-through 3px;
 }
 
@@ -195,4 +196,9 @@
 .order .missed {
   border-style: dashed;
   color: var(--color-quiet);
+}
+
+.story-button[aria-expanded='false'] span:last-child,
+.story-button[aria-expanded='true'] span:first-child {
+  display: none;
 }

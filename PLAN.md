@@ -2,7 +2,7 @@
 
 Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Nothing is online.
 
-Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style, motion and part-page layout.
+Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style and motion.
 
 ## Idea
 
@@ -27,13 +27,18 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 1. Intro: name, role and "open to remote roles", email, one short headline. The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
-   - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, Integrations, Team access, AI writing, Keeping it running. The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
+   - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, AI writing, Integrations, Team access, Keeping it running (AI writing moved up by the user, 29 December 2026). The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
    - Seera: one drawing and four steps.
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it.
 5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
 
-**Seven part pages** (such as `/hypefury/publishing`), each linking to the next, in the home page order. "Production" is now called "Keeping it running": the user disliked the old title.
+**Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
+
+- "See how it works" opens the story under its part and becomes "Close". One story is open at a time.
+- Short: the steps with a break button, the hard part, then the choice and the tools in one line each.
+- Each story has its own address, such as `/#publishing`.
+- "Production" is now called "Keeping it running": the user disliked the old title.
 
 Also a "page not found" page. French pages sit under `/fr/`, each with its own link. English is the default, with a clear "Français" link at the top.
 
@@ -44,13 +49,13 @@ Also a "page not found" page. French pages sit under `/fr/`, each with its own l
 
 ### Decided, with reasons
 
-- The site must not revolve around publishing. "Thousands of posts a day" belongs on the Publishing page, not in the headline.
-- No game on the home page for now. The break buttons stay on the part pages.
+- The site must not revolve around publishing. "Thousands of posts a day" belongs in the Publishing part, not in the headline.
+- No game on the home page for now. The break buttons are inside the stories.
 - Projects come before the AI section: proof first. Revisit if the user mainly applies for AI-focused jobs.
 
 ## Drawings
 
-Redraw all of them as clean vector lines, traced from the approved images, with the same look. No new image generation. Animations are short and fast: each plays when it appears, on mouse-over and when its page opens, then stops. The user approves one drawing before the rest are made. The small drawings in "Pick a tool" play only on mouse-over: eight in a row would be too much.
+Redraw all of them as clean vector lines, traced from the approved images, with the same look. No new image generation. Animations are short and fast: each plays when it appears, and on mouse-over, then stops. The user approves one drawing before the rest are made. The small drawings in "Pick a tool" play only on mouse-over: eight in a row would be too much.
 
 ## Build steps
 
@@ -58,8 +63,8 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
-3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page. Built, waiting for the user's review.
-4. The other six part pages, with a link from each page to the next.
+3. The Publishing story. Built, waiting for the user's review.
+4. The other six stories.
 5. French, once all the English is approved.
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.
@@ -71,7 +76,8 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 - Seven parts. "The app" covers the editor, inbox, analytics and live updates.
 - Express and PostgreSQL belong to the Paddle backend only, not the first Stripe version. Vue 3 and Nuxt 3 came with the second product, from 2024.
 - Billing: the Stripe integration and the Paddle backend, running side by side. Active Stripe customers stayed on Stripe, and the Paddle team moved them later. Never say this work migrated them.
-- Say "built", never "first version" (user, 29 December 2026). Teammates extended publishing and billing later: say so if asked, and never claim "alone".
+- Project texts do not use "I", like the CV. The headline, "How I work with AI" and the tools section are the user speaking and keep it (user, 29 December 2026).
+- Say "built", never "first version" (user, 29 December 2026). Teammates extended publishing and billing later: say so if asked, not on the site (user, 29 December 2026), and never claim "alone".
 
 ## AI
 
@@ -83,7 +89,7 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 ### The double-post fix (confirmed by the user, 29 December 2026)
 
-This is "the hard part" on the Publishing page. Twitter accepted a tweet, but the app failed before saving its ID, so the retry sent it again. In April 2025 the user changed the order: remove the job once Twitter confirms, then save the ID. State the cost: a thread can stop partway instead of posting twice. Never say "exactly once".
+This is "the hard part" of the Publishing story. Twitter accepted a tweet, but the app failed before saving its ID, so the retry sent it again. In April 2025 the user changed the order: remove the job once Twitter confirms, then save the ID. State the cost: a thread can stop partway instead of posting twice. Never say "exactly once".
 
 ### What may be said
 
@@ -91,7 +97,7 @@ The user says the contract does not stop them talking about the work, including 
 
 ## What visitors can break
 
-Five of the seven part pages have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
+Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
 
 ## Limits, so it never gets heavy
 

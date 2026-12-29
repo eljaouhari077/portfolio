@@ -7,7 +7,6 @@ export const home = {
   headline: 'I build web products and keep them running.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',
   projects: 'Projects',
-  partLink: 'See how it works',
   ai: {
     title: 'How I work with AI',
     intro: 'AI helps write the code. I make the decisions and check what could hurt a customer.',
@@ -28,9 +27,9 @@ export const home = {
       { id: "app", name: "The app" },
       { id: "billing", name: "Billing" },
       { id: "publishing", name: "Publishing" },
+      { id: "ai", name: "AI writing" },
       { id: "integrations", name: "Integrations" },
       { id: "access", name: "Team access" },
-      { id: "ai", name: "AI writing" },
       { id: "production", name: "Keeping it running" },
       { id: "seera", name: "Seera" },
     ],
@@ -61,8 +60,8 @@ export const home = {
   },
 };
 
-export const part = {
-  back: 'Back to all parts',
-  steps: 'How it worked',
+export const story = {
+  open: 'See how it works',
+  close: 'Close',
   hard: 'The hard part',
 };

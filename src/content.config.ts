@@ -21,14 +21,11 @@ const projects = defineCollection({
   }),
 });
 
-// The page behind one part of a project. Its file name is the part's drawing name.
-const parts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/parts' }),
+// Matched to its part by file name, which is the part's drawing name.
+const stories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
   schema: z
     .object({
-      title: z.string(),
-      description: z.string(),
-      intro: z.array(z.string()),
       steps: z.array(z.object({ title: z.string(), text: z.string() })),
       break: z.object({
         button: z.string(),
@@ -50,4 +47,4 @@ const parts = defineCollection({
     }),
 });
 
-export const collections = { projects, parts };
+export const collections = { projects, stories };

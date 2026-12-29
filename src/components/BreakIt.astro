@@ -1,8 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { part } from '../copy/en';
 
-type Data = CollectionEntry<'parts'>['data'];
+type Data = CollectionEntry<'stories'>['data'];
 interface Props {
   steps: Data['steps'];
   scenario: Data['break'];
@@ -11,29 +10,28 @@ const { steps, scenario } = Astro.props;
 const path = scenario.path.map(({ at, ...stop }) => ({ ...stop, step: steps.findIndex((s) => s.title === at) }));
 ---
 
-<section class="wrap mt-24 grid gap-x-16 sm:mt-36 md:grid-cols-2" id="break" data-path={JSON.stringify(path)}>
-  <h2 class="md:col-span-2">{part.steps}</h2>
-  <div class="sticky top-0 z-10 bg-white pt-6 pb-5 md:top-10 md:self-start md:pt-10" id="break-bar">
+<div class="break grid gap-x-16 md:grid-cols-2" data-path={JSON.stringify(path)}>
+  <div class="break-bar sticky top-18 z-[5] bg-white pt-3 pb-3 md:top-32 md:self-start md:py-0">
     <button type="button" class="button bg-accent text-lg">{scenario.button}</button>
-    <p aria-live="polite" class="mt-4 min-h-[4.2em] max-w-[24em] text-lg leading-snug font-bold sm:text-2xl sm:leading-snug">
+    <p aria-live="polite" class="mt-3 min-h-[3.9em] max-w-[24em] leading-snug font-bold sm:text-2xl sm:leading-snug">
       {scenario.hint}
     </p>
   </div>
-  <ol class="steps relative mt-6 scroll-mt-44 md:mt-12 md:scroll-mt-8">
+  <ol class="steps relative mt-3 scroll-mt-56 md:mt-0 md:scroll-mt-24">
     {
       steps.map((step) => (
         <li>
-          <h3 class="text-[clamp(24px,3vw,32px)]">{step.title}</h3>
+          <h4 class="text-[clamp(22px,3vw,32px)]">{step.title}</h4>
           <p class="mt-1.5 max-w-[30em]">{step.text}</p>
         </li>
       ))
     }
     <li class="marker" role="presentation" aria-hidden="true"><i class="sheet"></i></li>
   </ol>
-</section>
+</div>
 <noscript>
   <style>
-    #break-bar {
+    .break-bar {
       display: none;
     }
   </style>

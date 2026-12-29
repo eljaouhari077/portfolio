@@ -9,7 +9,6 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
-const address = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/preview.png', Astro.site);
 ---
 
@@ -20,9 +19,7 @@ const image = new URL('/preview.png', Astro.site);
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={address} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={address} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />

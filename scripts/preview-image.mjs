@@ -1,5 +1,5 @@
-// Draws public/preview.png, the picture shown when someone shares the site. Run it with `npm run preview-image`.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { home } from '../src/copy/en.ts';
 
@@ -23,5 +23,5 @@ await page.setContent(`
   <p>${home.previewRole}</p>
   ${machine}`);
 await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: new URL('public/preview.png', root).pathname });
+await page.screenshot({ path: fileURLToPath(new URL('public/preview.png', root)) });
 await browser.close();

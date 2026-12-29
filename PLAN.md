@@ -1,6 +1,6 @@
 # Portfolio plan
 
-Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Nothing is online.
+Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Step 5 is built and waits for the user. Nothing is online.
 
 Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style and motion.
 
@@ -65,7 +65,7 @@ Commit and push after each step. The user looks after steps 2 to 6.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
-5. Link preview image (the app machine) and final checks. Built, not yet approved. Speed, phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. A real cheap phone and a test email are left for the user.
+5. Link preview image (the app machine) and final checks. Built, not yet approved. Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. A real cheap phone and a test email are left for the user.
 6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
 7. Launch on Cloudflare, only after the user's yes.
 

@@ -12,7 +12,7 @@ steps:
     text: "Each network got the post in a format it accepted."
 break:
   button: Let a login run out
-  hint: "A small simulation. A login reaches the point where it can no longer renew by itself."
+  hint: "A small simulation. In a few days, a login will no longer be able to renew by itself."
   path:
     - at: Log in
     - at: Import

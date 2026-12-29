@@ -5,7 +5,7 @@ steps:
   - title: Reply
     text: "One inbox brought tweets, messages and mentions together."
   - title: Measure
-    text: "Each post's numbers were saved once a day for its first week, so users could see it grow."
+    text: "For almost every network, a post's numbers were saved once a day for its first week, so users could see it grow."
   - title: Stay in sync
     text: "When a post was scheduled, moved or published, open pages updated by themselves."
 hard:
@@ -14,5 +14,5 @@ notes:
   - title: The choice
     text: "The numbers went into Elasticsearch, which is made for adding them up and for searching text. The cost was a second system to run and keep in sync."
   - title: Built with
-    text: "Vue 2 and Firebase in the first product. Vue 3, Nuxt 3, Supabase Realtime and Elasticsearch in the second."
+    text: "Vue 2 and Firebase in the first product. Vue 3, Nuxt 3 and Supabase Realtime in the second. Elasticsearch for the numbers."
 ---

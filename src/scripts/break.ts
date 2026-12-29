@@ -7,6 +7,7 @@ interface Stop {
 }
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(width < 48rem)');
 const MOVE = 420;
 const PASS = 200;
 const READ = 2600;
@@ -80,7 +81,8 @@ function setUp(section: HTMLElement) {
     watcher.observe(section);
     hold(section, true);
     says.textContent = hint;
-    following = true;
+    following = phone.matches;
+    if (!following) list.scrollIntoView({ block: 'nearest' });
     for (const [i, stop] of path.entries()) {
       move(path[i - 1], stop);
       follow(stop);

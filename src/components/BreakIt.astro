@@ -18,7 +18,7 @@ const path = scenario.path.map(({ at, ...stop }) => ({ ...stop, step: steps.find
       {scenario.hint}
     </p>
   </div>
-  <Steps steps={steps} class="relative mt-3 md:mt-0 [&>li]:scroll-mt-60 md:[&>li]:scroll-mt-24">
+  <Steps steps={steps} class="relative mt-3 md:mt-0 md:scroll-mt-24 [&>li]:scroll-mt-60">
     <li class="marker" role="presentation" aria-hidden="true"><i class="sheet"></i></li>
   </Steps>
 </div>

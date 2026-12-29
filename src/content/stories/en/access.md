@@ -25,7 +25,7 @@ hard:
   text: "Anyone can send a request by hand, without the button. In the first product, the database rules compared the user in the login token with the owner saved on the account. If they did not match, the request was refused."
 notes:
   - title: The choice
-    text: "In the second product, these checks were in the server code. The cost was that every new endpoint had to remember its own check."
+    text: "In the second product, the server code checked that a user belonged to the workspace. The cost was that every new endpoint had to remember its own check."
   - title: Built with
     text: "Firebase and Firestore rules in the first product. Server code and PostgreSQL in the second."
 ---

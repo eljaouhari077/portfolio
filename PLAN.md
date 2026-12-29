@@ -1,6 +1,6 @@
 # Portfolio plan
 
-Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Step 5 is built and waits for the user. Nothing is online.
+Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Step 5 is built and waits for the test email. Nothing is online.
 
 Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style and motion.
 
@@ -65,7 +65,7 @@ Commit and push after each step. The user looks after steps 2 to 6.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
-5. Link preview image (the app machine) and final checks. Built; the image is approved (29 December 2026). Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. A real cheap phone and a test email are left for the user.
+5. Link preview image (the app machine) and final checks. Built; the image is approved (29 December 2026). Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. The user tried it on their own phone and it looks good (29 December 2026). The test email is left for the user.
 6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
 7. Launch on Cloudflare, only after the user's yes.
 
@@ -117,4 +117,3 @@ If a feature breaks a limit, the feature goes.
 - CV: the user will send it when it is done. Its web copy shows the site email and no phone number. Until then the button stays hidden. Check the site text against the final CV.
 - The user has to send a test email to the site address and check that it arrives. Replying from that address may need a separate email service.
 - TypeScript lights up only Publishing and Integrations in "Pick a tool". The user may name more.
-- Test on a real cheap phone. Only a simulated slow one was tested.

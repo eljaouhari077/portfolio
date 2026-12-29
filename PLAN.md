@@ -65,8 +65,8 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
-5. French. On hold: do not start until the user says everything else is done (user, 29 December 2026).
-6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
+5. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
+6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
 7. Launch on Cloudflare, only after the user's yes.
 
 ## Hypefury facts, from `~/career-ops` (29 December 2026)

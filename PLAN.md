@@ -25,7 +25,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 **Home**, in this order:
 
-1. Intro: name, role, headline, availability, and email, as one block of large text with the email inside the sentence. The link down to the AI section sits in the header. No subtext, no buttons: the user found the first version cluttered and the headline, subtext and two buttons layout typical of AI-made sites (29 December 2026).
+1. Intro: name, role and "open to remote roles", email, one short headline. The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Project cards: Hypefury large, with one drawing that moves briefly, a few lines including one on mentoring, and a link to its page. Seera small, all its text on the card, no page of its own.
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it.
@@ -39,10 +39,9 @@ Also a "page not found" page. French pages sit under `/fr/`, each with its own l
 
 ### Draft wording for the intro
 
-- Headline: "I build web products from the database to the screen, and keep them running."
+- Headline: "I build web products and keep them running."
 - The list of Hypefury parts moved to the Hypefury card.
-- Availability (approved): "Open to remote senior full-stack roles. Also available for freelance projects."
-- AI link in the header: "How I work with AI".
+- Availability (approved, now in the contact section): "Open to remote senior full-stack roles. Also available for freelance projects."
 
 ### Decided, with reasons
 

@@ -45,7 +45,7 @@ test('a machine stops when it leaves the screen', async ({ page }) => {
   await page.goto('/');
   await jump(page, await cardTop(page));
   await expect.poll(() => moving(page)).toEqual(['publishing']);
-  await jump(page, 0);
+  await jump(page, await page.evaluate(() => document.body.scrollHeight));
   await expect.poll(() => moving(page), { timeout: 400 }).toEqual([]);
 });
 

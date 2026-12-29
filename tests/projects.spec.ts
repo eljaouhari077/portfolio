@@ -7,7 +7,7 @@ for (const width of [390, 1440]) {
     const seera = page.getByRole('tab', { name: 'Seera' });
     await expect(page.getByRole('tabpanel')).toContainText('Social media scheduling');
 
-    await page.getByRole('heading', { name: 'The app' }).evaluate((h) => h.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.getByRole('heading', { name: 'Keeping it running' }).evaluate((h) => h.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(seera).toBeInViewport({ ratio: 1 });
     await seera.click();
 

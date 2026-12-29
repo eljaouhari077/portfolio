@@ -27,13 +27,13 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 1. Intro: name, role and "open to remote roles", email, one short headline. The Hypefury drawing follows at once, with no "Projects" title. The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
-   - Hypefury: the seven parts, each with its drawing, one line on what it does and one on the user's part. Then mentoring and technical decisions.
+   - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The app, Billing, Publishing, Integrations, Team access, AI writing, Keeping it running. The app comes first so the page does not open on publishing. Then mentoring and technical decisions.
    - Seera: one drawing and four steps.
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it.
 5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
 
-**Seven part pages** (such as `/hypefury/publishing`), each linking to the next: Publishing, Integrations, Billing, Production, AI writing, Team access, The app.
+**Seven part pages** (such as `/hypefury/publishing`), each linking to the next, in the home page order. "Production" is now called "Keeping it running": the user disliked the old title.
 
 Also a "page not found" page. French pages sit under `/fr/`, each with its own link. English is the default, with a clear "Français" link at the top.
 
@@ -57,7 +57,7 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 1. Save the plan. Done.
-2. Home page in English, with one new drawing. Built, waiting for review. The new drawing is the conveyor (`src/components/drawings/Publishing.astro`). The others are still the sample's images, in `src/assets/sample/`.
+2. Home page in English, with one new drawing. Built, waiting for review. Two drawings are redrawn, the conveyor and the app (`src/components/drawings/`). The others are still the sample's images, in `src/assets/sample/`.
 3. The Publishing page. (There is no separate Hypefury page any more: its content is on the home page.) Each part on the home page then links to its page.
 4. The other six part pages and their drawings.
 5. French, once all the English is approved.
@@ -68,10 +68,10 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 
 - 2019 to 2026, senior from 2023. The job has ended, so use the past tense.
 - Two products. In the second, every network stands on its own.
-- Seven parts: Publishing, Integrations, Billing, Production, AI writing, Team access, The app (editor, inbox, analytics, live updates).
+- Seven parts. "The app" covers the editor, inbox, analytics and live updates.
 - Express and PostgreSQL belong to the Paddle backend only, not the first Stripe version. Vue 3 and Nuxt 3 came with the second product, from 2024.
-- Billing: first versions of Stripe and Paddle (both confirmed by the user, 29 December 2026), running side by side. Active Stripe customers stayed on Stripe, and the Paddle team moved them later. Never say this work migrated them.
-- Say "first version of": teammates extended publishing and billing.
+- Billing: the Stripe integration and the Paddle backend, running side by side. Active Stripe customers stayed on Stripe, and the Paddle team moved them later. Never say this work migrated them.
+- Say "built", never "first version" (user, 29 December 2026). Teammates extended publishing and billing later: say so if asked, and never claim "alone".
 
 ## AI
 
@@ -91,7 +91,7 @@ The user says the contract does not stop them talking about the work, including 
 
 ## What visitors can break
 
-Five of the seven part pages have a break button: Publishing, Integrations, Billing, Production and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
+Five of the seven part pages have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
 
 ## Limits, so it never gets heavy
 

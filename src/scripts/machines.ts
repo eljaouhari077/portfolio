@@ -43,7 +43,8 @@ const observer = new IntersectionObserver(
     }
     if (!active) next();
   },
-  { threshold: [0, 0.6] },
+  // The project buttons cover the top 80px while scrolling.
+  { threshold: [0, 0.6], rootMargin: '-80px 0px 0px' },
 );
 for (const machine of document.querySelectorAll<HTMLElement>('[data-machine]')) observer.observe(machine);
 

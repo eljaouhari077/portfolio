@@ -1,4 +1,5 @@
 ---
+import App from './drawings/App.astro';
 import Publishing from './drawings/Publishing.astro';
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
 }
 const { name, class: className } = Astro.props;
 
-const redrawn: Record<string, typeof Publishing> = { publishing: Publishing };
+const redrawn: Record<string, typeof Publishing> = { app: App, publishing: Publishing };
 const Redrawn = redrawn[name];
 
 const samples = import.meta.glob<string>('../assets/sample/*.svg', { query: '?raw', import: 'default', eager: true });

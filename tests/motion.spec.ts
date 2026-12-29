@@ -37,14 +37,14 @@ test('machines play when scrolled to, one at a time', async ({ page }) => {
     }
     return { all: [...all], most };
   });
-  expect(seen.all).toEqual(expect.arrayContaining(['publishing', 'wire', 'check']));
+  expect(seen.all).toEqual(expect.arrayContaining(['app', 'publishing', 'wire', 'check']));
   expect(seen.most).toBe(1);
 });
 
 test('a machine stops when it leaves the screen', async ({ page }) => {
   await page.goto('/');
   await jump(page, await partTop(page));
-  await expect.poll(() => moving(page)).toEqual(['publishing']);
+  await expect.poll(() => moving(page)).toEqual(['app']);
   await jump(page, await page.evaluate(() => document.body.scrollHeight));
   await expect.poll(() => moving(page), { timeout: 400 }).toEqual([]);
 });
@@ -52,19 +52,19 @@ test('a machine stops when it leaves the screen', async ({ page }) => {
 test('hovering a finished machine plays it again', async ({ page }) => {
   await page.goto('/');
   await jump(page, await partTop(page));
-  await expect.poll(() => moving(page)).toEqual(['publishing']);
+  await expect.poll(() => moving(page)).toEqual(['app']);
   await expect.poll(() => moving(page)).toEqual([]);
   await firstPart(page).hover();
-  await expect.poll(() => moving(page)).toEqual(['publishing']);
+  await expect.poll(() => moving(page)).toEqual(['app']);
 });
 
 test('hovering a part does not play its drawing while that is off screen', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
   await page.goto('/');
-  await jump(page, (await partTop(page)) + 260);
-  await firstPart(page).getByText('I suggested the queue').hover();
+  await jump(page, (await partTop(page)) + 230);
+  await firstPart(page).getByText('I built the inbox').hover();
   await page.waitForTimeout(200);
-  expect(await moving(page)).not.toContain('publishing');
+  expect(await moving(page)).not.toContain('app');
 });
 
 test('nothing moves when the visitor asks for reduced motion', async ({ page }) => {

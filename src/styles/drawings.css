@@ -5,6 +5,16 @@
   overflow: visible;
 }
 
+/* The pencil taps, then the numbers grow. */
+.go .pencil {
+  animation: pencil 0.3s ease-in-out 3;
+}
+@keyframes pencil {
+  50% {
+    transform: translate(-26px, 5px);
+  }
+}
+
 /* 173px is the gap between two posts, so each run ends on the picture it started from. */
 .post-out {
   opacity: 0;

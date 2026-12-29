@@ -39,8 +39,7 @@ const { Content } = await render(project);
             />
             <div class:list={[i % 2 === 1 && 'md:order-1']}>
               <h3 class="text-[clamp(32px,5vw,52px)]">{part.title}</h3>
-              <p class="mt-3 text-xl leading-snug">{part.text}</p>
-              <p class="mt-2 max-w-[28em]">{part.mine}</p>
+              <p class="mt-4 max-w-[30em] text-lg">{part.text}</p>
             </div>
           </div>
         </li>

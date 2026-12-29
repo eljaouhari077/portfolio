@@ -5,6 +5,7 @@ export const home = {
   name: 'El Mahdi El Jaouhari',
   role: 'Senior full-stack engineer with 7+ years of experience, open to remote roles',
   previewRole: 'Senior full-stack engineer',
+  previewDetails: ['7+ years of experience', 'Open to remote roles', 'eljaouhari.dev'],
   previewAlt: 'El Mahdi El Jaouhari, senior full-stack engineer, above a line drawing of a small machine with a bar chart on its screen',
   headline: 'I build web products and keep them running.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',

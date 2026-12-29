@@ -17,10 +17,13 @@ await page.setContent(`
     body { margin: 0; padding: 64px 72px; color: #111; background: #fff; font-family: Figtree; }
     h1 { margin: 0; font-size: 100px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
     p { margin: 20px 0 0; font-size: 38px; font-weight: 500; }
+    ul { position: absolute; left: 72px; bottom: 60px; margin: 0; padding: 0; list-style: none; font-size: 30px; line-height: 1.5; }
+    li:last-child { font-weight: 800; }
     svg { position: absolute; right: 72px; bottom: 56px; width: 660px; overflow: visible; }
   </style>
   <h1>${home.name}</h1>
   <p>${home.previewRole}</p>
+  <ul>${home.previewDetails.map((line) => `<li>${line}</li>`).join('')}</ul>
   ${machine}`);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: fileURLToPath(new URL('public/preview.png', root)) });

@@ -65,7 +65,7 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built, waiting for the user's review.
 4. The other six stories. Built, waiting for the user's review.
-5. French, once all the English is approved.
+5. French. On hold: do not start until the user says everything else is done (user, 29 December 2026).
 6. Link preview image. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
 7. Launch on Cloudflare, only after the user's yes.
 

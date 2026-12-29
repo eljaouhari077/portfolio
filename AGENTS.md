@@ -4,7 +4,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 ## Where things stand (29 December 2026)
 
-- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and wait for the user's review. Next: step 5, French, once the English is approved.
+- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and wait for the user's review. French (step 5) is on hold: do not start it until the user says everything else is done.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
 

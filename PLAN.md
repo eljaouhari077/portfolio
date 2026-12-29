@@ -69,6 +69,14 @@ Commit and push after each step. The user looks after steps 2 to 6.
 6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
 7. Launch on Cloudflare, only after the user's yes.
 
+### To discuss on 30 December 2026
+
+Asked for by the user on 29 December 2026. Nothing is decided yet, so do not build before that talk.
+
+- **CV button:** needs the final CV from the user. See "Still open".
+- **Light and dark theme:** new. The style is a white page with black lines, and the drawings have their black and white written into them, so each one needs a dark version of its colours. To decide: follow the visitor's system, a switch, or both.
+- **French version:** step 6. Best done last, so text added by the other two is translated once.
+
 ## Hypefury facts, from `~/career-ops` (29 December 2026)
 
 - 2019 to 2026, senior from 2023. The job has ended, so use the past tense.

@@ -1,21 +1,70 @@
 # Portfolio plan
 
-Status: sample approved, 29 December 2026. The real site is not built. The current sample is `prototypes/clickable/sample.html`. Facts last checked against `~/career-ops` at 20:10.
+Status: plan agreed with the user, 29 December 2026. The real site is not built. Next is build step 2, and it waits for the user's go.
+
+Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style, motion and part-page layout.
 
 ## Idea
 
-Each project is a small line-drawn machine. It works, visitors can break it, and it recovers. The machine shows the engineering instead of listing it.
+Each part of Hypefury is a small line-drawn machine. The site shows the engineering instead of listing it.
 
-- **For:** hiring managers first, on phone and PC. (Assumed, not yet confirmed.)
-- **Style:** white page, black line drawing, one orange accent, bold sans type. Reference: `prototypes/round-10/3-one-line.png` and the clickable sample.
-- **At launch:** Hypefury (large) and Seera (small). AI projects stay hidden until each is finished.
-- **Languages:** English and French.
-- **Stack:** Astro, one Markdown file per project with a `draft` switch. No blog.
+- **For:** hiring managers for remote senior full-stack roles first, freelance clients second.
+- **Style:** white page, black line drawing, one orange accent, bold sans type (Figtree).
+- **At launch:** Hypefury (large) and Seera (small). The user's own AI projects stay hidden until finished, then join as new cards.
+- **Languages:** English and French launch together. The user approves the English, then the French is written and the user checks it.
+
+## Stack
+
+- Astro and Tailwind. One small plain CSS file for the drawing animations, a little TypeScript for the buttons. No React, Vue or animation library.
+- Projects are Markdown files with a `draft` switch. No blog.
+- Hosting: Cloudflare free plan, at `eljaouhari.dev` (the user owns it, already in Cloudflare).
+- Visitor stats: Cloudflare's, without cookies.
+- Link preview image: one of the redrawn machines, with name and role.
 
 ## Pages
 
-- **Home:** name, role, one sentence, CV and contact; the seven Hypefury parts on one line; how I work with AI; pick a tool; how I mentor; Seera; contact.
-- **Detail pages:** one for each Hypefury part, with its own link. The "break it" buttons go here.
+**Home**, in this order:
+
+1. Intro: name, role, headline, availability, email, and one line about AI that links down to the AI section.
+2. Project cards: Hypefury large, with one drawing that moves briefly, a few lines including one on mentoring, and a link to its page. Seera small, all its text on the card, no page of its own.
+3. How I work with AI (five steps).
+4. Pick a tool: choosing one lights up the parts that used it.
+5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
+
+**Hypefury page** (`/hypefury`): short intro, the seven parts, then mentoring and technical decisions.
+
+**Seven part pages** (such as `/hypefury/publishing`), each linking to the next: Publishing, Integrations, Billing, Production, AI writing, Team access, The app.
+
+Also a "page not found" page. French pages sit under `/fr/`, each with its own link. English is the default, with a clear "Français" link at the top.
+
+### Draft wording for the intro
+
+- Headline: "I build web products from the database to the screen, and keep them running."
+- Below it: "At Hypefury, that meant publishing, billing, AI writing, team access and the app itself."
+- Availability (approved): "Open to remote senior full-stack roles. Also available for freelance projects."
+- AI line: "I use AI to help write code, and I check the risky parts by hand."
+
+### Decided, with reasons
+
+- The site must not revolve around publishing. "Thousands of posts a day" belongs on the Publishing page, not in the headline.
+- No game on the home page for now. The break buttons stay on the part pages.
+- Projects come before the AI section: proof first. Revisit if the user mainly applies for AI-focused jobs.
+
+## Drawings
+
+Redraw all of them as clean vector lines, traced from the approved images, with the same look. No new image generation. Animations are short and fast: each plays when it appears, on mouse-over and when its page opens, then stops. The user approves one drawing before the rest are made.
+
+## Build steps
+
+Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
+
+1. Save the plan. Done.
+2. Home page in English, with one new drawing.
+3. Hypefury page and the Publishing page.
+4. The other six part pages and their drawings.
+5. French, once all the English is approved.
+6. Final checks: speed, phones, keyboard, links, a real cheap phone, a test email.
+7. Launch on Cloudflare, only after the user's yes.
 
 ## Hypefury facts, from `~/career-ops` (29 December 2026)
 
@@ -31,12 +80,20 @@ Each project is a small line-drawn machine. It works, visitors can break it, and
 - **AI writing (Hypefury part, real RAG, used by customers):** old posts go in, the closest ones light up, a new draft comes out. It runs, it does not break.
 - Story: embeddings of the user's past posts in Postgres (pgvector); the closest ones go to the model as examples; the user picks GPT, Claude or Gemini with their own key; several versions; code checks the length; the user approves before anything goes out.
 - Limits: say "I built it", never "alone". Quality was judged by hand, so claim no evals and no AI judge. No usage numbers.
-- **How I work with AI (its own home page section, asked for by the user):** five steps: question the plan, specify, split into small tickets, review by several models, check the risky parts by hand. Source: "Agentic Engineering Workflow" in `article-digest.md`. A still drawing, or one light animation.
+- **How I work with AI (its own home page section, asked for by the user):** five steps: question the plan, specify, split into small tickets, review by several models, check the risky parts by hand. Source: "Agentic Engineering Workflow" in `article-digest.md`. One small drawing per step, as in the sample.
 - **Own AI projects (evals, MCP):** hidden until finished.
+
+### The double-post fix (confirmed by the user, 29 December 2026)
+
+This is "the hard part" on the Publishing page. Twitter accepted a tweet, but the app failed before saving its ID, so the retry sent it again. In April 2025 the user changed the order: remove the job once Twitter confirms, then save the ID. State the cost: a thread can stop partway instead of posting twice. Never say "exactly once".
+
+### What may be said
+
+The user says the contract does not stop them talking about the work, including how it was built. Never show Hypefury code, screenshots or customer data.
 
 ## What visitors can break
 
-Five of the seven detail pages have a break button: Publishing, Integrations, Billing, Production and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`). Seera has nothing to break.
+Five of the seven part pages have a break button: Publishing, Integrations, Billing, Production and Team access. AI writing and The app just run. The steps and messages are in `prototypes/clickable/content.json` (`sim`).
 
 ## Limits, so it never gets heavy
 
@@ -52,31 +109,7 @@ If a feature breaks a limit, the feature goes.
 
 ## Still open
 
-- Final wording: the CV is being rewritten in `~/career-ops` (`output/cv-draft-payload.json`). Check the site text against it once it is final.
-- Confirm the double-post fix before it is told as a story.
-- Does Hypefury need to approve the text?
-- Clean redraw of the machine parts for the real site.
-
-## Home page topics (Astra and Gemini consulted, 29 December 2026)
-
-Both gave the same top five: publishing, integrations, billing, production, technical direction.
-
-- Machine parts: Publishing (with the PostgreSQL queue choice), Integrations, Billing, Production (with tests and releases), AI writing, Team access.
-- Outside the machine: technical direction, how I work with AI, resume builder.
-- Analytics and live updates went into a seventh part, The app. The second-product story is two sentences on the home page.
-- Dropped: registered-user count.
-- Both warned that the multi-agent workflow invites hard questions. The user wants the section, so it stays short: planning, tests and manual checks first.
-- The words must work without touching the machine.
-- Variants: `prototypes/round-10/`. The user chose number 3, the line, with more space.
-
-## Layout (user feedback, 29 December 2026)
-
-- The page was too full. The home page now shows one drawing, a name and one short sentence per part.
-- Clicking a part opens its full story: steps, the hard part, the choice and its cost, my part. On the real site each one gets its own page and link.
-- "How I work with AI" is its own section, a five-step workflow from start to finish, showing who does what.
-- Clickable sample: `prototypes/clickable/sample.html`, text in `content.json`.
-- The user found the background and skills tables too much like a CV. Background is gone (the CV covers it). Skills became "Pick a tool": choosing one lights up the parts that used it.
-- Every detail page has a small simulation. An orange post moves through the steps. Five can be broken: publishing, integrations, billing, production and team access.
-- The version before this change is `prototypes/clickable/sample-before-tools.html`.
-- The user approved this direction ("yes this looks good", 29 December 2026). Added next: the Figtree font (open licence, `fonts/OFL.txt`) and moving drawings. Each drawing moves once when it comes into view, on mouse-over and when opened, then stops.
-- Drawing pieces are cut in `drawings.py`. `sample-before-motion.html` is the version before the motion.
+- CV: the user will send it when it is done. Its web copy shows the site email and no phone number. Until then the button stays hidden. Check the site text against the final CV.
+- The user has to send a test email to the site address and check that it arrives. Replying from that address may need a separate email service.
+- TypeScript lights up only Publishing and Integrations in "Pick a tool". The user may name more.
+- Test on a real cheap phone. Only a simulated slow one was tested.

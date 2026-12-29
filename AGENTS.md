@@ -4,9 +4,9 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 ## Where things stand (29 December 2026)
 
-- The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for layout, text, style and motion.
-- The real site is not built. The last question, still unanswered: may the real Astro site be built now? Wait for a yes.
-- Proposed build: home page plus one page with its own link for each of the seven Hypefury parts. English first, then French after the user approves the English.
+- The plan is agreed. The real site is not built. Next is build step 2 in `PLAN.md`: wait for the user to say start.
+- Work step by step and show the user each result. Do not build it all at once.
+- The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style, motion and part-page layout. Page order and home page content changed since: follow `PLAN.md`.
 
 ## Sample files, in `prototypes/clickable/`
 
@@ -17,21 +17,18 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 - Facts come from `~/career-ops` (`article-digest.md`, `interview-prep/my-stories.md`, `cv.md`). Read only. Check for changes before writing copy: the CV is still being rewritten.
 - Never invent numbers or results. Never say "lead", "alone" or "exactly once". Say "first version of" for publishing and billing.
-- No phone number or email on the site. No Hypefury code, screenshots or customer data.
+- The only email on the site is `elmahdi@eljaouhari.dev`. Never show the user's phone number or private email, including in the CV copy. No Hypefury code, screenshots or customer data.
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".
 - Nothing goes online without the user's yes.
 - Image generation has cost about $1.23 so far. Ask before making more.
 
 ## Still open
 
-- CV button: waits for the final CV.
-- Clean redraw of the drawings: the current ones are cut from mockups and rough up close.
-- The user must confirm the fix for threads that posted twice before it is told as a story.
-- Does Hypefury need to approve the text?
-- TypeScript lights up only Publishing and Integrations. The user may name more.
-- Test on a real cheap phone. Only a simulated slow one was tested.
-- The user's own AI projects stay hidden until finished.
-- Git: private GitHub repo `eljaouhari077/portfolio`. Site captures in `research/` are not in it.
+See "Still open" in `PLAN.md`.
+
+## Git
+
+Private GitHub repo `eljaouhari077/portfolio`. Site captures in `research/` are not in it.
 
 ## Agent skills
 

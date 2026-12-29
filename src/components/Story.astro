@@ -34,8 +34,11 @@ const { part, story } = Astro.props;
 </section>
 <noscript>
   <style>
-    .story[hidden] {
-      display: block !important;
+    /* Tailwind hides [hidden] with !important in this layer, which beats any rule outside it. */
+    @layer base {
+      .story[hidden] {
+        display: block !important;
+      }
     }
     .story-button,
     .story [data-close] {

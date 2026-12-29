@@ -4,6 +4,8 @@ export const home = {
     'Senior full-stack engineer in Agadir, Morocco. Open to remote senior full-stack roles, and available for freelance projects.',
   name: 'El Mahdi El Jaouhari',
   role: 'Senior full-stack engineer with 7+ years of experience, open to remote roles',
+  previewRole: 'Senior full-stack engineer',
+  previewAlt: 'El Mahdi El Jaouhari, senior full-stack engineer, above a line drawing of a small machine with a bar chart on its screen',
   headline: 'I build web products and keep them running.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',
   projects: 'Projects',

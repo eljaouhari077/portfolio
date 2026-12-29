@@ -1,0 +1,12 @@
+import { expect, test } from '@playwright/test';
+
+test.use({ javaScriptEnabled: false });
+
+test('without JavaScript, every project and story can be read and no button is dead', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('A resume and cover letter builder')).toBeVisible();
+  const stories = page.locator('.story');
+  await expect(stories).toHaveCount(7);
+  await expect(stories.filter({ visible: true })).toHaveCount(7);
+  await expect(page.locator('button').filter({ visible: true })).toHaveCount(0);
+});

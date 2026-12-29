@@ -1,0 +1,58 @@
+---
+import { resumeDemo as copy } from '../copy/en';
+
+const weakSpots = copy.sections.length;
+const arrows = [
+  { step: -1, label: copy.up, path: 'M5 15l7-7 7 7' },
+  { step: 1, label: copy.down, path: 'M5 9l7 7 7-7' },
+];
+---
+
+<div class="resume-demo grid items-center gap-x-16 gap-y-6 py-3 md:grid-cols-2" data-moved={copy.moved}>
+  <div>
+    <h3 class="text-[clamp(32px,5vw,52px)]">{copy.title}</h3>
+    <p class="mt-4 max-w-[30em] text-lg">{copy.hint}</p>
+    <p class="sr-only" aria-live="polite" data-says></p>
+  </div>
+
+  <div class="resume">
+    <header class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-2xl font-black tracking-[-0.03em]">{copy.name}</p>
+        <p>{copy.role}</p>
+      </div>
+      <div class="w-28 flex-none sm:w-36">
+        <p class="flex items-baseline justify-between font-bold">{copy.score} <output class="text-3xl leading-none font-black tracking-[-0.03em]">{100 - weakSpots * 20}</output></p>
+        <div class="mt-1.5 h-4 overflow-hidden rounded-full border-2" aria-hidden="true"><i class="resume-bar block h-full bg-accent"></i></div>
+      </div>
+    </header>
+    {copy.sections.map(({ title, line, weak }, i) => (
+      <section data-section={title} style={`order:${i}`}>
+        <div class="resume-heading">
+          <h4>{title}</h4>
+          {arrows.map(({ step, label, path }) => (
+            <button type="button" data-step={step} aria-label={label.replace('{section}', title)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path} /></svg>
+            </button>
+          ))}
+        </div>
+        {line && <p>{line}</p>}
+        <div class="grid">
+          <p class="resume-before">{weak.before}</p>
+          <p class="resume-after">{weak.after}</p>
+        </div>
+        <button type="button" aria-pressed="false" data-fix>{weak.button}</button>
+      </section>
+    ))}
+  </div>
+</div>
+<noscript>
+  <style>
+    .resume-demo {
+      display: none;
+    }
+  </style>
+</noscript>
+<script>
+  import '../scripts/resume';
+</script>

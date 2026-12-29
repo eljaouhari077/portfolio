@@ -8,13 +8,13 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
-    // One drawing for the whole project. Without it, each part brings its own.
-    drawing: z.string().optional(),
+    // The small resume editor, after the parts.
+    demo: z.boolean().default(false),
     parts: z.array(
       z.object({
         title: z.string(),
         text: z.string(),
-        drawing: z.string().optional(),
+        drawing: z.string(),
       }),
     ),
     draft: z.boolean().default(false),

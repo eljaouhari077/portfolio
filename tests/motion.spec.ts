@@ -62,7 +62,7 @@ test('hovering a part does not play its drawing while that is off screen', async
   await page.setViewportSize({ width: 400, height: 800 });
   await page.goto('/');
   await jump(page, (await partTop(page)) + 230);
-  await firstPart(page).getByText('Built the inbox').hover();
+  await firstPart(page).getByText('Built core parts').hover();
   await page.waitForTimeout(200);
   expect(await moving(page)).not.toContain('app');
 });

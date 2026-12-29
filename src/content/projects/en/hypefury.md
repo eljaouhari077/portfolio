@@ -1,31 +1,27 @@
 ---
 title: Hypefury
-summary: Social media scheduling, 2019 to 2026. Senior engineer from 2023.
+summary: A social media scheduling app with 100,000+ registered users and 10,000+ subscriptions. 2019 to 2026, senior engineer from 2023. Owned much of the architecture and made decisions that shaped the product.
 order: 1
 parts:
-  - title: The app
+  - title: The dashboard
     drawing: app
-    text: "Built the inbox, where users read and answered tweets, messages and mentions in one place. Also added live updates: when a post moved, every open page updated by itself."
+    text: "Built core parts of the screens users worked in every day, such as one inbox for their tweets, messages and mentions, and the stats for each post."
   - title: Billing
     drawing: billing
-    text: "Built the Stripe integration and the Paddle backend, running side by side for 10,000+ subscriptions. Payment messages can arrive twice or in the wrong order, so each one was checked and older ones were ignored."
+    text: "Built payments with Stripe and Paddle, both running at the same time. The webhook code checked signatures, was idempotent and ignored out-of-order events, so a repeated or late webhook could not mess up a customer's plan."
   - title: Publishing
     drawing: publishing
-    text: "Designed and built the system that sent thousands of posts a day to six networks. Each network had its own queue in PostgreSQL. After an unclear answer on a text post, it checked the user's latest posts before sending again."
+    text: "Designed and built the system that sent thousands of posts a day to six social networks. If one network had a problem, its posts were tried again later, and the other networks kept going."
   - title: AI writing
     drawing: ai
-    text: "Built AI drafts that sounded like the user. The system found their closest past posts and gave them to GPT, Claude or Gemini as examples. Code then checked the length for each network."
+    text: "Built AI drafts that sounded like the user, with RAG. Their past posts were stored as vectors, and the closest ones went to the model as examples. It worked with several AI providers, and users picked the one they wanted."
   - title: Integrations
     drawing: integrations
-    text: "Built most of the logins for the six networks. They renewed by themselves, and users got an email before one ran out for good. Patched our login library, which did not support Threads."
+    text: "Built most of the connections to X, LinkedIn, Instagram, Threads, Bluesky and TikTok. Users logged in once, and got an email if they had to do it again."
   - title: Team access
     drawing: access
-    text: "Built the flow where a ghostwriter drafted and the owner approved. Accepted drafts were locked. Permissions were checked on the server, because hiding a button protects nothing."
+    text: "Built draft approval for teams: writers prepared posts, and only the account owner could approve them. On each approval, the server compared the user in the login token with the account's owner, and refused it if they did not match."
   - title: Keeping it running
     drawing: production
-    text: "On call: traced failures through logs and the database, and repaired customer data. Added Sentry, and set up releases so that a failed test blocked them."
+    text: "Was on call for production: traced bugs through the logs and the database, fixed them and repaired customer data. Added Sentry for error tracking, and a CI/CD pipeline that blocked a release if a test failed."
 ---
-
-Before a big feature, developers brought me their plan. We fixed the problems <mark>before any code was written.</mark>
-
-Mentored 3 developers, reviewed code and made many of the technical decisions on a team of 5 to 6.

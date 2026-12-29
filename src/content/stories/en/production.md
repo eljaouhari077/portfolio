@@ -27,7 +27,7 @@ hard:
   text: "Users often found errors before the team did, and some never reported them. Sentry was added in 2026 for that reason. It saved a lot of back and forth with users."
 notes:
   - title: The choice
-    text: "In the first product, staging updated by itself after the tests passed, but a person started every production release."
+    text: "At first, staging updated by itself after the tests passed, but a person started every production release."
   - title: Built with
-    text: "GitHub Actions and Google Cloud, then Playwright and Sentry in the second product."
+    text: "GitHub Actions, Google Cloud, Playwright and Sentry."
 ---

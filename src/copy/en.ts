@@ -27,7 +27,7 @@ export const home = {
     intro: 'See where I used it.',
     usedIn: 'Used in:',
     places: [
-      { id: "app", name: "The app" },
+      { id: "app", name: "The dashboard" },
       { id: "billing", name: "Billing" },
       { id: "publishing", name: "Publishing" },
       { id: "ai", name: "AI writing" },
@@ -37,15 +37,15 @@ export const home = {
       { id: "seera", name: "Seera" },
     ],
     list: [
-      { name: "TypeScript", places: ["app", "billing", "publishing", "ai", "integrations"], text: "The second product was written in it, from the screens to the workers that published." },
+      { name: "TypeScript", places: ["app", "billing", "publishing", "ai", "integrations"], text: "Used from the screens to the workers that published." },
       { name: "Node.js", places: ["publishing", "integrations", "billing"], text: "It ran the workers that published, and the Paddle backend." },
       { name: "PostgreSQL", places: ["publishing", "billing", "ai", "access"], text: "It held the posts, the queues, the plans and the past posts the AI searched." },
-      { name: "Vue and Nuxt", places: ["app"], text: "Vue 2 in the first product, then Vue 3 and Nuxt 3 in the second." },
+      { name: "Vue and Nuxt", places: ["app"], text: "The screens were built with Vue 2, Vue 3 and Nuxt 3." },
       { name: "React and Next.js", places: ["seera"], text: "The resume editor, with its live preview." },
       { name: "RAG", places: ["ai"], text: "It found the user's closest past posts before the AI wrote." },
       { name: "Stripe and Paddle", places: ["billing"], text: "Two payment providers, running side by side." },
       { name: "Elasticsearch", places: ["app"], text: "It stored each post's daily numbers and searched the text." },
-      { name: "Firebase and Google Cloud", places: ["access", "app", "production"], text: "The first product ran on them: data, live updates, access rules and logs." },
+      { name: "Firebase and Google Cloud", places: ["access", "app", "production"], text: "They handled data, live updates, access rules and logs." },
       { name: "AWS S3", places: ["integrations"], text: "Large files went there straight from the browser." },
       { name: "Docker", places: ["production"], text: "It ran the test environment for Playwright." },
       { name: "Playwright", places: ["production"], text: "It clicked through the app and caught what a change broke." },
@@ -67,4 +67,20 @@ export const story = {
   open: 'See how it works',
   close: 'Close',
   hard: 'The hard part',
+};
+
+export const resumeDemo = {
+  title: 'Try the editor',
+  hint: 'This is a small copy, with an invented person. Move the sections and fix what is underlined.',
+  up: 'Move {section} up',
+  down: 'Move {section} down',
+  moved: '{section} is now number {place}.',
+  score: 'Score',
+  name: 'Your Name',
+  role: 'Web developer',
+  sections: [
+    { title: 'Summary', line: '', weak: { button: 'Add a summary', before: 'No summary yet', after: 'Web developer with four years in online shops. Likes fast pages and clear forms.' } },
+    { title: 'Experience', line: 'Web developer, Corner Shop, 2018 to 2022', weak: { button: 'Give details', before: 'Worked on the website.', after: 'Rebuilt the checkout, so customers could pay in two steps, not five.' } },
+    { title: 'Skills', line: 'HTML, CSS, JavaScript', weak: { button: 'Fix the spelling', before: 'Project managment', after: 'Project management' } },
+  ],
 };

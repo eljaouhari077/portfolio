@@ -1,67 +1,56 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { story as copy } from '../copy/en';
 import Curve from './Curve.astro';
 import Drawing from './Drawing.astro';
+import ResumeDemo from './ResumeDemo.astro';
 import Story from './Story.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { summary, drawing, parts } = project.data;
-const { Content } = await render(project);
+const { summary, demo, parts } = project.data;
 const stories = new Map((await getCollection('stories')).map(({ id, data }) => [id, data]));
-const storyOf = (name = '') => stories.get(`en/${name}`);
+const storyOf = (name: string) => stories.get(`en/${name}`);
 ---
 
 <p class="text-xl leading-snug font-bold text-balance">{summary}</p>
-{
-  drawing ? (
-    <div class="mt-10 grid items-start gap-10 sm:mt-14 md:grid-cols-2 md:gap-16">
-      <div data-hover data-autoplay class="max-w-[70%] md:sticky md:top-32 md:max-w-none">
-        <Drawing name={drawing} />
+<ol class="mt-8 sm:mt-10">
+  {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
+    <li id={part.story && part.drawing} class="scroll-mt-24">
+      {i > 0 && <Curve toRight={i % 2 === 1} />}
+      <div class="grid items-center gap-5 py-3 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
+        <Drawing
+          name={part.drawing}
+          class={`w-[72%] md:w-full md:max-w-[480px] ${i % 2 ? 'ml-auto md:order-2' : ''}`}
+        />
+        <div class:list={[i % 2 === 1 && 'md:order-1']}>
+          <h3 id={part.story && `${part.drawing}-title`} class="text-[clamp(32px,5vw,52px)]">{part.title}</h3>
+          <p class="mt-4 max-w-[30em] text-lg">{part.text}</p>
+          {part.story && (
+            <button
+              type="button"
+              class="story-button link mt-2 cursor-pointer"
+              aria-expanded="false"
+              aria-controls={`${part.drawing}-story`}
+              aria-describedby={`${part.drawing}-title`}
+            >
+              <span>{copy.open}</span>
+              <span>{copy.close}</span>
+            </button>
+          )}
+        </div>
       </div>
-      <ol class="steps">
-        {parts.map((part) => (
-          <li>
-            <h3 class="text-[clamp(28px,4vw,40px)]">{part.title}</h3>
-            <p class="mt-2 max-w-[30em]">{part.text}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  ) : (
-    <ol class="mt-8 sm:mt-10">
-      {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
-        <li id={part.story && part.drawing} class="scroll-mt-24">
-          {i > 0 && <Curve toRight={i % 2 === 1} />}
-          <div class="grid items-center gap-5 py-3 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
-            <Drawing
-              name={part.drawing!}
-              class={`w-[72%] md:w-full md:max-w-[480px] ${i % 2 ? 'ml-auto md:order-2' : ''}`}
-            />
-            <div class:list={[i % 2 === 1 && 'md:order-1']}>
-              <h3 id={part.story && `${part.drawing}-title`} class="text-[clamp(32px,5vw,52px)]">{part.title}</h3>
-              <p class="mt-4 max-w-[30em] text-lg">{part.text}</p>
-              {part.story && (
-                <button
-                  type="button"
-                  class="story-button link mt-2 cursor-pointer"
-                  aria-expanded="false"
-                  aria-controls={`${part.drawing}-story`}
-                  aria-describedby={`${part.drawing}-title`}
-                >
-                  <span>{copy.open}</span>
-                  <span>{copy.close}</span>
-                </button>
-              )}
-            </div>
-          </div>
-          {part.story && <Story part={part.drawing!} story={part.story} />}
-        </li>
-      ))}
-    </ol>
+      {part.story && <Story part={part.drawing} story={part.story} />}
+    </li>
+  ))}
+</ol>
+{
+  demo && (
+    <>
+      <Curve toRight={parts.length % 2 === 1} />
+      <ResumeDemo />
+    </>
   )
 }
-<div class="closing"><Content /></div>

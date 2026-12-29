@@ -80,7 +80,7 @@ const breaks = [
   { id: 'publishing', button: 'Make a network fail', last: 'This time it works' },
   { id: 'billing', button: 'Send the payment message twice', last: 'nothing changes' },
   { id: 'integrations', button: 'Let a login run out', last: 'posts keep going out' },
-  { id: 'access', button: 'Let the ghostwriter approve', last: 'no longer edit' },
+  { id: 'access', button: 'Let the writer approve', last: 'no longer edit' },
   { id: 'production', button: 'Release a bug', last: 'customer is told' },
 ];
 for (const { id, button, last } of breaks) {

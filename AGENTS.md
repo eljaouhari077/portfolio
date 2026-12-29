@@ -32,3 +32,17 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Test on a real cheap phone. Only a simulated slow one was tested.
 - The user's own AI projects stay hidden until finished.
 - Git: private GitHub repo `eljaouhari077/portfolio`. Site captures in `research/` are not in it.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues on `eljaouhari077/portfolio`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, unchanged. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.

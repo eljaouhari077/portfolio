@@ -76,6 +76,8 @@ Asked for by the user on 29 December 2026. Nothing is decided yet, so do not bui
 - **CV button:** needs the final CV from the user. See "Still open".
 - **Light and dark theme:** new. The style is a white page with black lines, and the drawings have their black and white written into them, so each one needs a dark version of its colours. To decide: follow the visitor's system, a switch, or both.
 - **Navigation at the top of the page:** new. To decide: which links it holds, whether it stays on screen while scrolling (the project buttons already do), and how it fits on a phone. The CV button, theme switch and French link may belong in it, so discuss it first.
+- **"How I work with AI":** revise the section. The user has not said yet what should change.
+- **The seven stories ("See how it works"):** revise the details. The user has not said yet what should change. The new part texts are the guide: simple sentences, one real engineering problem, short.
 - **French version:** step 6. Best done last, so text added by the other two is translated once.
 
 ## Hypefury facts, from `~/career-ops` (29 December 2026)

@@ -76,6 +76,7 @@ Commit and push after each step. The user looks after steps 2, 3, 4 and 5.
 - Seven parts. "The app" covers the editor, inbox, analytics and live updates.
 - Express and PostgreSQL belong to the Paddle backend only, not the first Stripe version. Vue 3 and Nuxt 3 came with the second product, from 2024.
 - Billing: the Stripe integration and the Paddle backend, running side by side. Active Stripe customers stayed on Stripe, and the Paddle team moved them later. Never say this work migrated them.
+- Team access: an approval sent by hand by a ghostwriter was refused, like a manager's delete request (user, 29 December 2026).
 - Project texts do not use "I", like the CV. The headline, "How I work with AI" and the tools section are the user speaking and keep it (user, 29 December 2026).
 - Say "built", never "first version" (user, 29 December 2026). Teammates extended publishing and billing later: say so if asked, not on the site (user, 29 December 2026), and never claim "alone".
 

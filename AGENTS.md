@@ -25,6 +25,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Never invent numbers or results. Never say "lead", "alone" or "exactly once". Say "first version of" for publishing and billing.
 - The only email on the site is `elmahdi@eljaouhari.dev`. Never show the user's phone number or private email, including in the CV copy. No Hypefury code, screenshots or customer data.
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".
+- Avoid layouts common on AI-made sites, such as headline, subtext and two buttons.
 - Nothing goes online without the user's yes.
 - Image generation has cost about $1.23 so far. Ask before making more.
 

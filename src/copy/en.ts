@@ -6,7 +6,7 @@ export const home = {
   role: 'Senior full-stack engineer',
   headline: 'I build web products from the database to the screen, and keep them running.',
   availability: 'Open to remote senior full-stack roles. Also available for freelance projects.',
-  aiLink: 'See how I work with AI',
+  write: 'Write to me at',
   projects: 'Projects',
   ai: {
     title: 'How I work with AI',

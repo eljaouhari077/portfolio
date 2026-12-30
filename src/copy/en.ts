@@ -20,7 +20,7 @@ export const home = {
       { title: 'Build', text: 'For each ticket, AI writes failing tests first, then the code that makes them pass.' },
       { title: 'Review', text: 'Several other models check the change against the spec and the rest of the app.' },
       { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.' },
-      { title: 'Ship', text: 'I review the change and test the risky parts myself, especially anything I can\'t undo.' },
+      { title: 'Ship', text: 'I review the change and test the risky parts myself.' },
     ],
     // The small phone drawing has room for one short word per stop.
     tracks: {

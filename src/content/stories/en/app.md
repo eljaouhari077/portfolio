@@ -1,18 +1,18 @@
 ---
 steps:
   - title: Plan
-    text: "Users wrote posts, saved drafts and placed them on a calendar."
+    text: "Teams drafted and scheduled posts."
   - title: Reply
-    text: "One inbox brought tweets, messages and mentions together."
+    text: "Users could answer tweets, messages and mentions in one inbox."
   - title: Measure
-    text: "For almost every network, a post's numbers were saved once a day for its first week, so users could see it grow."
+    text: "Authors could track how each post did over its first week."
   - title: Stay in sync
-    text: "When a post was scheduled, moved or published, open pages updated by themselves."
+    text: "When a teammate moved a post, everyone saw the new time without refreshing."
 hard:
-  text: "Open pages had to stay up to date without a refresh. The server only told them that something had changed. Each page then fetched the new data itself, and the server checked who was asking."
+  text: "Live updates had to respect team permissions. Each person could only see posts they had access to."
 notes:
   - title: The choice
-    text: "The numbers went into Elasticsearch, which is made for adding them up and for searching text. The cost was a second system to run and keep in sync."
+    text: "Elasticsearch handled both post search and analytics, at the cost of maintaining another database."
   - title: Built with
     text: "Vue, Nuxt, Firebase, Supabase Realtime and Elasticsearch."
 ---

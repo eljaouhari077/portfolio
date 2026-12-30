@@ -1,32 +1,32 @@
 ---
 steps:
   - title: Choose
-    text: "The customer picked a plan."
+    text: "Customers picked a subscription."
   - title: Pay
-    text: "They paid in the Stripe or Paddle checkout. Card details never reached Hypefury's servers."
+    text: "Stripe or Paddle handled checkout."
   - title: Confirm
-    text: "Stripe or Paddle sent a signed message. Without a valid signature, it was refused."
+    text: "Hypefury verified the payment update."
   - title: Update
-    text: "The new plan was saved, and the page updated within a few seconds."
+    text: "The new plan appeared in the customer's account."
 break:
   button: Send the payment message twice
-  hint: "A small simulation. A customer pays, and the same payment message arrives two times."
+  hint: "The customer pays once. The provider sends two confirmations."
   path:
     - at: Choose
     - at: Pay
     - at: Confirm
-      say: "The signature is valid, so the message is accepted."
+      say: "Hypefury accepts the confirmation."
     - at: Update
-      say: "The new plan is saved."
+      say: "The new plan is active."
     - at: Confirm
-      say: "The same message arrives again."
+      say: "The same confirmation arrives again."
     - at: Update
-      say: "It saves the same plan again, so nothing changes for the customer."
+      say: "The plan is already active, so nothing changes."
 hard:
-  text: "Messages could also arrive in the wrong order. The system saved the time of the last one it had used and ignored anything older. A late upgrade could not undo a cancellation."
+  text: "A customer could upgrade and cancel minutes later. Even if the upgrade arrived last, the cancellation still stood."
 notes:
   - title: The choice
-    text: "Paddle was added because it handled sales tax. Active Stripe customers stayed on Stripe. The cost was a bigger fee and two systems side by side."
+    text: "Paddle handled sales tax for new subscriptions. Existing Stripe customers could keep their plans."
   - title: Built with
-    text: "Stripe, and Paddle with Node.js, Express and PostgreSQL."
+    text: "Stripe and Paddle. The Paddle backend used Node.js, Express and PostgreSQL."
 ---

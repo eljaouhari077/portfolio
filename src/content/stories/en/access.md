@@ -1,31 +1,31 @@
 ---
 steps:
   - title: Invite
-    text: "The owner added a manager or a writer. A manager could do almost everything except change the billing, delete the account or remove the owner."
+    text: "Owners invited teammates as writers or managers."
   - title: Draft
-    text: "A writer could only prepare posts."
+    text: "Writers prepared posts for review."
   - title: Decide
-    text: "The owner accepted the draft, rejected it or asked for changes."
+    text: "The owner could approve a draft, reject it or request changes."
   - title: Lock
-    text: "Once a draft was accepted, the writer could no longer edit it."
+    text: "Writers couldn't edit approved posts."
 break:
   button: Let the writer approve
-  hint: "A small simulation. The writer skips the screen and sends the approval by hand."
+  hint: "A writer tries to approve their own draft."
   path:
     - at: Invite
     - at: Draft
     - at: Decide
       fails: true
-      say: "Refused. Only the owner can accept a draft, so nothing changes."
+      say: "Only the owner can approve this draft."
     - at: Decide
-      say: "Now the owner accepts it."
+      say: "The owner approves it."
     - at: Lock
-      say: "The draft is locked. The writer can no longer edit it."
+      say: "The writer can no longer edit the approved post."
 hard:
-  text: "Anyone can send a request by hand, without the button. So the server compared the user in the login token with the owner saved on the account. If they did not match, the request was refused."
+  text: "Hiding the approval button wasn't enough. Hypefury checked who was asking, even when someone skipped the review screen."
 notes:
   - title: The choice
-    text: "The server code checked each request. The cost was that every new endpoint had to remember its own check."
+    text: "Managers could schedule posts, but only owners could change billing or delete the account."
   - title: Built with
     text: "Firebase, Firestore rules, Node.js and PostgreSQL."
 ---

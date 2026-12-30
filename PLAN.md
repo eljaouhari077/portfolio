@@ -71,13 +71,13 @@ Commit and push after each step. The user looks after steps 2 to 6.
 
 ### Revisions agreed on 30 December 2026
 
-Build in this order and show the user each one before starting the next. The new text for all of them is in `docs/new-text.md` (approved 30 December 2026): delete that file once everything in it is on the site.
+Build in this order and show the user each one before starting the next. The user requested a site-wide rewrite on 30 December. The shorter copy is in the site files for review. Keep the focus on what was built and why it mattered. Save implementation details for interviews.
 
 1. **Navigation:** "How I work with AI", "Tools", "Contact", and a CV button. No "Work" link, because the projects start right under the headline. The email leaves the top. It scrolls away with the page, because the project buttons already stay on screen. On a phone the links sit under the name, with no hidden menu. The CV is a copy of the default CV in career-ops with the site email and no phone number: `npm run cv` makes it.
-2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. Dark page, light lines, dark insides, same orange. The user approves one drawing before the rest.
+2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. Dark page, light lines, dark insides, same orange. The user approves one drawing before the rest. Use “Switch to dark theme” and “Switch to light theme” for screen readers.
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), square with a black outline, and a second CV button. No photo at the top.
-4. **"How I work with AI":** names the tools, with one example from this site per step.
-5. **Part texts, stories and tools:** stories open with the hard part. The user approves one story before the other six.
+4. **"How I work with AI"** now names the tools, with one example from this site per step.
+5. **Story layout** still needs to put the hard part first. Show one story for approval before applying the layout to the other six.
 6. **Launch**, after the user's yes and the test email.
 
 French is off the plan (user, 30 December 2026). The site launches in English.

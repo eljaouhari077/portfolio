@@ -1,35 +1,35 @@
 ---
 steps:
   - title: Log in
-    text: "Users connected X, LinkedIn, Threads, Bluesky, Instagram and TikTok."
+    text: "Users linked their social accounts."
   - title: Import
-    text: "Their past posts were brought in when they first joined."
+    text: "Hypefury brought in their past posts."
   - title: Stay connected
-    text: "Logins renewed by themselves. A daily job looked for the ones about to expire for good and emailed those users."
+    text: "Most connections renewed automatically."
   - title: Upload
-    text: "Large files went straight from the browser to storage, in parts. An interrupted upload continued where it had stopped."
+    text: "Large uploads could resume after an interruption."
   - title: Publish
-    text: "Each network got the post in a format it accepted."
+    text: "Hypefury adapted each post to the network's format."
 break:
   button: Let a login run out
-  hint: "A small simulation. In a few days, a login will no longer be able to renew by itself."
+  hint: "One account needs the user to sign in again."
   path:
     - at: Log in
     - at: Import
     - at: Stay connected
       fails: true
-      say: "This login is about to expire for good. The user gets an email."
+      say: "Hypefury emails the user before the connection expires."
     - at: Log in
-      say: "The user connects the account again."
+      say: "The user reconnects the account."
     - at: Stay connected
     - at: Upload
     - at: Publish
-      say: "The new login works, and posts keep going out."
+      say: "The connection is back and posts keep going out."
 hard:
-  text: "The Threads API was only a few months old, its documentation was thin, and the login library did not support it. A small patch added Threads to the library."
+  text: "Threads was new, and the login library didn't support it yet. Extending the library let users connect Threads like any other account."
 notes:
   - title: The choice
-    text: "The library was patched, not copied into a separate project. The cost was checking the patch at every update."
+    text: "Keeping one login library meant checking the Threads change after each update."
   - title: Built with
     text: "TypeScript, Node.js, OAuth and AWS S3."
 ---

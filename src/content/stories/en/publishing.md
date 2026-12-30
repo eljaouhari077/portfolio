@@ -1,45 +1,34 @@
 ---
 steps:
   - title: Schedule
-    text: "The user picked a time for the post."
+    text: "The author chose when to publish."
   - title: Find
-    text: "Every minute, a job looked for posts that were due."
+    text: "Hypefury picked up posts as they came due."
   - title: Queue
-    text: "Each network had its own queue and its own worker."
+    text: "Each network had its own queue."
   - title: Publish
-    text: "The worker sent the post and saved the ID it got back. A Twitter thread went out one post at a time."
+    text: "Posts went out on the selected networks."
   - title: Retry
-    text: "Temporary errors were tried again. If a text post got no clear answer, the system checked the user's latest posts before sending it again. If the post itself was the problem, it stopped and the user saw why."
+    text: "Hypefury retried temporary failures and flagged posts that needed edits."
 break:
   button: Make a network fail
-  hint: "A small simulation. One text post goes through the steps, and the network fails."
+  hint: "A network stops responding after Hypefury sends a text post."
   path:
     - at: Schedule
     - at: Find
     - at: Queue
     - at: Publish
       fails: true
-      say: "The network gave no clear answer. Is the post online or not?"
+      say: "The network gives no clear answer. Did the post go out?"
     - at: Retry
-      say: "The system looks at the user's latest posts. It is not there, so sending it again is safe."
+      say: "Hypefury checks the latest posts and can't find it."
     - at: Publish
-      say: "Only this post is sent again. This time it works."
+      say: "Hypefury tries again. This time it works."
 hard:
-  text: "Twitter threads could post twice. Twitter accepted a post, but the app failed before saving its ID, so the retry sent it again. The fix, in April 2025, was a new order."
-  compare:
-    failLabel: fails here
-    orders:
-      - label: Before
-        steps: ["Send the post", "Save its ID", "Remove the job"]
-        failsAt: Save its ID
-        result: "The job was still in the queue, so the post went out again."
-      - label: After
-        steps: ["Send the post", "Remove the job", "Save its ID"]
-        failsAt: Save its ID
-        result: "The job was gone, so nothing was sent again. The cost: the thread could stop partway."
+  text: "After a crash, Hypefury could publish a tweet twice. The fix stopped retries as soon as Twitter confirmed the tweet, even if that left a thread unfinished."
 notes:
   - title: The choice
-    text: "The queue lived inside PostgreSQL, not Redis. One less service to run, but if the database went down, so did the queue."
+    text: "Keeping the queues in PostgreSQL meant fewer services to run. A database outage would pause publishing too."
   - title: Built with
     text: "TypeScript, Node.js, PostgreSQL and PGMQ."
 ---

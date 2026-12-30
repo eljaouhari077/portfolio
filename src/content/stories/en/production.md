@@ -1,33 +1,33 @@
 ---
 steps:
   - title: Notice
-    text: "Sentry showed an error when it happened, with what the user had done just before."
+    text: "Sentry alerted the team to an error."
   - title: Stop
-    text: "If a release had caused it, that release was rolled back first."
+    text: "The team rolled back the release if it caused the problem."
   - title: Trace
-    text: "The search started from the user and followed the logs to the step that failed."
+    text: "Logs helped narrow down what went wrong."
   - title: Reproduce
-    text: "The post was copied to a test account, to make it fail the same way."
+    text: "The team recreated the problem on a test account."
   - title: Fix
-    text: "The fix went out with a test, so the bug would not come back. Then the customer was told."
+    text: "The team shipped a fix and added a test for the bug."
 break:
   button: Release a bug
-  hint: "A small simulation. A release goes out with a bug that the tests did not catch."
+  hint: "A bug slips through testing."
   path:
     - at: Notice
-      say: "Sentry shows the error, and what the user did just before."
+      say: "Sentry reports an error after the release."
     - at: Stop
-      say: "The new release caused it, so it is rolled back first."
+      say: "The team rolls back the release."
     - at: Trace
     - at: Reproduce
-      say: "The logs show where it broke. It now fails on a test account too."
+      say: "The same post fails on a test account."
     - at: Fix
-      say: "The bug is fixed, a test is added, and the customer is told."
+      say: "The fix goes out and the customer is told."
 hard:
-  text: "Users often found errors before the team did, and some never reported them. Sentry was added in 2026 for that reason. It saved a lot of back and forth with users."
+  text: "Customers often spotted problems first. Some never reported them. Sentry gave the team enough context to investigate with fewer questions for customers."
 notes:
   - title: The choice
-    text: "At first, staging updated by itself after the tests passed, but a person started every production release."
+    text: "Passing tests sent changes to staging automatically. The team decided when to release them to customers."
   - title: Built with
     text: "GitHub Actions, Google Cloud, Playwright and Sentry."
 ---

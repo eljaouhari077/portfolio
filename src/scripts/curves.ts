@@ -10,7 +10,7 @@ const joints: Record<string, { top: number; bottom: number }> = {
   ai: { top: 0.336, bottom: 0.907 },
   integrations: { top: 0.323, bottom: 0.78 },
   access: { top: 0.123, bottom: 0.929 },
-  production: { top: 0.228, bottom: 0.527 },
+  production: { top: 0.268, bottom: 0.959 },
   seera: { top: 0.02, bottom: 0.971 },
 };
 const joint = (target: HTMLElement) => joints[target.dataset.machine ?? ''] ?? { top: 0, bottom: 1 };

@@ -129,10 +129,13 @@
 .go .payment {
   animation: payment 0.45s both cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* The line from above goes behind the receipt, which is hidden at first. */
-[data-machine='billing'] {
+/* The line from above goes behind the receipt and the clamp, which are hidden at first. */
+[data-machine='billing'],
+[data-machine='production'] {
   position: relative;
   z-index: 1;
+}
+[data-machine='billing'] {
   --delay: 0.45s;
 }
 .go .receipt {
@@ -149,32 +152,57 @@
   }
 }
 
-.go .bell {
-  animation: bell 0.28s 4;
-  transform-origin: 218px 340px;
+/* Keeping it running: a pipe leaks, a clamp stops it, and the pressure comes back. */
+.crack,
+.drop {
+  opacity: 0;
 }
-@keyframes bell {
-  25% {
-    transform: rotate(-7deg);
-  }
-  75% {
-    transform: rotate(7deg);
-  }
+.needle {
+  transform-origin: 380px 140px;
 }
-.go .arm {
-  animation: arm 1s cubic-bezier(0.5, 0, 0.4, 1);
-  transform-origin: 545px 166px;
+.go .drop {
+  animation: drop 0.4s calc(0.05s + var(--n) * 0.35s) both ease-in;
 }
-@keyframes arm {
+.go .crack {
+  animation: crack 0.95s;
+}
+.go .clamp {
+  animation: clamp 0.35s 0.65s both cubic-bezier(0.5, 0, 0.6, 1.25);
+}
+.go .needle {
+  animation: needle 0.4s 1s both cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes drop {
   from {
-    transform: rotate(-26deg);
+    transform: translateY(-30px);
+    opacity: 1;
   }
-  60%,
-  88% {
-    transform: none;
+  99% {
+    opacity: 1;
   }
-  75% {
-    transform: rotate(-4deg);
+  to {
+    transform: translateY(110px);
+    opacity: 0;
+  }
+}
+@keyframes crack {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes clamp {
+  from {
+    transform: translateY(-220px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes needle {
+  from {
+    transform: rotate(-85deg);
   }
 }
 

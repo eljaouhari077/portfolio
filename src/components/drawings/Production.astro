@@ -1,21 +1,27 @@
 ---
-const posts = [[515, 45], [1251, 23]];
+const drop = 'M750 410Q780 450 780 468A30 30 0 0 1 720 468Q720 450 750 410Z';
 ---
 
-<svg viewBox="10 6 1364 424" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <g class="bell">
-    <circle cx="218" cy="78" r="35" fill="var(--color-paper)"/>
-    <path d="M72 290C72 176 130 114 218 114C306 114 362 176 362 290Z" fill="var(--color-paper)"/>
-    <path d="M72 277Q217 300 362 277Q406 290 406 321Q406 356 217 356Q28 356 28 321Q28 290 72 277Z" fill="var(--color-paper)"/>
-  </g>
-  {posts.map(([x, top]) => (
-    <g>
-      <path d={`M${x - 47} 360V${top + 47}A47 47 0 0 1 ${x + 47} ${top + 47}V360`} fill="var(--color-paper)"/>
-      <rect x={x - 100} y="360" width="200" height="56" rx="25" fill="var(--color-paper)"/>
+<svg viewBox="110 -14 1200 704" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g transform="matrix(1 -.117 0 1 0 0)">
+    <g fill="var(--color-paper)">
+      <path d="M346 262V200H414V262Z"/>
+      <circle cx="380" cy="130" r="86"/>
+      <path d="M196 700V380Q196 262 314 262H1230V398H362Q332 398 332 428V700Z"/>
+      <rect x="170" y="560" width="188" height="56" rx="20"/>
+      <rect x="1130" y="234" width="56" height="192" rx="20"/>
+      <path d="M620 560H880L852 716Q848 736 828 736H672Q652 736 648 716Z"/>
+      <ellipse cx="750" cy="560" rx="130" ry="26"/>
     </g>
-  ))}
-  <g class="arm">
-    <rect x="529" y="110" width="710" height="112" rx="22" fill="var(--color-paper)"/>
-    {[0, 1, 2, 3, 4].map((i) => <path d={`M${562 + i * 132} 214L${632 + i * 132} 118H${696 + i * 132}L${626 + i * 132} 214Z`} fill="var(--color-accent)" stroke="none"/>)}
+    <path d="M326 150A56 56 0 0 1 434 150" stroke-width="11"/>
+    <path class="needle" d="M380 140L412 98"/>
+    <path class="crack" d="M730 398L752 360L738 330L764 300" stroke-width="13"/>
+    <g fill="var(--color-accent)" stroke="var(--color-on-accent)">
+      {[0, 1].map((i) => <path class="drop" style={`--n:${i}`} d={drop} stroke-width="13" />)}
+      <g class="clamp">
+        <rect x="650" y="236" width="200" height="188" rx="28"/>
+        <path d="M700 236V424M800 236V424" stroke-width="13"/>
+      </g>
+    </g>
   </g>
 </svg>

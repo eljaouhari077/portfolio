@@ -15,8 +15,8 @@ export const home = {
     title: 'How I work with AI',
     intro: 'I use Claude Code, Codex and Antigravity. I decide what ships.',
     steps: [
-      { title: 'Plan', text: 'I set the requirements and the base architecture. Then AI questions me until the plan holds up.' },
-      { title: 'Split', text: 'I break the plan into small tickets that are easy to review.' },
+      { title: 'Plan', text: 'I set the requirements and the base architecture. Then I plan the details with AI.' },
+      { title: 'Split', text: 'I break the plan into small tickets that are easy to review, so AI can work on several in parallel.' },
       { title: 'Build', text: 'For each ticket, AI writes failing tests first, then the code that makes them pass.' },
       { title: 'Review', text: 'Several other models check the change against the spec and the rest of the app.' },
       { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.' },

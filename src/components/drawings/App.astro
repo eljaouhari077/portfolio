@@ -1,24 +1,26 @@
 ---
-// Traced from the approved device image. The front is drawn square, then slanted as a whole.
-const bars = [62, 98, 82, 138, 176];
-const buttons = [906, 1027, 1148];
+// The front is drawn square, then slanted as a whole.
+const days = [...Array(12).keys()];
+const planned = 6;
+const bars = [52, 84, 68, 116, 148];
 ---
 
-<svg viewBox="20 10 1290 632" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M310 619L88 553Q36 536 36 484V312Q36 224 142 208L1050 104Q1080 101 1106 112L1222 176L1200 420Z" fill="var(--color-paper)"/>
-  <path d="M70 238L280 298"/>
-  <path d="M95 357L190 392M95 409L190 444M95 461L190 496"/>
+<svg viewBox="112 28 1166 610" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <g transform="matrix(1 -.117 0 1 0 0)">
-    <rect x="252" y="326" width="1036" height="331" rx="62" fill="var(--color-paper)"/>
-    <rect x="330" y="376" width="517" height="235" rx="42"/>
-    <g fill="var(--color-accent)" stroke="none">
-      {bars.map((h, i) => <rect class="bar" style={`--n:${i}`} x={396 + i * 82} y={582 - h} width="56" height={h} />)}
+    <path d="M227 634L157 598A50 50 0 0 1 130 554V234A50 50 0 0 1 180 184H1140A50 50 0 0 1 1163 190L1233 226Z" fill="var(--color-paper)"/>
+    <rect x="200" y="220" width="1060" height="420" rx="50" fill="var(--color-paper)"/>
+    <path d="M776 220V640M776 430H1260" stroke-width="11"/>
+    <g stroke-width="13">
+      {days.map((i) => (
+        <rect class:list={[i === planned && 'planned']} x={252 + (i % 4) * 126} y={272 + Math.floor(i / 4) * 118} width="88" height="80" rx="18" {...i === planned && { fill: 'var(--color-accent)', stroke: 'var(--color-on-accent)' }} />
+      ))}
+      <g class="message">
+        <path d="M868 264H1172Q1200 264 1200 292V350Q1200 378 1172 378H920L868 412V378Q840 378 840 350V292Q840 264 868 264Z"/>
+        <path d="M892 321H1100"/>
+      </g>
+      <g fill="var(--color-accent)" stroke="var(--color-on-accent)">
+        {bars.map((h, i) => <rect class="bar" style={`--n:${i}`} x={842 + i * 76} y={612 - h} width="50" height={h} rx="8" />)}
+      </g>
     </g>
-    {buttons.map((x) => <rect x={x} y="498" width="88" height="77" rx="20" />)}
-  </g>
-  <g class="pencil">
-    <path d="M697 182L785 121L1078 34Q1112 28 1121 62Q1128 92 1094 103L812 186Z" fill="var(--color-paper)"/>
-    <path d="M785 121Q806 146 800 184M1046 44Q1064 72 1062 110" stroke-width="13"/>
-    <path d="M697 182L737 154L742 183Z" fill="var(--color-line)" stroke-width="8"/>
   </g>
 </svg>

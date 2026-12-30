@@ -5,13 +5,25 @@
   overflow: visible;
 }
 
-/* The pencil taps, then the numbers grow. */
-.go .pencil {
-  animation: pencil 0.3s ease-in-out 3;
+/* The app: a post is planned, a message comes in, then the numbers grow. */
+.planned,
+.message {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes pencil {
-  50% {
-    transform: translate(-26px, 5px);
+.message {
+  transform-origin: 0 100%;
+}
+.go .planned,
+.go .message {
+  animation: pop 0.45s both cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.go .message {
+  animation-delay: 0.45s;
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
   }
 }
 
@@ -87,7 +99,7 @@
   transform-origin: bottom;
 }
 .go .bar {
-  animation: bar 0.6s calc(var(--n) * 0.13s) both cubic-bezier(0.22, 1, 0.36, 1);
+  animation: bar 0.6s calc(0.9s + var(--n) * 0.13s) both cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes bar {
   from {

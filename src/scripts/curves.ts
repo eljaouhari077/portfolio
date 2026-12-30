@@ -4,7 +4,7 @@
 // Where a line meets each drawing at half its width, as shares of its height.
 // Measured, because most drawings have slanted edges.
 const joints: Record<string, { top: number; bottom: number }> = {
-  app: { top: 0.206, bottom: 0.913 },
+  app: { top: 0.122, bottom: 0.87 },
   billing: { top: 0.046, bottom: 0.921 },
   publishing: { top: 0.439, bottom: 0.958 },
   ai: { top: 0.336, bottom: 0.907 },

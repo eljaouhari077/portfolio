@@ -7,7 +7,7 @@ export const home = {
   nav: { label: 'On this page', projects: 'Projects', ai: 'How I work with AI', aiShort: 'AI workflow', tools: 'Tools', contact: 'Contact', cv: 'CV', cvLabel: 'CV (PDF)', color: 'Change the main color', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   previewRole: 'Senior full-stack engineer',
   previewDetails: ['7+ years of experience', 'Open to remote roles', 'eljaouhari.dev'],
-  previewAlt: 'El Mahdi El Jaouhari, senior full-stack engineer, above a line drawing of a small machine with a bar chart on its screen',
+  previewAlt: 'El Mahdi El Jaouhari, senior full-stack engineer, above a line drawing of an app with a calendar, a message and a bar chart',
   headline: 'I build web products, from the screen to the server.',
   availability: 'I\'m open to remote senior full-stack roles and freelance projects.',
   projects: 'Professional projects',

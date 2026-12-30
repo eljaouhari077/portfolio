@@ -23,7 +23,6 @@ function slide(change: () => void) {
 
 function showOrder() {
   for (const [i, section] of sections.entries()) {
-    section.style.order = String(i);
     const [up, down] = section.querySelectorAll('[data-step]');
     up.setAttribute('aria-disabled', String(i === 0));
     down.setAttribute('aria-disabled', String(i === sections.length - 1));
@@ -44,6 +43,8 @@ for (const arrow of all('[data-step]')) {
     if (!sections[to]) return;
     slide(() => {
       [sections[from], sections[to]] = [sections[to], sections[from]];
+      if (to < from) section.after(sections[from]);
+      else section.before(sections[from]);
       showOrder();
     });
     says.textContent = demo.dataset.moved!.replace('{section}', section.dataset.section!).replace('{place}', String(to + 1));

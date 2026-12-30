@@ -8,6 +8,7 @@ function select(tab: HTMLElement) {
     t.tabIndex = on ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
   }
+  if (document.getElementById(location.hash.slice(1))?.closest('[role=tabpanel][hidden]')) history.replaceState(null, '', location.pathname);
   if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ behavior: 'instant' });
 }
 

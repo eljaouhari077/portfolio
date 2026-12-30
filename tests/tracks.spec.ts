@@ -49,3 +49,11 @@ test('on the way back, an arrow takes the place of the ticket and stays on "pass
   await expect(shipped(page)).toHaveCount(4, { timeout: 15_000 });
   expect(await left()).toBeCloseTo(end, 0);
 });
+
+test('turning on reduced motion finishes the drawing at once', async ({ page }) => {
+  await page.goto('/');
+  await show(page);
+  await expect(shipped(page)).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(shipped(page)).toHaveCount(4, { timeout: 1000 });
+});

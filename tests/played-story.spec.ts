@@ -217,3 +217,21 @@ test('an answer that gets the focus before it has appeared shows at once', async
   await expect(step(page, 'app')).toHaveText('Measure', { timeout: 4000 });
   await expect(story(page, 'app').getByRole('button', { name: 'Not yet, but soon', includeHidden: true })).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('a story also plays on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 270 });
+  await page.goto('/#publishing');
+  await watch(page, 'publishing');
+  await expect(step(page, 'publishing')).toHaveText('Schedule', { timeout: 7000 });
+});
+
+test('everything stops when the visitor turns on reduced motion', async ({ page }) => {
+  await page.goto('/#publishing');
+  await watch(page, 'publishing');
+  await expect(step(page, 'publishing')).toHaveText('Schedule', { timeout: 7000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.waitForTimeout(4000);
+  await expect(step(page, 'publishing')).toHaveText('Schedule');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(step(page, 'publishing')).toHaveText('Publish', { timeout: 7000 });
+});

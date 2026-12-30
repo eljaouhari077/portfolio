@@ -56,6 +56,8 @@ for (const button of toggles) {
 function openFromAddress() {
   const button = toggles.find((b) => `#${partOf(b).id}` === location.hash);
   if (!button) return;
+  const panel = partOf(button).closest('[role=tabpanel]')!;
+  document.querySelector<HTMLElement>(`[role=tab][aria-controls="${panel.id}"][aria-selected=false]`)?.click();
   toggle(button, true);
   partOf(button).scrollIntoView({ behavior: 'instant' });
 }

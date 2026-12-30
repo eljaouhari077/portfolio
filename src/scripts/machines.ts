@@ -41,6 +41,12 @@ export function hold(holder: unknown, on: boolean) {
   else if (!active) next();
 }
 
+still.addEventListener('change', () => {
+  if (!still.matches) return next();
+  stop();
+  for (const machine of document.querySelectorAll('.waits')) machine.classList.remove('waits');
+});
+
 const observer = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {

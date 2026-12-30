@@ -23,6 +23,7 @@ test('a section moves in the resume with the keyboard, and stops at the top', as
   await expect(up).toBeFocused();
   await expect(up).toHaveAttribute('aria-disabled', 'true');
   await expect.poll(async () => (await top('Skills')) < (await top('Summary'))).toBe(true);
+  await expect(page.locator('.resume h4')).toHaveText(['Skills', 'Summary', 'Experience']);
 });
 
 test('the resume fits a small phone', async ({ page }) => {

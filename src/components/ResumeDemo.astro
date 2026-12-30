@@ -26,8 +26,8 @@ const arrows = [
         <div class="mt-1.5 h-4 overflow-hidden rounded-full border-2" aria-hidden="true"><i class="resume-bar block h-full bg-accent"></i></div>
       </div>
     </header>
-    {copy.sections.map(({ title, line, weak }, i) => (
-      <section data-section={title} style={`order:${i}`}>
+    {copy.sections.map(({ title, line, weak }) => (
+      <section data-section={title}>
         <div class="resume-heading">
           <h4>{title}</h4>
           {arrows.map(({ step, label, path }) => (

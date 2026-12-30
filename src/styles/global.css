@@ -161,9 +161,6 @@
   border-radius: 8px;
   font-size: 16px;
 }
-.resume header {
-  order: -1;
-}
 .resume-heading {
   display: flex;
   align-items: center;

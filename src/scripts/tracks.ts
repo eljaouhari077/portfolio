@@ -2,6 +2,7 @@ import { hold, waitTurn } from './machines';
 
 const speed = 0.2;
 const pause = 320;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 interface Lane {
   track: SVGPathElement;
@@ -109,7 +110,7 @@ function setUp(svg: SVGSVGElement) {
     request = moved ? requestAnimationFrame(step) : 0;
   }
   const play = () => {
-    if (request) return;
+    if (request || still.matches) return;
     last = performance.now();
     request = requestAnimationFrame(step);
   };
@@ -117,6 +118,17 @@ function setUp(svg: SVGSVGElement) {
     lanes = read();
     lanes.forEach(draw);
   };
+
+  still.addEventListener('change', () => {
+    if (!still.matches) return;
+    cancelAnimationFrame(request);
+    request = 0;
+    for (const lane of lanes) {
+      lane.time = Infinity;
+      draw(lane);
+    }
+    hold(svg, false);
+  });
 
   let near = false;
   new IntersectionObserver(
@@ -128,6 +140,7 @@ function setUp(svg: SVGSVGElement) {
         hold(svg, false);
         return;
       }
+      if (still.matches) return;
       if (!lanes.length) reset();
       if (down || entry.intersectionRatio >= 0.5) play();
     },
@@ -136,10 +149,10 @@ function setUp(svg: SVGSVGElement) {
   if (down) addEventListener('scroll', () => near && play(), { passive: true });
   else
     svg.addEventListener('pointerenter', () => {
-      if (!lanes.length || !lanes.every(finished)) return;
+      if (still.matches || !lanes.length || !lanes.every(finished)) return;
       reset();
       play();
     });
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll<SVGSVGElement>('[data-tracks]').forEach(setUp);
+document.querySelectorAll<SVGSVGElement>('[data-tracks]').forEach(setUp);

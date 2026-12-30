@@ -10,7 +10,7 @@ const joints: Record<string, { top: number; bottom: number }> = {
 };
 const joint = (target: HTMLElement) => joints[target.dataset.machine ?? ''] ?? { top: 0, bottom: 1 };
 
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 48rem)');
 
 const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve) => {
@@ -58,7 +58,7 @@ const travel = 1700;
 const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
 
 function move(c: Curve, now: number) {
-  const t = Math.min(1, Math.max(0, (now - c.started) / travel));
+  const t = still.matches ? 1 : Math.min(1, Math.max(0, (now - c.started) / travel));
   const at = c.length * ease(t);
   const { x, y } = c.line.getPointAtLength(at);
   const size = Math.min(1, at / 26, (c.length - at) / 26) * (wide.matches ? 1.15 : 0.85);
@@ -79,7 +79,7 @@ const views = new IntersectionObserver(
     for (const { target, isIntersecting, intersectionRatio } of entries) {
       const c = curves.find(({ curve }) => curve === target)!;
       if (!isIntersecting) c.left = true;
-      else if (intersectionRatio > 0.95 && c.left && !c.started) {
+      else if (intersectionRatio > 0.95 && c.left && !c.started && !still.matches) {
         c.left = false;
         c.started = performance.now();
         requestAnimationFrame((now) => move(c, now));
@@ -90,7 +90,7 @@ const views = new IntersectionObserver(
 );
 for (const { curve, before, after } of curves) {
   for (const element of [curve, before, after]) sizes.observe(element);
-  if (!still) views.observe(curve);
+  views.observe(curve);
 }
 
 export {};

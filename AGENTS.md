@@ -40,6 +40,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Never invent numbers or results. Never say "lead", "alone" or "exactly once". Say "built", as the CV does, and never "first version" (user, 29 December 2026).
 - The only email on the site is `elmahdi@eljaouhari.dev`. Never show the user's phone number or private email, including in the CV copy. No Hypefury code, screenshots or customer data.
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".
+- No comments in the code (user, 30 December 2026). The two `email_off` tags in `EmailLink.astro` stay: they stop Cloudflare from hiding the email address.
 - Run all new site text through the `humanizer` skill before showing it (user, 29 December 2026).
 - Avoid layouts common on AI-made sites, such as headline, subtext and two buttons.
 - Nothing goes online without the user's yes. A push to `main` goes online, so put new work on a separate branch, show it to the user, and merge it only after their yes (user, 30 December 2026).

@@ -24,3 +24,12 @@ test('arrow keys switch between projects', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'Seera' })).toBeFocused();
   await expect(page.getByRole('tabpanel')).toContainText('A resume and cover letter builder');
 });
+
+test('the address follows the project on screen', async ({ page }) => {
+  await page.goto('/#publishing');
+  await page.getByRole('tab', { name: 'Seera' }).click();
+  expect(new URL(page.url()).hash).toBe('');
+  await page.evaluate(() => (location.hash = '#publishing'));
+  await expect(page.locator('#publishing-story')).toBeInViewport();
+  await expect(page.getByRole('tab', { name: 'Hypefury' })).toHaveAttribute('aria-selected', 'true');
+});

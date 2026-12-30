@@ -22,7 +22,7 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
   const holding = new Set<'pointer' | 'keyboard'>();
   let at = 0;
   let open = false;
-  let seen = false;
+  let seen: boolean | undefined;
   let state: 'playing' | 'paused' | 'ended' = 'playing';
   let ran: boolean | undefined;
   let touches = 0;
@@ -33,7 +33,7 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
   const end = (animation: Animation) => Number(animation.effect!.getComputedTiming().endTime);
 
   function update() {
-    const runs = open && seen && !document.hidden && state === 'playing' && !still.matches && !holding.size;
+    const runs = open && !!seen && !document.hidden && state === 'playing' && !still.matches && !holding.size;
     root.dataset.state = state;
     if (runs === ran) return;
     ran = runs;
@@ -167,18 +167,26 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
 
   const watcher = new IntersectionObserver(
     (entries) => {
-      seen = entries.at(-1)!.intersectionRatio >= 0.5;
+      const { intersectionRatio, intersectionRect, rootBounds } = entries.at(-1)!;
+      const now = intersectionRatio >= 0.5 || (!!rootBounds && intersectionRect.height >= rootBounds.height / 2);
+      if (now === seen) return;
+      seen = now;
       ran = undefined;
       update();
     },
-    { threshold: 0.5, rootMargin: '-80px 0px 0px' },
+    { threshold: Array.from({ length: 11 }, (_, i) => i / 20), rootMargin: '-80px 0px 0px' },
   );
   document.addEventListener('visibilitychange', update);
+  still.addEventListener('change', () => {
+    clock?.cancel();
+    clock = undefined;
+    if (open) play(at);
+  });
 
   const story = root.closest<HTMLElement>('.story')!;
   function opened() {
     open = true;
-    seen = false;
+    seen = undefined;
     reset();
     play(0);
     watcher.disconnect();

@@ -9,16 +9,20 @@ import { cv, github, linkedin } from '../site';
 ---
 
 <Page title={home.title} description={home.description}>
-  <header class="wrap grid grid-cols-[1fr_auto] items-start gap-x-6 pt-7 sm:pt-9 lg:grid-cols-[1fr_auto_auto] lg:gap-x-8">
+  <header class="wrap grid grid-cols-[1fr_auto] items-start gap-x-6 pt-7 sm:pt-9 lg:grid-cols-[1fr_auto_auto]">
     <div>
       <p class="text-xl leading-tight font-black tracking-[-0.02em]">{home.name}</p>
       <p class="text-balance">{home.role}</p>
     </div>
     <nav
       aria-label={home.nav.label}
-      class="order-last col-span-2 mt-2 flex flex-wrap gap-x-3 min-[360px]:gap-x-5 sm:gap-x-8 lg:order-none lg:col-span-1 lg:mt-0"
+      class="order-last col-span-2 mt-2 flex flex-wrap gap-x-3 text-[15px] min-[380px]:gap-x-5 min-[380px]:text-[17px] sm:gap-x-6 lg:order-none lg:col-span-1 lg:mt-0"
     >
-      <a class="nav-link" href="#working-with-ai">{home.nav.ai}</a>
+      <a class="nav-link" href="#projects">{home.nav.projects}</a>
+      <a class="nav-link" href="#working-with-ai">
+        <span class="sm:hidden">{home.nav.aiShort}</span>
+        <span class="max-sm:hidden">{home.nav.ai}</span>
+      </a>
       <a class="nav-link" href="#tools">{home.nav.tools}</a>
       <a class="nav-link" href="#contact">{home.nav.contact}</a>
     </nav>
@@ -26,7 +30,7 @@ import { cv, github, linkedin } from '../site';
   </header>
   <main>
     <h1 class="wrap pt-12 text-[clamp(40px,8vw,94px)] leading-none sm:pt-20">{home.headline}</h1>
-    <div class="mt-9 sm:mt-12"><Projects /></div>
+    <Projects />
     <AiSteps />
     <ToolPicker />
     <section class="wrap mt-28 pb-24 sm:mt-40 sm:pb-32" id="contact">

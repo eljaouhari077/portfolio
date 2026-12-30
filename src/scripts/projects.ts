@@ -1,5 +1,5 @@
-const section = document.querySelector<HTMLElement>('#projects')!;
-const tabs = [...section.querySelectorAll<HTMLElement>('[role=tab]')];
+const list = document.querySelector<HTMLElement>('#project-list')!;
+const tabs = [...list.querySelectorAll<HTMLElement>('[role=tab]')];
 
 function select(tab: HTMLElement) {
   for (const t of tabs) {
@@ -9,7 +9,7 @@ function select(tab: HTMLElement) {
     document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
   }
   // Deep inside one project, the other would otherwise open halfway down.
-  if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ behavior: 'instant' });
+  if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ behavior: 'instant' });
 }
 
 for (const [i, tab] of tabs.entries()) {

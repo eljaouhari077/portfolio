@@ -14,7 +14,7 @@ test('picking a tool lights up only the places that used it and says so', async 
 test('the navigation reaches every section it names, and the CV opens', async ({ page, request }) => {
   await page.goto('/');
   const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(4);
   for (const link of await links.all()) {
     await link.click();
     await expect(page.locator((await link.getAttribute('href'))!)).toBeInViewport();

@@ -34,7 +34,7 @@ export const home = {
       shipped: 'shipped',
     },
     regular: {
-      title: 'From time to time',
+      title: 'Regular upkeep',
       jobs: [
         { title: 'Improve the architecture', text: 'I ask AI which parts of the code are getting hard to change, then choose what to improve.' },
         { title: 'Audit the security', text: 'An agent checks the whole codebase for problems with sign-in, permissions and private data.' },

@@ -7,15 +7,15 @@ parts:
   - title: User interface
     drawing: app
     text: "I worked on core parts of the app, where users planned posts, answered messages and checked their results. Changes showed up live for the whole team."
-  - title: Billing
-    drawing: billing
-    text: "Plans and payments with Stripe and Paddle: checkout, plan changes, cancellations and team seats. I also took care of the work behind it, from payment updates to supporting two providers at once."
   - title: Publishing
     drawing: publishing
     text: "I built the system that published thousands of posts a day to six social networks. It covered everything from scheduling and media to recovering from failures."
   - title: AI writing
     drawing: ai
     text: "An AI tool that wrote new posts in each user's own style. I worked on the search through their past posts, the prompts, the drafts and the length checks."
+  - title: Billing
+    drawing: billing
+    text: "Plans and payments with Stripe and Paddle: checkout, plan changes, cancellations and team seats. I also took care of the work behind it, from payment updates to supporting two providers at once."
   - title: Integrations
     drawing: integrations
     text: "I did most of the work connecting Hypefury to X, LinkedIn, Instagram, Threads, Bluesky and TikTok: account login, publishing, media uploads and analytics."

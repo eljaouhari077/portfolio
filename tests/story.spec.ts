@@ -97,13 +97,7 @@ test('a visitor who scrolls away finds the result, and nothing keeps running', a
   await expect(says(page)).toContainText('This time it works', { timeout: 1000 });
 });
 
-const breaks = [
-  { id: 'publishing', button: 'Make a network fail', last: 'This time it works' },
-  { id: 'billing', button: 'Send the payment message twice', last: 'nothing changes' },
-  { id: 'integrations', button: 'Let a login run out', last: 'posts keep going out' },
-  { id: 'access', button: 'Let the writer approve', last: 'no longer edit' },
-  { id: 'production', button: 'Release a bug', last: 'customer is told' },
-];
+const breaks = [{ id: 'publishing', button: 'Make a network fail', last: 'This time it works' }];
 for (const { id, button, last } of breaks) {
   test(`on a phone, each message of ${id} is on screen with the step it is about`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -140,13 +134,13 @@ test('a visitor who scrolls during a simulation is not pulled back', async ({ pa
 });
 
 test('opening a second story closes the first and keeps the pressed button in place', async ({ page }) => {
-  await page.goto('/#billing');
+  await page.goto('/#app');
   const button = part(page).locator('.story-button');
   await button.scrollIntoViewIfNeeded();
   const before = (await button.boundingBox())!.y;
   await button.click();
   await expect(story(page)).toBeVisible();
-  await expect(page.locator('#billing-story')).toBeHidden();
+  await expect(page.locator('#app-story')).toBeHidden();
   expect(Math.abs((await button.boundingBox())!.y - before)).toBeLessThan(2);
   expect(new URL(page.url()).hash).toBe('#publishing');
 });

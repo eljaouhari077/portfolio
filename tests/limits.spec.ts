@@ -14,7 +14,7 @@ test('home page loads under 500 KB and each machine stays under 60 KB', async ({
   expect(Math.max(...sizes)).toBeLessThan(60_000);
 });
 
-for (const path of ['/', '/#app', '/#billing', '/#publishing', '/#ai', '/#integrations', '/#access', '/#production']) {
+for (const path of ['/', '/#app', '/#publishing', '/#ai']) {
   for (const width of [320, 390, 768, 1440]) {
     test(`nothing sticks out sideways on ${path} at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });

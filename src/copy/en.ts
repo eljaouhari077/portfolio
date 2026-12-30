@@ -48,9 +48,9 @@ export const home = {
     usedIn: 'Used in:',
     places: [
       { id: "app", name: "User interface" },
-      { id: "billing", name: "Billing" },
       { id: "publishing", name: "Publishing" },
       { id: "ai", name: "AI writing" },
+      { id: "billing", name: "Billing" },
       { id: "integrations", name: "Integrations" },
       { id: "access", name: "Team access" },
       { id: "production", name: "Keeping it running" },

@@ -8,7 +8,7 @@ const partOf = (button: HTMLElement) => button.closest('li')!;
 
 function roll(story: HTMLElement, open: boolean) {
   story.hidden = false;
-  const seen = Math.min(story.offsetHeight, Math.max(innerHeight - story.getBoundingClientRect().top, 0));
+  const seen = Math.min(story.offsetHeight, innerHeight);
   const flat = { marginBlock: '0', borderBlockWidth: '0', height: '0', paddingBlock: '0', overflow: 'clip' };
   const full = { height: `${open ? seen : story.offsetHeight}px`, overflow: 'clip' };
   const animation = story.animate(open ? [flat, full] : [full, flat], {
@@ -24,6 +24,17 @@ function roll(story: HTMLElement, open: boolean) {
   };
 }
 
+function bringIntoView(button: HTMLElement) {
+  const story = storyOf(button);
+  rolls.get(story)?.cancel();
+  story.hidden = false;
+  const frame = story.querySelector('.played')!.getBoundingClientRect();
+  const below = frame.top - button.getBoundingClientRect().top;
+  const bar = document.querySelector('#project-bar')!.getBoundingClientRect().height;
+  const above = bar + Math.max(16, (innerHeight - bar - frame.height) / 2);
+  return () => scrollBy({ top: button.getBoundingClientRect().top + below - above, behavior: still.matches ? 'instant' : 'smooth' });
+}
+
 function set(story: HTMLElement, open: boolean, animated: boolean) {
   story.dispatchEvent(new Event(open ? 'story-open' : 'story-close'));
   rolls.get(story)?.cancel();
@@ -35,12 +46,14 @@ function set(story: HTMLElement, open: boolean, animated: boolean) {
 
 function toggle(button: HTMLElement, open: boolean, animated = false) {
   const top = button.getBoundingClientRect().top;
+  const show = open && animated ? bringIntoView(button) : undefined;
   for (const b of toggles) {
     const on = open && b === button;
     b.setAttribute('aria-expanded', String(on));
     if (on || !storyOf(b).hidden) set(storyOf(b), on, animated && b === button);
   }
   scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+  show?.();
   history.replaceState(null, '', open ? `#${partOf(button).id}` : location.pathname);
 }
 

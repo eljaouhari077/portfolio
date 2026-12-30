@@ -8,17 +8,29 @@ test('a story opens in place and closes from its end, back at its part', async (
   await expect(story(page)).toBeHidden();
   const open = part(page).getByRole('button', { name: 'See how it works' });
   await open.scrollIntoViewIfNeeded();
-  const before = (await open.boundingBox())!.y;
   await open.click();
   await expect(story(page)).toBeVisible();
   const close = part(page).getByRole('button', { name: 'Close' });
-  expect(Math.abs((await close.first().boundingBox())!.y - before)).toBeLessThan(2);
 
   await close.last().click();
   await expect(story(page)).toBeHidden();
   await expect(part(page).getByRole('heading', { name: 'Publishing' })).toBeInViewport({ ratio: 1 });
   await expect(open).toBeFocused();
 });
+
+for (const [name, width, height] of [['phone', 390, 844], ['laptop', 1280, 800]] as const) {
+  test(`opening a story scrolls it into view on a ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const open = part(page).getByRole('button', { name: 'See how it works' });
+    await open.evaluate((button) => scrollTo({ top: button.getBoundingClientRect().bottom + scrollY - innerHeight + 20, behavior: 'instant' }));
+    await open.click();
+    await expect(story(page).locator('.played')).toBeInViewport({ ratio: 1 });
+    await page.waitForTimeout(700);
+    const covered = await story(page).locator('.played').evaluate((frame) => frame.getBoundingClientRect().top - document.querySelector('#project-bar')!.getBoundingClientRect().bottom);
+    expect(covered).toBeGreaterThan(0);
+  });
+}
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`the bottom Close button respects motion preferences (${reducedMotion})`, async ({ page }) => {
@@ -57,15 +69,14 @@ test('no two things on the page share an address', async ({ page }) => {
   expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
 });
 
-test('opening a second story closes the first and keeps the pressed button in place', async ({ page }) => {
+test('opening a second story closes the first and scrolls to the second', async ({ page }) => {
   await page.goto('/#app');
   const button = part(page).locator('.story-button');
   await button.scrollIntoViewIfNeeded();
-  const before = (await button.boundingBox())!.y;
   await button.click();
   await expect(story(page)).toBeVisible();
   await expect(page.locator('#app-story')).toBeHidden();
-  expect(Math.abs((await button.boundingBox())!.y - before)).toBeLessThan(2);
+  await expect(story(page).locator('.played')).toBeInViewport({ ratio: 1 });
   expect(new URL(page.url()).hash).toBe('#publishing');
 });
 

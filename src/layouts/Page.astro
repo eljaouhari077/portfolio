@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/drawings.css';
+import { colorRules } from '../colors';
 import { home } from '../copy/en';
 import font from '../assets/fonts/figtree-latin-wght-normal.woff2?url';
 
@@ -17,15 +18,18 @@ const image = new URL('/preview.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      // Runs before the page is drawn, so the wrong theme never flashes.
+      // Runs before the page is drawn, so the wrong theme or colour never flashes.
       (() => {
-        let theme;
+        let theme, color;
         try {
           theme = localStorage.getItem('theme');
+          color = localStorage.getItem('color');
         } catch {}
+        if (color) document.documentElement.dataset.color = color;
         document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
     </script>
+    <style is:inline set:html={colorRules}></style>
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />

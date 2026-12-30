@@ -12,14 +12,14 @@
   --font-sans: Figtree, system-ui, sans-serif;
   --color-paper: light-dark(#fff, #131110);
   --color-ink: light-dark(#111, #f6f1ea);
-  /* The outlines of the drawings: yellow in the dark. */
-  --color-line: light-dark(#111, #ffc400);
+  /* The outlines of the drawings: the main colour in the dark. */
+  --color-line: light-dark(#111, var(--color-accent));
   --color-accent: #ffc400;
   /* Thin lines need a deeper yellow to show on white. */
   --color-mark: light-dark(#e09f00, #ffc400);
-  /* Text on yellow, and the lines that separate yellow shapes. */
+  /* Text on the main colour, and the lines that separate shapes in it. */
   --color-on-accent: light-dark(#111, #131110);
-  --color-faint: light-dark(#ddd, #443b26);
+  --color-faint: light-dark(#ddd, #3f3c38);
   --color-quiet: light-dark(#6b6b6b, #a6a6a6);
   --color-focus: light-dark(#1c5cff, #8fb0ff);
 }

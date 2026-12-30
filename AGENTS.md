@@ -20,6 +20,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - `npm run cv` rebuilds the public CV in `public/` from the default CV in `~/career-ops/output/`, with the site email and no phone number.
 - `src/components/Tracks.astro` draws the tickets in "How I work with AI", across on computers and down on phones. `src/scripts/tracks.ts` moves them.
 - `src/components/Curve.astro` draws the line between two parts and the thing each part passes on. `src/scripts/curves.ts` moves it by itself when the line comes into view, not with the scroll. A new drawing needs an entry in both (user, 30 December 2026).
+- Main colour: visitors can change it. `src/colors.ts` lists the choices, `src/components/ColorPicker.astro` shows them (user, 30 December 2026).
 - Dark theme: every colour is named in `src/styles/global.css`, with its light and dark value. Use those names in drawings too, never a fixed colour. `src/components/ThemeButton.astro` switches and `src/scripts/theme.ts` remembers the choice.
 - `src/scripts/machines.ts` runs the drawings: one at a time, only on screen. A moving piece needs a CSS animation under `.go` in `src/styles/drawings.css`.
 

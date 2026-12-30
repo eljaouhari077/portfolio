@@ -25,3 +25,22 @@ test('without JavaScript the theme follows the system and has no button', async 
   await expect(page.locator('.theme-button')).toBeHidden();
   await page.close();
 });
+
+test('a picked color shows everywhere and is kept', async ({ page }) => {
+  await page.goto('/');
+  const tab = page.getByRole('tab', { selected: true });
+  const button = page.getByRole('button', { name: 'Change the main color' });
+  await expect(tab).toHaveCSS('background-color', 'rgb(255, 196, 0)');
+  await button.click();
+  await page.getByTitle('Green').click();
+  await expect(tab).toHaveCSS('background-color', 'rgb(47, 196, 108)');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTitle('Green')).toBeHidden();
+  await expect(button).toBeFocused();
+  await page.reload();
+  await expect(tab).toHaveCSS('background-color', 'rgb(47, 196, 108)');
+  await button.click();
+  await expect(page.getByRole('radio', { name: 'Green' })).toBeChecked();
+  await page.getByRole('heading', { level: 1 }).click();
+  await expect(page.getByTitle('Green')).toBeHidden();
+});

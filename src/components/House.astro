@@ -1,0 +1,84 @@
+---
+// The regular jobs as a house, one per floor. Drawn finished; src/scripts/machines.ts plays each floor.
+import { home } from '../copy/en';
+
+const { title, jobs } = home.ai.regular;
+const drawings = ['beam', 'windows', 'mouse'] as const;
+// Word joiners, because "sign-in" must not break over two lines.
+const floors = jobs.map((job, i) => ({ title: job.title, text: job.text.replace('sign-in', 'sign\u2060-\u2060in'), drawing: drawings[i] }));
+const windows = [36, 172, 308];
+---
+
+{/* The space on the right is for the mouse outside. */}
+<div class="house mt-26 pr-12 lg:mt-34 lg:pr-17.5" data-autoplay>
+  <div class="relative grid h-25 place-items-end justify-center pb-5 lg:h-34 lg:pb-8">
+    <svg class="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="plain" d="M76 6V-26H81.5V6"></path>
+      <path class="plain" d="M11 7L88 2L99 97L1 99z"></path>
+    </svg>
+    <h3 class="relative text-[min(29px,7.2vw)] sm:text-[44px]">{title}</h3>
+  </div>
+  <ul class="floors mx-3.5 -mt-1.5 lg:mx-10">
+    {
+      floors.map(({ title, text, drawing }) => (
+        <li class="pt-7 md:grid md:grid-cols-[1fr_300px] md:items-end lg:grid-cols-[1fr_440px] lg:pt-6">
+          <div class="px-4 md:self-center md:pb-6 lg:px-10">
+            <h4 class="text-2xl leading-[1.05] lg:text-3xl lg:leading-[1.05]">{title}</h4>
+            <p class="mt-2 max-w-[26em] text-pretty">{text}</p>
+          </div>
+          {/* A wider drawing would push the mouse off the screen. */}
+          <div class="mt-3 ml-auto w-full max-w-75 md:mt-0 lg:max-w-none">
+            <svg class:list={['w-full', drawing]} viewBox="0 0 440 180" data-machine={drawing} data-waits aria-hidden="true">
+              {drawing === 'beam' && (
+                <>
+                  <path class="plain" d="M42 64L40 180H72L70 64zM370 64L368 180H400L398 64z" />
+                  <rect class="plain sag-left" x="20" y="34" width="200" height="30" rx="8" />
+                  <rect class="plain sag-right" x="220" y="34" width="200" height="30" rx="8" />
+                  <g class="prop">
+                    <path class="main" d="M202 80L200 180H240L238 80z" />
+                    <rect class="main" x="180" y="60" width="80" height="24" rx="8" />
+                  </g>
+                </>
+              )}
+              {drawing === 'windows' &&
+                windows.map((x, i) => (
+                  <g transform={`translate(${x})`}>
+                    <rect class={i === 1 ? 'night' : 'plain'} y="6" width="96" height="124" rx="5" />
+                    <path class="plain" d="M5 6H91Q96 6 96 11V68H0V11Q0 6 5 6zM48 6V68" />
+                    <g class:list={[i === 1 && 'sash']}>
+                      <path class="plain" d="M0 68H96V130H0zM48 68V130" />
+                      {i === 1 && <rect class="latch" x="33" y="59" width="30" height="18" rx="7" />}
+                    </g>
+                    <rect class="plain" x="-12" y="130" width="120" height="13" rx="5" />
+                  </g>
+                ))}
+              {drawing === 'mouse' && (
+                <>
+                  {/* The right edge of the drawing is the outside wall: this cuts a hole in it. */}
+                  <path class="hole" d="M440 180V106" />
+                  <path d="M418 106H458" />
+                  <g class="note">
+                    <path class="plain" d="M226 14L296 10L300 92L230 96z" />
+                    <path class="thin" d="M243 38L281 36M244 54L282 52M245 70L268 69" />
+                  </g>
+                  <path class="plain" d="M108 178V150L196 128Q206 140 206 178zM108 150L206 152" />
+                  <path d="M136 166H138M176 165H178" />
+                  <rect class="main hatch" x="426" y="110" width="28" height="68" rx="8" />
+                  <g class="visitor">
+                    <path d="M526 170Q556 172 552 146" />
+                    <path class="plain" d="M464 172Q470 138 502 136Q530 138 530 174H470Q462 174 464 172z" />
+                    <circle class="plain" cx="500" cy="136" r="11" />
+                    <circle class="thin" cx="481" cy="156" r="2" />
+                  </g>
+                </>
+              )}
+            </svg>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <svg class="-mt-1.25 h-2.5 w-[calc(100%+48px)] lg:w-[calc(100%+70px)]" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 5H100"></path>
+  </svg>
+</div>

@@ -16,6 +16,7 @@ async function start(machine: HTMLElement) {
   stop();
   active = machine;
   played.add(machine);
+  machine.classList.remove('waits');
   machine.classList.add('go');
   await Promise.allSettled(machine.getAnimations({ subtree: true }).map((a) => a.finished));
   // Another machine may have taken over while this one was finishing.
@@ -28,6 +29,12 @@ function next() {
   if (holders.size) return;
   const machine = queue.shift();
   if (machine) start(machine);
+}
+
+// Lets the drawing that is playing finish, but no other one start. True once everything is still.
+export function waitTurn(holder: unknown) {
+  holders.add(holder);
+  return !active;
 }
 
 // Keeps every drawing still while something else on the page moves.
@@ -56,7 +63,10 @@ const observer = new IntersectionObserver(
   // The project buttons cover the top 80px while scrolling.
   { threshold: [0, 0.6], rootMargin: '-80px 0px 0px' },
 );
-for (const machine of document.querySelectorAll<HTMLElement>('[data-machine]')) observer.observe(machine);
+for (const machine of document.querySelectorAll<HTMLElement>('[data-machine]')) {
+  if ('waits' in machine.dataset && !still.matches) machine.classList.add('waits');
+  observer.observe(machine);
+}
 
 for (const area of document.querySelectorAll<HTMLElement>('[data-hover]')) {
   area.addEventListener('pointerenter', (event) => {

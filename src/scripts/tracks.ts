@@ -1,4 +1,6 @@
 // Tickets ride along the tracks in "How I work with AI" and leave a word at each stop.
+import { hold, waitTurn } from './machines';
+
 const speed = 0.2; // drawing units per millisecond
 const pause = 320;
 
@@ -92,6 +94,10 @@ function setUp(svg: SVGSVGElement) {
   function step(now: number) {
     const passed = Math.min(50, now - last);
     last = now;
+    if (!waitTurn(svg)) {
+      request = requestAnimationFrame(step);
+      return;
+    }
     let moved = false;
     // The tall drawing does not fit on a phone: tickets wait at the bottom of the screen, and catch up if left behind above it.
     const box = svg.getBoundingClientRect();
@@ -105,6 +111,7 @@ function setUp(svg: SVGSVGElement) {
       draw(lane);
       moved = true;
     }
+    hold(svg, moved);
     request = moved ? requestAnimationFrame(step) : 0;
   }
   const play = () => {
@@ -124,6 +131,7 @@ function setUp(svg: SVGSVGElement) {
       if (!near) {
         cancelAnimationFrame(request);
         request = 0;
+        hold(svg, false);
         return;
       }
       if (!lanes.length) reset();

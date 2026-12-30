@@ -276,3 +276,184 @@
     transform: rotate(1deg);
   }
 }
+
+/* The house in "How I work with AI". Its pen keeps the same width at every size. */
+.house {
+  --pen: 4px;
+}
+@media (min-width: 64rem) {
+  .house {
+    --pen: 5.5px;
+  }
+}
+.floors {
+  border: solid var(--color-line);
+  border-width: 0 var(--pen);
+}
+.floors li + li {
+  border-top: var(--pen) solid var(--color-line);
+}
+.house svg {
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.house svg * {
+  vector-effect: non-scaling-stroke;
+}
+.house .plain {
+  fill: var(--color-paper);
+}
+.house .night {
+  fill: var(--color-line);
+}
+.house .main {
+  fill: var(--color-accent);
+  stroke: var(--color-on-accent);
+}
+/* So small that a dark outline would hide most of its colour in the dark theme. */
+.house .latch {
+  fill: var(--color-accent);
+}
+.house .thin {
+  stroke-width: 3px;
+}
+.house .hole {
+  stroke: var(--color-paper);
+  stroke-width: calc(var(--pen) + 3px);
+  stroke-linecap: butt;
+}
+/* The post comes up through the floor. */
+.house .beam {
+  overflow: hidden;
+}
+/* The hole has to be in the middle of the wall. */
+.house .mouse {
+  width: calc(100% + var(--pen) / 2);
+}
+.note {
+  opacity: 0;
+}
+.sag-left {
+  transform-origin: 20px 40px;
+}
+.sag-right {
+  transform-origin: 420px 40px;
+}
+.hatch,
+.note {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+.note {
+  transform-origin: center;
+}
+/* A floor waits in its first frame, so the visitor does not see it repaired before it breaks. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.go, .waits) .sag-left {
+    animation: sag-left 1.5s both;
+  }
+  :is(.go, .waits) .sag-right {
+    animation: sag-right 1.5s both;
+  }
+  :is(.go, .waits) .prop {
+    animation: prop 1.5s both;
+  }
+  :is(.go, .waits) .sash {
+    animation: sash 0.9s 0.5s both cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  :is(.go, .waits) .visitor {
+    animation: visitor 4.6s both;
+  }
+  :is(.go, .waits) .hatch {
+    animation: hatch 0.45s 2.2s both cubic-bezier(0.6, 0, 0.7, 1);
+  }
+  :is(.go, .waits) .note {
+    animation: note 0.8s 2.7s both cubic-bezier(0.5, 0, 0.9, 0.7);
+  }
+  .house .waits * {
+    animation-play-state: paused;
+  }
+}
+@keyframes sag-left {
+  from,
+  45% {
+    transform: rotate(8deg);
+    animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+@keyframes sag-right {
+  from,
+  45% {
+    transform: rotate(-8deg);
+    animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+@keyframes prop {
+  from,
+  8% {
+    transform: translateY(126px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  45% {
+    transform: translateY(30px);
+    animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+@keyframes sash {
+  from {
+    transform: translateY(-46px);
+  }
+}
+/* It gets to the cheese once, and the second time the hatch is in the way. */
+@keyframes visitor {
+  from {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  20% {
+    transform: translateX(-236px);
+  }
+  26% {
+    transform: translateX(-236px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  44% {
+    transform: translateX(14px);
+  }
+  80% {
+    transform: translateX(14px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 1);
+  }
+  88% {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes hatch {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+}
+@keyframes note {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(64px) rotate(16deg);
+    opacity: 0;
+  }
+}

@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
     window.movingMachines = () => {
       const machines = document
         .getAnimations()
-        .filter((a) => a instanceof CSSAnimation)
+        .filter((a) => a instanceof CSSAnimation && a.playState !== 'paused')
         .map((a) => (a.effect as KeyframeEffect).target!.closest<HTMLElement>('[data-machine]')!);
       return [...new Set(machines)].map((m) => m.dataset.machine!);
     };
@@ -111,4 +111,30 @@ test('the lines between parts reach the next drawing', async ({ page }) => {
     });
     expect(touches).toBe(true);
   }
+});
+
+test('the floors of the house are repaired one at a time, and never while the tickets above them move', async ({ page }) => {
+  test.setTimeout(45_000);
+  await page.setViewportSize({ width: 1280, height: 1800 });
+  await page.goto('/');
+  const tracks = page.locator('[data-tracks]').filter({ visible: true });
+  await jump(page, await tracks.evaluate((svg) => svg.getBoundingClientRect().top + scrollY - 100));
+  await expect(tracks.locator('.riding').first()).toBeVisible();
+  const seen = await page.evaluate(async () => {
+    const svg = [...document.querySelectorAll('[data-tracks]')].find((s) => s.getBoundingClientRect().height)!;
+    const order: string[] = [];
+    let together = 0;
+    const places = () => [...svg.querySelectorAll('.riding')].map((ticket) => ticket.getAttribute('transform')).join();
+    let before = places();
+    while (document.querySelector('.house .waits, .house .go')) {
+      const now = window.movingMachines();
+      const after = places();
+      if (now.length + (after === before ? 0 : 1) > 1) together += 1;
+      before = after;
+      for (const name of now) if (!order.includes(name)) order.push(name);
+      await new Promise(requestAnimationFrame);
+    }
+    return { order, together };
+  });
+  expect(seen).toEqual({ order: ['beam', 'windows', 'mouse'], together: 0 });
 });

@@ -16,11 +16,11 @@ export const home = {
     intro: 'I use Claude Code, Codex and Antigravity to write and review code. I decide what ships.',
     me: 'Me',
     steps: [
-      { drawing: "question", title: "Question the plan", who: "Me and AI", text: "I ask AI to challenge my plan. Here, it questioned launching in two languages, and I chose English only." },
-      { drawing: "specify", title: "Write the spec", who: "Me and AI", text: "I write down what the feature needs to do. For this site, I set a 500 KB limit on the first page load." },
-      { drawing: "split", title: "Split and build", who: "Me and AI", text: "I break the work into small changes. I approved one drawing before moving on to the rest." },
-      { drawing: "review", title: "Test and review", who: "AI", text: "I ask different models to review the work. The tests for this site also ran on Safari's browser engine." },
-      { drawing: "check", title: "Check the risky parts", who: "Me", text: "I check payments, permissions and private data myself. For this site, I tried the page on my own phone." },
+      { title: 'Question the plan', who: 'Me and AI', text: 'Before any code, AI challenges my plan and looks for weak points. I make the decisions.' },
+      { title: 'Write the spec', who: 'Me and AI', text: 'The spec says what the feature must do. Everything after that is checked against it.' },
+      { title: 'Split and build', who: 'Me and AI', text: 'The work is split into small changes, each with its own tests, so it stays easy to review.' },
+      { title: 'Test and review', who: 'AI', text: 'The tests run again, then different models review the code against the spec.' },
+      { title: 'Check the risky parts', who: 'Me', text: 'I check payments, permissions and private data myself. When a mistake comes back, I turn it into an automatic check.' },
     ],
   },
   tools: {

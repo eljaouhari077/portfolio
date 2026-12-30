@@ -76,7 +76,7 @@ Build in this order and show the user each one before starting the next. The use
 1. **Navigation:** "Projects", "How I work with AI" ("AI workflow" on phones, to stay on one row), "Tools", "Contact", and a CV button. "Projects" was added by the user on 30 December 2026. The email leaves the top. It scrolls away with the page, because the project buttons already stay on screen. On a phone the links sit under the name, with no hidden menu. The CV is a copy of the default CV in career-ops with the site email and no phone number: `npm run cv` makes it.
 2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. Dark page, light lines, dark insides, same orange. The user approves one drawing before the rest. Use “Switch to dark theme” and “Switch to light theme” for screen readers.
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), square with a black outline, and a second CV button. No photo at the top.
-4. **"How I work with AI"** now names the tools, with one example from this site per step.
+4. **"How I work with AI"** names the tools and describes the way of working in general, with no examples from this site (user, 30 December 2026). Text only: a visitor found the drawings AI-looking, and the five in this section were the weakest.
 5. **Story layout** still needs to put the hard part first. Show one story for approval before applying the layout to the other six.
 6. **Launch:** done on 30 December 2026, before steps 2 and 3 (user's choice). Later steps are built on a branch and go online when merged to `main`, after the user's yes.
 
@@ -99,7 +99,7 @@ French is off the plan (user, 30 December 2026). The site launches in English.
 - **AI writing (Hypefury part, real RAG, used by customers):** old posts go in, the closest ones light up, a new draft comes out. It runs, it does not break.
 - Story: embeddings of the user's past posts in Postgres (pgvector); the closest ones go to the model as examples; the user picks GPT, Claude or Gemini with their own key; several versions; code checks the length; the user approves before anything goes out.
 - Limits: say "I built it", never "alone". Quality was judged by hand, so claim no evals and no AI judge. No usage numbers.
-- **How I work with AI (its own home page section, asked for by the user):** five steps: question the plan, specify, split into small tickets, review by several models, check the risky parts by hand. Source: "Agentic Engineering Workflow" in `article-digest.md`. One small drawing per step, as in the sample.
+- **How I work with AI (its own home page section, asked for by the user):** five steps: question the plan, specify, split into small tickets, review by several models, check the risky parts by hand. Source: "Agentic Engineering Workflow" in `article-digest.md`.
 - **Own AI projects (evals, MCP):** hidden until finished.
 
 ### The double-post fix (confirmed by the user, 29 December 2026)

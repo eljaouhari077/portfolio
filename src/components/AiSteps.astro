@@ -1,6 +1,5 @@
 ---
 import { home } from '../copy/en';
-import Drawing from './Drawing.astro';
 
 const { ai } = home;
 ---
@@ -12,21 +11,15 @@ const { ai } = home;
   </div>
   <ol>
     {
-      ai.steps.map((step, i) => (
-        <li class="grid grid-cols-[84px_1fr] gap-5 sm:grid-cols-[150px_1fr] sm:gap-9" data-hover data-autoplay>
-          <div class="flex flex-col items-center">
-            <Drawing name={step.drawing} class="flex h-[84px] w-full items-center justify-center sm:h-[136px]" />
-            {i < ai.steps.length - 1 && (
-              <div class="wire my-3 min-h-10 flex-1" data-machine="wire" aria-hidden="true"><i class="sheet" /></div>
-            )}
-          </div>
-          <div class="pb-14">
+      ai.steps.map((step) => (
+        <li class="grid gap-x-10 gap-y-3 border-t-3 pt-5 pb-10 sm:grid-cols-2 sm:pb-12">
+          <div>
             <h3 class="text-[clamp(24px,3vw,30px)]">{step.title}</h3>
             <p class="mt-2 font-bold">
               <span class:list={[step.who === ai.me && 'rounded-sm bg-accent px-2 py-0.5']}>{step.who}</span>
             </p>
-            <p class="mt-2 max-w-[34em]">{step.text}</p>
           </div>
+          <p class="max-w-[34em]">{step.text}</p>
         </li>
       ))
     }

@@ -37,7 +37,7 @@ test('machines play when scrolled to, one at a time', async ({ page }) => {
     }
     return { all: [...all], most };
   });
-  expect(seen.all).toEqual(expect.arrayContaining(['app', 'publishing', 'wire', 'check']));
+  expect(seen.all).toEqual(expect.arrayContaining(['app', 'publishing', 'curve', 'production']));
   expect(seen.most).toBe(1);
 });
 

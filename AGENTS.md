@@ -33,7 +33,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".
 - Run all new site text through the `humanizer` skill before showing it (user, 29 December 2026).
 - Avoid layouts common on AI-made sites, such as headline, subtext and two buttons.
-- Nothing goes online without the user's yes. A push to `main` goes online, so push work the user has not approved to a branch, and merge it after their yes.
+- Nothing goes online without the user's yes. A push to `main` goes online, so put new work on a separate branch, show it to the user, and merge it only after their yes (user, 30 December 2026).
 - Image generation has cost about $1.23 so far. Ask before making more.
 
 ## Still open

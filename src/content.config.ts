@@ -23,63 +23,53 @@ const projects = defineCollection({
   }),
 });
 
-// A story the visitor plays through, one small action per step.
+// A story that plays by itself, like a short film. Each one adds the words in its own pictures.
 const played = z.object({
   steps: z.array(
     z.object({
       title: z.string(),
-      hint: z.string(),
-      // Shown only without JavaScript, where nothing can be played.
+      caption: z.string(),
+      // Shown only without JavaScript, where nothing can play.
       text: z.string(),
     }),
   ),
+});
+
+const app = played.extend({
   app: z.object({
     post: z.string(),
     days: z.array(z.string()).length(5),
-    move: z.string().includes('{day}'),
     you: z.string(),
     teammate: z.string(),
     question: z.string(),
-    answers: z.array(z.string()),
+    answer: z.string(),
     firstDay: z.string(),
-    chart: z.string(),
   }),
 });
 
+const station = played.extend({
+  station: z
+    .object({
+      post: z.string(),
+      networks: z.array(z.string()).length(6),
+      down: z.string(),
+      sent: z.string(),
+      waiting: z.string(),
+    })
+    .refine(({ networks, down }) => networks.includes(down), { message: '"down" must be one of the networks' }),
+});
+
 // A story to read. Each one stays until a played story replaces it.
-const read = z
-  .object({
-    steps: z.array(z.object({ title: z.string(), text: z.string() })),
-    // Without it, the story only explains: nothing in it can fail.
-    break: z
-      .object({
-        button: z.string(),
-        hint: z.string(),
-        path: z.array(z.object({ at: z.string(), fails: z.boolean().default(false), say: z.string().optional() })),
-      })
-      .optional(),
-    hard: z.object({
-      text: z.string(),
-      compare: z
-        .object({
-          failLabel: z.string(),
-          orders: z.array(z.object({ label: z.string(), steps: z.array(z.string()), failsAt: z.string(), result: z.string() })),
-        })
-        .optional(),
-    }),
-    notes: z.array(z.object({ title: z.string(), text: z.string() })),
-  })
-  .refine(({ steps, break: scenario }) => !scenario || scenario.path.every((stop) => steps.some((step) => step.title === stop.at)), {
-    message: 'Every "at" in break.path must be the title of a step',
-  })
-  .refine(({ hard }) => !hard.compare || hard.compare.orders.every((order) => order.steps.includes(order.failsAt)), {
-    message: 'Every "failsAt" must be one of the steps in its order',
-  });
+const read = z.object({
+  steps: z.array(z.object({ title: z.string(), text: z.string() })),
+  hard: z.object({ text: z.string() }),
+  notes: z.array(z.object({ title: z.string(), text: z.string() })),
+});
 
 // Matched to its part by file name, which is the part's drawing name.
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
-  schema: z.union([played, read]),
+  schema: z.union([app, station, read]),
 });
 
 export const collections = { projects, stories };

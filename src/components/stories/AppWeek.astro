@@ -3,27 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   app: Extract<CollectionEntry<'stories'>['data'], { app: unknown }>['app'];
-  // The post waits under the days until it gets one.
-  tray?: boolean;
-  // Follows another week, so nothing in it can be pressed.
-  mirror?: boolean;
+  teammate?: boolean;
 }
-const { app, tray, mirror } = Astro.props;
+const { app, teammate } = Astro.props;
 ---
 
-<div class:list={['app-week', tray && 'app-tray', mirror && 'app-mirror']} data-week={mirror ? 'mirror' : ''}>
-  <div class="app-days fades">
-    {
-      app.days.map((day) =>
-        mirror ? (
-          <span>{day.slice(0, 3)}</span>
-        ) : (
-          <button type="button" aria-label={app.move.replace('{day}', day)} aria-pressed="false" data-day>
-            {day.slice(0, 3)}
-          </button>
-        ),
-      )
-    }
-  </div>
-  <div class="app-post" data-travels={!mirror}>{app.post}</div>
+<div class="app-week">
+  <div class="app-days fades">{app.days.map((day) => <span>{day}</span>)}</div>
+  <div class="app-post" data-travels={!teammate}>{app.post}</div>
 </div>

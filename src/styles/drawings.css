@@ -73,17 +73,6 @@
   }
 }
 
-.sheet {
-  position: absolute;
-  top: -13px;
-  left: -9px;
-  width: 21px;
-  height: 26px;
-  border: 2.5px solid var(--color-ink);
-  border-radius: 3px;
-  background: var(--color-accent);
-  opacity: 0;
-}
 .curve {
   position: relative;
 }

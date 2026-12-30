@@ -1,43 +1,33 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { story as copy } from '../../copy/en';
 import AppWeek from './AppWeek.astro';
 import StoryFrame from './StoryFrame.astro';
 import StoryScreen from './StoryScreen.astro';
 
 type Props = Extract<CollectionEntry<'stories'>['data'], { app: unknown }>;
 const { steps, app } = Astro.props;
-const [plan, sync, reply, measure] = steps;
 const results = [18, 40, 62, 76, 86, 93, 97];
 ---
 
-<div class="app-story">
-  <StoryFrame steps={steps}>
-    <StoryScreen title={plan.title}>
-      <AppWeek app={app} tray />
-    </StoryScreen>
-    <StoryScreen title={sync.title} class="app-sync">
-      <div class="app-person"><p>{app.you}</p><AppWeek app={app} /></div>
-      <div class="app-person fades" aria-hidden="true"><p>{app.teammate}</p><AppWeek app={app} mirror /></div>
-    </StoryScreen>
-    <StoryScreen title={reply.title} class="app-reply">
-      <p class="app-post app-card" data-travels>{app.post}</p>
-      <div class="app-talk fades">
-        <p class="app-bubble">{app.question}</p>
-        <div class="app-answers">
-          {app.answers.map((answer) => <button type="button" class="app-bubble" aria-pressed="false" data-answer>{answer}</button>)}
-        </div>
-      </div>
-    </StoryScreen>
-    <StoryScreen title={measure.title} class="app-measure">
-      <p class="app-post app-card" data-travels>{app.post}</p>
-      <button type="button" class="link fades cursor-pointer" data-again>{copy.again}</button>
-      <div class="app-chart fades" role="img" aria-label={app.chart}>
-        {results.map((height, i) => <div><i style={`--h:${height}%;--n:${i}`}></i><span>{i ? i + 1 : app.firstDay}</span></div>)}
-      </div>
-    </StoryScreen>
-  </StoryFrame>
-</div>
-<script>
-  import '../../scripts/app-story';
-</script>
+<StoryFrame steps={steps} seconds={[3.2, 3.8, 4, 3.6]}>
+  <StoryScreen steps={[0]} class="app-plan">
+    <AppWeek app={app} />
+  </StoryScreen>
+  <StoryScreen steps={[1]} class="app-sync">
+    <div class="app-person"><p>{app.you}</p><AppWeek app={app} /></div>
+    <div class="app-person app-teammate fades"><p>{app.teammate}</p><AppWeek app={app} teammate /></div>
+  </StoryScreen>
+  <StoryScreen steps={[2]} class="app-reply">
+    <p class="app-post app-card" data-travels>{app.post}</p>
+    <div class="app-talk">
+      <p class="app-bubble">{app.question}</p>
+      <p class="app-bubble app-answer">{app.answer}</p>
+    </div>
+  </StoryScreen>
+  <StoryScreen steps={[3]} class="app-measure">
+    <p class="app-post app-card" data-travels>{app.post}</p>
+    <div class="app-chart fades">
+      {results.map((height, i) => <div><i style={`--h:${height}%;--n:${i}`}></i><span>{i ? i + 1 : app.firstDay}</span></div>)}
+    </div>
+  </StoryScreen>
+</StoryFrame>

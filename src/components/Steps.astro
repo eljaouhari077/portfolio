@@ -3,12 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   steps: CollectionEntry<'stories'>['data']['steps'];
-  class?: string;
 }
-const { steps, class: className } = Astro.props;
+const { steps } = Astro.props;
 ---
 
-<ol class:list={['steps', className]}>
+<ol class="steps">
   {
     steps.map((step) => (
       <li>
@@ -17,5 +16,4 @@ const { steps, class: className } = Astro.props;
       </li>
     ))
   }
-  <slot />
 </ol>

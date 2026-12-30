@@ -1,0 +1,64 @@
+---
+// The post waits on a wagon that stays in place, while the station rolls past it from step to step.
+import type { CollectionEntry } from 'astro:content';
+import StationPhoto from './StationPhoto.astro';
+import StationSignal from './StationSignal.astro';
+import StoryFrame from './StoryFrame.astro';
+import StoryScreen from './StoryScreen.astro';
+
+type Props = Extract<CollectionEntry<'stories'>['data'], { station: unknown }>;
+const { steps, station } = Astro.props;
+const { networks } = station;
+const hours = Array.from({ length: 12 }, (_, i) => i);
+const kind = (network: string) => network === station.down && 'station-held';
+---
+
+<StoryFrame steps={steps} seconds={[3.2, 3.6, 4.4, 4.8]} class="station">
+  <StoryScreen steps={[0]} class="station-ground">
+    <ul class="station-board">{networks.map((network, i) => <li style={`--n:${i}`}>{network}</li>)}</ul>
+  </StoryScreen>
+  <StoryScreen steps={[1]} class="station-ground station-platform">
+    <svg class="station-clock" viewBox="0 0 220 220" fill="none" stroke="var(--color-line)" stroke-width="7" stroke-linecap="round">
+      <path d="M110 -40V16" />
+      <circle cx="110" cy="110" r="94" fill="var(--color-paper)" />
+      {hours.map((hour) => hour !== 3 && <path d={hour % 3 ? 'M110 34V38' : 'M110 34V46'} stroke-width={hour % 3 ? 5 : 7} transform={`rotate(${hour * 30} 110 110)`} />)}
+      <path d="M176 110H188" stroke-width="19" />
+      <path d="M176 110H188" stroke="var(--color-accent)" stroke-width="9" />
+      <path class="station-minutes" d="M110 110V48" stroke-width="6" />
+      <path class="station-hours" d="M110 110V66" stroke-width="11" />
+      <circle cx="110" cy="110" r="7" fill="var(--color-line)" stroke="none" />
+    </svg>
+    <p class="station-time"></p>
+  </StoryScreen>
+  <StoryScreen steps={[2, 3]} class="station-yard">
+    <svg class="station-lines" fill="none">
+      {networks.map((network) => <g class:list={[kind(network)]}><path /><path /></g>)}
+    </svg>
+    <StationSignal class="station-main" height={150} />
+    <ul>
+      {networks.map((network, i) => (
+        <li class:list={['station-row', kind(network)]} style={`--n:${i}`}>
+          <StationSignal class="station-side" />
+          <p>
+            <b>{network}</b>
+            <span class="station-status">
+              <span class="station-sent">{station.sent}</span>
+              {network === station.down && <span class="station-waiting">{station.waiting}</span>}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    {networks.map((network, i) => <span class:list={['station-copy', kind(network)]} style={`--n:${i}`}><StationPhoto /></span>)}
+  </StoryScreen>
+  <div class="station-train">
+    <div class="station-post"><span class="station-slot"><StationPhoto /></span><b>{station.post}</b></div>
+    <svg viewBox="0 0 140 34">
+      <rect x="3" y="3" width="134" height="12" rx="4" />
+      {[34, 106].map((x) => <g class="station-wheel"><circle cx={x} cy="21" r="10" /><path d={`M${x} 14V21`} /></g>)}
+    </svg>
+  </div>
+</StoryFrame>
+<script>
+  import '../../scripts/station-story';
+</script>

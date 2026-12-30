@@ -24,7 +24,7 @@ function roll(story: HTMLElement, open: boolean) {
     hold(story, false);
   };
   if (!open) return;
-  for (const [i, step] of story.querySelectorAll('.steps li:not(.marker)').entries()) {
+  for (const [i, step] of story.querySelectorAll('.steps li').entries()) {
     step.animate(
       { opacity: [0, 1], transform: ['translateY(-22px)', 'none'] },
       { duration: 340, delay: 130 + i * 75, easing: 'cubic-bezier(.2,.9,.3,1.2)', fill: 'backwards' },

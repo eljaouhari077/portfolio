@@ -1,10 +1,11 @@
 ---
-// One screen of a played story. The object marked data-travels moves here from the screen before.
+// The picture of one step, or of several in a row. The object marked data-travels moves here from the screen before.
+// Its styles describe the end of the step: the animations only lead up to it, so it is complete without them.
 interface Props {
-  title: string;
+  steps: number[];
   class?: string;
 }
-const { title, class: className } = Astro.props;
+const { steps, class: className } = Astro.props;
 ---
 
-<div class:list={['played-screen', className]} role="group" aria-label={title} tabindex="-1" data-screen><slot /></div>
+<div class:list={['played-screen', className]} data-screen={steps.join(' ')}><slot /></div>

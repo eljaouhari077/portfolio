@@ -36,7 +36,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 **Three stories** (seven until 30 December 2026, see revision 5), for User interface, Publishing and AI writing, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
 - "See how it works" opens the story under its part and becomes "Close". One story is open at a time. It unrolls in about half a second (asked for by the user, 29 December 2026).
-- Short: the steps with a break button (none in AI writing), the hard part, then the choice and the tools in one line each. User interface is played instead: see revision 5.
+- User interface and Publishing play by themselves: see revision 5. AI writing still has its steps, the hard part, then the choice and the tools in one line each.
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.
 
@@ -50,7 +50,7 @@ Also a "page not found" page.
 ### Decided, with reasons
 
 - The site must not revolve around publishing. "Thousands of posts a day" belongs in the Publishing part, not in the headline.
-- No game on the home page for now. The break buttons are inside the stories.
+- No game on the home page for now.
 - Projects come before the AI section: proof first. Revisit if the user mainly applies for AI-focused jobs.
 
 ## Drawings
@@ -78,14 +78,14 @@ Build in this order and show the user each one before starting the next. The use
    A color picker next to it offers eight main colors. Orange is the default, and the choice is kept (user, 30 December 2026).
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), on a work badge that hangs from a nail and swings when it comes into view, and a second CV button. The user picked the badge from five versions on branch `talk-variants` (30 December 2026). No photo at the top.
 4. **"How I work with AI"** names the tools and describes the way of working in general, with no examples from this site (user, 30 December 2026). Six steps (plan, split, build, review, QA, ship) under one drawing: the plan (two crossed-out versions behind the third, picked by the user from six on branch `plan-variants`) splits into tickets that ride along tracks, with words at each stop, and one is sent back for a fix. The user picked it as version 4b; the prototypes are on branch `ai-prototypes`. On phones it runs top to bottom, and moves without scrolling. Below it, "Regular upkeep" is a house with one job per floor: a post lifts a sagging beam (architecture), an open window shuts (security audit), and a hatch replaces the written note and keeps a mouse from the cheese (learning from past sessions). It is the calm house, picked by the user on 30 December 2026 from five on branch `house-variants`, after a first five on `time-variants`. No generated images.
-5. **Stories show, they don't tell** (user, 30 December 2026). This replaces the steps, the hard part, the choice and the tools. Each story is one small app screen with a timeline on top. The visitor does one small thing per step, and the same object travels from step to step. A few words per step at most. User interface: a post goes through Plan, Stay in sync, Reply and Measure. The user picked version B, "One app", on branch `app-story-variants`. It is built on branch `app-story` and approved by the user on 30 December 2026 (30 December 2026). It also has "Start again" at the end, and visitors can change their day and answer. **Only three parts have a story: User interface, Publishing and AI writing** (user, 30 December 2026). Seven small games were too many. The three come first on the page, and the other four parts keep their text and drawing. The steps agreed for all seven, the last four in case they are wanted later (Billing has four prototypes on branch `billing-story-variants`):
+5. **Stories show, they don't tell** (user, 30 December 2026). This replaces the steps, the hard part, the choice and the tools. Each story is one small picture with a timeline on top, and the same object travels from step to step. A few words per step at most. **All three stories play by themselves** (user, 30 December 2026): they must be very easy to understand, with nothing to work out and nothing to do. This replaces the versions where the visitor did one small thing per step. A story starts when it is open and on screen, plays once in about 15 seconds and stops on the finished last step, with a small Pause and Play again. The timeline can be tapped but no caption asks for it. User interface: a post goes through Plan, Stay in sync, Reply and Measure. The user picked version B, "One app", on branch `app-story-variants`. The version the visitor played was approved on 30 December 2026. The one that plays by itself is built on branch `app-story` and waits for approval. Publishing: the user picked version B, "Station", from four on branch `publishing-story-variants` (30 December 2026). It is built on branch `app-story`, plays by itself with all six networks, and waits for approval. **Only three parts have a story: User interface, Publishing and AI writing** (user, 30 December 2026). Seven small games were too many. The three come first on the page, and the other four parts keep their text and drawing. The steps agreed for all seven, written before the stories played by themselves, the last four in case they are wanted later (Billing has four prototypes on branch `billing-story-variants`):
    - **Billing**, a customer's plan: Choose a plan; Pay, and the plan turns on (no Stripe or Paddle switch); Add the team, the bill grows with each seat; Change or cancel, updated right away. Simple shapes, no real plans or prices.
    - **Publishing**, a post: Prepare (photo, networks); Schedule (turn a clock); Publish (one copy per network); Recover (one network is down, its copy waits, the visitor switches the network back on and it goes out by itself).
    - **AI writing**, an idea: Pick an idea (topic, tone); Find your style (the closest old posts slide out); Write (several drafts); Choose (a draft that is too long gets shortened, then edit or schedule). Sample drafts written in advance and labelled as samples, no real AI.
    - **Integrations**, an account: Log in (plug it in); Upload (a video in pieces, carries on after a cut); Publish (the post changes shape per network); Measure (likes and replies come back to one place).
    - **Team access**, a writer's post: Invite (manager and writer badges); Suggest (the gate stays shut, send it to the owner); Approve (stamp it, the gate opens, the writer can't change it any more); Protect (as manager: the calendar opens, billing and deleting the account stay locked).
    - **Keeping it running**, a bug drawn as an insect: Notice (a post breaks, tap the alert); Find (follow the trail back); Fix (take the bug out, damaged posts are repaired); Prevent (a test stops the same bug).
-   - The break buttons go away once a story is replaced.
+   - The break buttons are gone.
 6. **Launch:** done on 30 December 2026, before steps 2 and 3 (user's choice). Later steps are built on a branch and go online when merged to `main`, after the user's yes.
 
 7. **Main texts**, agreed with the user one by one (30 December 2026): the role line, the headline, the Hypefury line and the eight part texts. Name every kind of work the user did on a part, without technical detail: retries and duplicate payment messages stay in the stories. Do not start text after text with "Built". The user confirmed they built the team roles as well as the approvals. Managers could schedule posts, so never say the owner approved everything.
@@ -115,15 +115,11 @@ French is off the plan (user, 30 December 2026). The site launches in English.
 
 ### The double-post fix (confirmed by the user, 29 December 2026)
 
-This is "the hard part" of the Publishing story. Twitter accepted a tweet, but the app failed before saving its ID, so the retry sent it again. In April 2025 the user changed the order: remove the job once Twitter confirms, then save the ID. State the cost: a thread can stop partway instead of posting twice. Never say "exactly once".
+This was "the hard part" of the Publishing story, which no longer tells it. Twitter accepted a tweet, but the app failed before saving its ID, so the retry sent it again. In April 2025 the user changed the order: remove the job once Twitter confirms, then save the ID. State the cost: a thread can stop partway instead of posting twice. Never say "exactly once".
 
 ### What may be said
 
 The user says the contract does not stop them talking about the work, including how it was built. Never show Hypefury code, screenshots or customer data.
-
-## What visitors can break
-
-Only the Publishing story still has a break button, until its played version replaces it. AI writing just runs, and User interface is played (revision 5). The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
 
 ## Limits, so it never gets heavy
 

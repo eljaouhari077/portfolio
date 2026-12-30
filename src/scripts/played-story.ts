@@ -1,111 +1,126 @@
 import { hold } from './machines';
 
-interface Story {
-  /** Called just before a screen shows, also when the visitor skipped the ones before it. */
-  prepare?: (to: number) => void;
-  /** Puts everything back as it was at the start. */
-  reset: () => void;
-}
-
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Runs the frame of a played story: its line of steps, the hint, and the object that travels between screens. */
-export function playStory(root: HTMLElement, { prepare, reset }: Story) {
+/** Plays a story like a short film, step by step, while it is open and on screen. */
+function playStory(root: HTMLElement) {
   const all = (selector: string) => [...root.querySelectorAll<HTMLElement>(selector)];
   const screens = all('[data-screen]');
   const stops = all('[data-stop]');
-  const hints = all('[data-hint]');
-  const says = root.querySelector('[aria-live]')!;
+  // One before each stop but the first.
+  const lines = all('[data-line]');
+  const captions = all('[data-caption]');
+  const view = root.querySelector('.played-window')!;
+  const says = root.querySelector('[data-says]')!;
+  const last = stops.length - 1;
   let at = 0;
-  let timer = 0;
-  let next: number | undefined;
-  let run = 0;
+  let open = false;
+  let seen = false;
+  let state: 'playing' | 'paused' | 'ended' = 'playing';
+  // The line that fills is also the clock: when it is full, the next step starts.
+  let clock: Animation | undefined;
 
-  const travelling = () => screens[at].querySelector<HTMLElement>('[data-travels]')!;
+  const screenAt = (step: number) => screens.find((screen) => screen.dataset.screen!.split(' ').includes(String(step)))!;
+  const length = (step: number) => Number(stops[step].dataset.seconds) * 1000;
+  const travelling = () => screenAt(at).querySelector<HTMLElement>('[data-travels]');
 
-  // The drawings on the page wait until nothing in the story moves or is about to.
-  async function settle() {
-    const id = ++run;
-    hold(root, true);
-    await Promise.allSettled(root.getAnimations({ subtree: true }).map((a) => a.finished));
-    if (id === run && !timer) hold(root, false);
-  }
-
-  function cancel() {
-    clearTimeout(timer);
-    timer = 0;
-    next = undefined;
+  /** Lets everything in the story run, or stops all of it where it is. */
+  function update() {
+    const runs = open && seen && !document.hidden && state === 'playing' && !still.matches;
+    for (const animation of root.getAnimations({ subtree: true })) {
+      if (animation === clock) continue;
+      if (runs && animation.playState === 'paused') animation.play();
+      else if (!runs && animation.playState === 'running') animation.pause();
+    }
+    // Paused just as it filled up, the line would never report that it is full.
+    if (runs && clock && Number(clock.currentTime) >= length(at)) clock.finish();
+    else if (runs) clock?.play();
+    else if (clock?.playState === 'running') clock.pause();
+    root.dataset.state = state;
+    hold(root, runs);
   }
 
   function mark() {
-    for (const [i, screen] of screens.entries()) screen.toggleAttribute('data-now', i === at);
+    root.dataset.step = String(at);
+    for (const screen of screens) screen.toggleAttribute('data-now', screen === screenAt(at));
     for (const [i, stop] of stops.entries()) {
       stop.toggleAttribute('data-reached', i <= at);
       if (i === at) stop.setAttribute('aria-current', 'step');
       else stop.removeAttribute('aria-current');
     }
-    const hint = hints[at].textContent;
-    if (says.textContent !== hint) says.textContent = hint;
+    says.textContent = captions[at].textContent;
   }
 
-  function travel(from: DOMRect) {
+  function travel(from?: DOMRect) {
     const thing = travelling();
+    if (!from?.width || !thing) return;
     const to = thing.getBoundingClientRect();
-    const seen = (box: DOMRect) => box.width > 0 && box.bottom > 0 && box.top < innerHeight;
-    if (still.matches || !seen(from) || !seen(to)) return;
+    if (!to.width) return;
     const start = `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width}, ${from.height / to.height})`;
     thing.animate({ transform: [start, 'none'], transformOrigin: ['0 0', '0 0'] }, { duration: 650, easing: 'cubic-bezier(.3,0,.15,1)' });
   }
 
-  function go(to: number, change?: () => void) {
-    cancel();
-    if (to !== at) {
-      const from = travelling().getBoundingClientRect();
-      // The focused button is about to disappear, and focus must not go back to the top of the page.
-      const focused = screens[at].contains(document.activeElement);
-      change?.();
-      prepare?.(to);
-      at = to;
-      mark();
-      if (focused) screens[at].focus({ preventScroll: true });
-      travel(from);
+  function play(step: number) {
+    clock?.cancel();
+    const from = travelling()?.getBoundingClientRect();
+    if (step === at) {
+      // Its animations only start again once they have been away.
+      delete root.dataset.step;
+      screenAt(at).removeAttribute('data-now');
+      void root.offsetWidth;
     }
-    settle();
+    const moved = step !== at;
+    at = step;
+    state = 'playing';
+    mark();
+    if (!still.matches) {
+      if (moved) travel(from);
+      const duration = length(at);
+      clock =
+        at < last
+          ? lines[at].animate({ backgroundSize: ['0% 100%', '100% 100%'] }, { duration })
+          : root.animate(null, { duration });
+      clock.onfinish = () => {
+        if (at < last) return play(at + 1);
+        state = 'ended';
+        update();
+      };
+    }
+    update();
   }
 
-  for (const [i, stop] of stops.entries()) stop.addEventListener('click', () => go(i));
-  for (const again of all('[data-again]')) again.addEventListener('click', () => go(0, reset));
+  for (const [i, stop] of stops.entries()) stop.addEventListener('click', () => play(i));
+  root.querySelector('[data-toggle]')!.addEventListener('click', () => {
+    if (state === 'ended') return play(0);
+    state = state === 'playing' ? 'paused' : 'playing';
+    update();
+  });
+
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      seen = entries.at(-1)!.intersectionRatio >= 0.5;
+      update();
+    },
+    // The project buttons cover the top 80px while scrolling.
+    { threshold: 0.5, rootMargin: '-80px 0px 0px' },
+  );
+  document.addEventListener('visibilitychange', update);
 
   const story = root.closest('.story')!;
-  story.addEventListener('story-close', () => {
-    clearTimeout(timer);
-    timer = 0;
-    run++;
-    hold(root, false);
-  });
-  // A visitor who closed the story after an action finds the step it led to.
   story.addEventListener('story-open', () => {
-    if (!timer) go(next ?? at);
+    open = true;
+    seen = false;
+    play(0);
+    // Observing again always reports once, also when the story opens off screen.
+    watcher.disconnect();
+    watcher.observe(view);
   });
-  mark();
-
-  return {
-    /** The visitor did what this step asks: moves on after a moment, unless they choose another step first. */
-    done(step: number, after: number) {
-      if (step !== at) return;
-      cancel();
-      next = step + 1;
-      timer = window.setTimeout(() => go(step + 1), after);
-      settle();
-    },
-    /** Stops moving on while the visitor holds something. True if it was about to. */
-    pause() {
-      const moving = timer > 0;
-      cancel();
-      run++;
-      hold(root, true);
-      return moving;
-    },
-    settle,
-  };
+  story.addEventListener('story-close', () => {
+    open = false;
+    watcher.disconnect();
+    clock?.cancel();
+    update();
+  });
 }
+
+for (const root of document.querySelectorAll<HTMLElement>('[data-played]')) playStory(root);

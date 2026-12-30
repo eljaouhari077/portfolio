@@ -1,0 +1,12 @@
+---
+interface Props {
+  class: string;
+  height?: number;
+}
+const { class: className, height = 60 } = Astro.props;
+---
+
+<svg class:list={['station-signal', className]} viewBox={`0 0 44 ${height}`}>
+  <path d={`M14 ${height}V14`} />
+  <g class="station-arm"><path d="M14 14H36" /><path d="M14 14H36" /></g>
+</svg>

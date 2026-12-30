@@ -1,23 +1,30 @@
 ---
-// What every played story shares: the line of steps, the hint and the app window.
-// The slot holds one StoryScreen per step.
+// What every played story shares: the line of steps, the caption, the picture and the button that pauses it.
+// The slot holds the StoryScreens.
+import { story as copy } from '../../copy/en';
 import Steps from '../Steps.astro';
 
 interface Props {
-  steps: { title: string; hint: string; text: string }[];
+  steps: { title: string; caption: string; text: string }[];
+  // How long each step plays.
+  seconds: number[];
+  class?: string;
 }
-const { steps } = Astro.props;
+const { steps, seconds, class: className } = Astro.props;
 ---
 
-<div class="played" data-played>
+<div class:list={['played', className]} data-played>
   <ol class="played-line">
-    {steps.map(({ title }) => <li><button type="button" data-stop><span>{title}</span></button></li>)}
+    {steps.map(({ title }, i) => <li>{i > 0 && <i data-line></i>}<button type="button" data-stop data-seconds={seconds[i]}><span>{title}</span></button></li>)}
   </ol>
-  <p class="played-hint">
-    <span aria-live="polite">{steps[0].hint}</span>
-    {steps.map(({ hint }) => <span aria-hidden="true" data-hint>{hint}</span>)}
+  <p class="played-caption">
+    <span aria-live="polite" data-says></span>
+    {steps.map(({ caption }) => <span aria-hidden="true" data-caption>{caption}</span>)}
   </p>
-  <div class="played-window"><slot /></div>
+  <div class="played-window" aria-hidden="true"><slot /></div>
+  <button type="button" class="played-button link" data-toggle>
+    <span>{copy.pause}</span><span>{copy.play}</span><span>{copy.again}</span>
+  </button>
 </div>
 <noscript>
   <Steps steps={steps} />
@@ -27,3 +34,6 @@ const { steps } = Astro.props;
     }
   </style>
 </noscript>
+<script>
+  import '../../scripts/played-story';
+</script>

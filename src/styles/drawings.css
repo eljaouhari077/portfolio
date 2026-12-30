@@ -84,19 +84,6 @@
   background: var(--color-accent);
   opacity: 0;
 }
-@keyframes wire {
-  from {
-    transform: none;
-  }
-  15%,
-  85% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(100cqh);
-  }
-}
-
 .curve {
   position: relative;
   container-type: size;
@@ -107,26 +94,6 @@
   height: 100%;
   overflow: visible;
 }
-.curve-x {
-  position: absolute;
-  inset: 0 auto auto 0;
-}
-/* These two easings are the x and y of the drawn curve, so the sheet stays on the line. */
-.curve.go .curve-x {
-  animation: curve-x 0.9s cubic-bezier(0.333, 0, 0.667, 1);
-}
-.curve.go .sheet {
-  animation: wire 0.9s cubic-bezier(0.333, 0.6, 0.667, 0.4);
-}
-@keyframes curve-x {
-  from {
-    transform: translateX(var(--from));
-  }
-  to {
-    transform: translateX(var(--to));
-  }
-}
-
 .bar {
   transform-box: fill-box;
   transform-origin: bottom;

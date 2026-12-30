@@ -6,9 +6,13 @@ const { toRight } = Astro.props;
 const [from, to] = toRight ? [25, 75] : [75, 25];
 ---
 
-<div class="curve h-16 sm:h-24" data-machine="curve" data-autoplay aria-hidden="true" style={`--from:${from}cqw;--to:${to}cqw`}>
+<div class="curve h-16 sm:h-24" data-from={from} data-to={to} aria-hidden="true">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none">
     <path d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} fill="none" stroke="#111" stroke-width="3" vector-effect="non-scaling-stroke"></path>
   </svg>
-  <i class="curve-x"><i class="sheet"></i></i>
+  <i class="sheet"></i>
 </div>
+
+<script>
+  import '../scripts/curves';
+</script>

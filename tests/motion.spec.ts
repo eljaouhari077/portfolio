@@ -37,7 +37,7 @@ test('machines play when scrolled to, one at a time', async ({ page }) => {
     }
     return { all: [...all], most };
   });
-  expect(seen.all).toEqual(expect.arrayContaining(['app', 'publishing', 'curve', 'production']));
+  expect(seen.all).toEqual(expect.arrayContaining(['app', 'publishing', 'production']));
   expect(seen.most).toBe(1);
 });
 
@@ -73,4 +73,26 @@ test('nothing moves when the visitor asks for reduced motion', async ({ page }) 
   await page.locator('[data-place=billing]').hover();
   await page.waitForTimeout(300);
   expect(await moving(page)).toEqual([]);
+});
+
+test('the sheet between two parts follows the scroll, down and back up', async ({ page }) => {
+  await page.goto('/');
+  const curve = page.locator('.curve').filter({ visible: true }).first();
+  const top = await curve.evaluate((line) => line.getBoundingClientRect().top + scrollY);
+  const progress = async (onScreen: number) => {
+    await jump(page, top - onScreen);
+    await page.waitForTimeout(100);
+    return curve.evaluate((line) => {
+      const box = line.getBoundingClientRect();
+      const sheet = line.querySelector('.sheet')!.getBoundingClientRect();
+      return (sheet.top + sheet.height / 2 - box.top) / box.height;
+    });
+  };
+  const height = page.viewportSize()!.height;
+  const early = await progress(height * 0.75);
+  const late = await progress(height * 0.35);
+  expect(early).toBeGreaterThan(0);
+  expect(late).toBeGreaterThan(early + 0.3);
+  expect(late).toBeLessThan(1);
+  expect(await progress(height * 0.75)).toBeCloseTo(early, 1);
 });

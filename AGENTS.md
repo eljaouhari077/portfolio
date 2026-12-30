@@ -19,6 +19,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - `npm run preview-image` redraws `public/preview.png`, the link preview. Run it after changing its text in `src/copy/en.ts` or the app drawing.
 - `npm run cv` rebuilds the public CV in `public/` from the default CV in `~/career-ops/output/`, with the site email and no phone number.
 - `src/components/Tracks.astro` draws the tickets in "How I work with AI", across on computers and down on phones. `src/scripts/tracks.ts` moves them.
+- `src/scripts/curves.ts` moves the sheet on the lines between parts with the scroll (user, 30 December 2026).
 - `src/scripts/machines.ts` runs the drawings: one at a time, only on screen. A moving piece needs a CSS animation under `.go` in `src/styles/drawings.css`.
 
 ## Sample files, in `prototypes/clickable/`

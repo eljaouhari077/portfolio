@@ -136,4 +136,4 @@ If a feature breaks a limit, the feature goes.
 ## Still open
 
 - CV: if the default CV in career-ops changes, run `npm run cv` and check the site text against it. It lists NestJS and Redis under Skills, which the site leaves out.
-- Incoming mail works. Replying from the site address may need a separate email service.
+- Mail to and from the site address works in Gmail (30 December 2026). Sending goes through Resend.

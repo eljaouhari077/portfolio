@@ -388,6 +388,61 @@
   }
 }
 
+@media not (min-width: 40rem) {
+  .app-week {
+    --side: 6px;
+    --label: 60px;
+  }
+  .app-days {
+    grid-template: repeat(5, 1fr) / 1fr;
+  }
+  .app-days > * {
+    align-items: center;
+    justify-content: start;
+    padding: 0 0 0 12px;
+    font-size: 16px;
+  }
+  .app-days > * + * {
+    border-top: 2px solid var(--color-faint);
+    border-left: 0;
+  }
+  .app-week .app-post {
+    top: calc(var(--sync, 3) * 20% + var(--side));
+    left: var(--label);
+    width: calc(100% - var(--label) - var(--side));
+    height: calc(20% - var(--side) * 2);
+    font-size: 18px;
+  }
+  .app-plan .app-post {
+    top: calc(var(--plan, 1) * 20% + var(--side));
+  }
+  .app-sync {
+    grid-template-columns: 1fr 1fr;
+  }
+  .app-person > p {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .app-sync .app-week {
+    --label: 44px;
+  }
+  .app-sync .app-days > * {
+    padding-left: 7px;
+    font-size: 14px;
+  }
+  .app-sync .app-post {
+    font-size: 15px;
+  }
+  [data-now].app-sync .app-post {
+    animation-name: app-moved-down;
+  }
+}
+@keyframes app-moved-down {
+  from {
+    top: calc(var(--plan, 1) * 20% + var(--side));
+  }
+}
+
 @property --time {
   syntax: '<integer>';
   inherits: true;

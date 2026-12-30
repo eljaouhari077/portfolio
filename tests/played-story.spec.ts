@@ -150,7 +150,7 @@ test('the story waits while the post is held, then goes on from the day it was d
   const friday = (await day('Friday').boundingBox())!;
   await page.mouse.move(post.x + 20, post.y + 20);
   await page.mouse.down();
-  await page.mouse.move(friday.x + 20, friday.y + 60, { steps: 4 });
+  await page.mouse.move(friday.x + 20, friday.y + 40, { steps: 4 });
   await page.waitForTimeout(3000);
   await expect(step(page, 'app')).toHaveText('Plan');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
@@ -162,7 +162,7 @@ test('the story waits while the post is held, then goes on from the day it was d
   await expect(async () => {
     const teammate = (await story(page, 'app').locator('.app-teammate .app-post').boundingBox())!;
     const monday = (await day('Monday').boundingBox())!;
-    expect(Math.abs(teammate.x - monday.x)).toBeLessThan(10);
+    expect(Math.abs(teammate.y - monday.y)).toBeLessThan(10);
   }).toPass({ timeout: 2000 });
 });
 

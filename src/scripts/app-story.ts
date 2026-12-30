@@ -30,11 +30,14 @@ for (const step of ['plan', 'sync'] as const) {
     place(step, day);
     story.touch();
   }
-  const under = (event: PointerEvent) =>
-    days.findIndex((day) => {
+  const under = ({ clientX: x, clientY: y }: PointerEvent) => {
+    const away = days.map((day) => {
       const { left, right, top, bottom } = day.getBoundingClientRect();
-      return event.clientX >= left && event.clientX < right && event.clientY > top - 30 && event.clientY < bottom + 30;
+      return Math.hypot(Math.max(left - x, x - right, 0), Math.max(top - y, y - bottom, 0));
     });
+    const nearest = Math.min(...away);
+    return nearest < 30 ? away.indexOf(nearest) : -1;
+  };
   const light = (over: number) => days.forEach((day, i) => day.toggleAttribute('data-over', i === over));
 
   for (const [i, day] of days.entries()) day.addEventListener('click', () => choose(i));

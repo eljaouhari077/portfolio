@@ -37,7 +37,7 @@ export const home = {
       title: 'Regular upkeep',
       jobs: [
         { title: 'Improve the architecture', text: 'I keep the architecture simple. With AI, I find where it\'s getting tangled and restructure it.' },
-        { title: 'Audit the security', text: 'An agent checks the whole codebase for problems with sign-in, permissions and private data.' },
+        { title: 'Audit the security', text: 'I go through the whole codebase with AI, looking for security holes, and fix what we find.' },
         { title: 'Learn from past sessions', text: 'When AI keeps making the same mistake, I add an automatic check and remove the written rule it replaces.' },
       ],
     },
@@ -90,7 +90,9 @@ export const story = {
   open: 'See how it works',
   close: 'Close',
   hard: 'The hard part',
-  again: 'Start again',
+  pause: 'Pause',
+  play: 'Play',
+  again: 'Play again',
 };
 
 export const resumeDemo = {

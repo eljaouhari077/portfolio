@@ -1,5 +1,5 @@
 ---
-import { home } from '../copy/en';
+import { home, story } from '../copy/en';
 import House from './House.astro';
 import Tracks from './Tracks.astro';
 
@@ -8,8 +8,13 @@ const { ai } = home;
 
 <section id="working-with-ai" class="wrap mt-28 scroll-mt-8 sm:mt-40">
   <h2>{ai.title}</h2>
-  <p class="mt-5">{ai.intro}</p>
-  <div class="mt-10 grid grid-cols-[136px_1fr] gap-x-3 min-[380px]:gap-x-5 lg:block">
+  <div class="mt-5 lg:flex lg:items-baseline lg:justify-between" data-tracks-bar data-state="playing">
+    <p>{ai.intro}</p>
+    <button type="button" class="link invisible mt-3 cursor-pointer motion-reduce:invisible! lg:mt-0" data-toggle>
+      {[story.pause, story.play, story.again].map((word) => <span>{word}<span class="sr-only"> {ai.tracks.name}</span></span>)}
+    </button>
+  </div>
+  <div class="mt-4 grid grid-cols-[136px_1fr] gap-x-3 min-[380px]:gap-x-5 lg:mt-8 lg:block">
     <div class="max-lg:hidden"><Tracks /></div>
     <div class="lg:hidden"><Tracks down /></div>
     <ol class="lg:mt-6 lg:grid lg:grid-cols-6 lg:border-t-3 lg:pt-4">

@@ -116,12 +116,12 @@
 .played-bar button {
   cursor: pointer;
 }
-.played-bar span {
+[data-toggle] > span {
   display: none;
 }
-[data-state='playing'] .played-bar span:nth-child(1),
-[data-state='paused'] .played-bar span:nth-child(2),
-[data-state='ended'] .played-bar span:nth-child(3) {
+[data-state='playing'] [data-toggle] > span:nth-child(1),
+[data-state='paused'] [data-toggle] > span:nth-child(2),
+[data-state='ended'] [data-toggle] > span:nth-child(3) {
   display: inline;
 }
 @media (min-width: 48rem) {

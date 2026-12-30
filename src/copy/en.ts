@@ -23,6 +23,7 @@ export const home = {
       { title: 'Ship', text: 'I review the change and test the risky parts myself.' },
     ],
     tracks: {
+      name: 'moving tickets',
       plans: ['v1', 'v2', 'v3'],
       tickets: ['Choose columns', 'Create the file', 'Email the link', 'Delete old files'],
       fails: 'fails',

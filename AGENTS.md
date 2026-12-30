@@ -22,7 +22,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - `npm run dev`, `npm run check` (types), `npm test` (builds, then runs Playwright on the built site).
 - `npm run preview-image` redraws `public/preview.png`, the link preview. Run it after changing its text in `src/copy/en.ts` or the app drawing.
 - `npm run cv` rebuilds the public CV in `public/` from the default CV in `~/career-ops/output/`, with the site email, no phone number and no city: the site and its CV say Morocco only (user, 30 December 2026).
-- `src/components/Tracks.astro` draws the tickets in "How I work with AI", across on computers and down on phones. `src/scripts/tracks.ts` moves them.
+- `src/components/Tracks.astro` draws the tickets in "How I work with AI", across on computers and down on phones. `src/scripts/tracks.ts` moves them. One Pause button in `AiSteps.astro` serves both: a paused drawing stays paused until Play, and lets the other drawings move.
 - `src/components/House.astro` draws "Regular upkeep", one job per floor. Each floor waits in its first frame (`data-waits`) until `src/scripts/machines.ts` plays it, and never moves together with the tickets.
 - `src/components/Curve.astro` draws the line between two parts and the thing each part passes on. `src/scripts/curves.ts` moves it by itself when the line comes into view, not with the scroll. A new drawing needs an entry in both (user, 30 December 2026).
 - Main colour: visitors can change it. `src/colors.ts` lists the choices, `src/components/ColorPicker.astro` shows them. The browser tab icon follows: `src/pages/favicon-[color].svg.ts` makes one per colour from `public/favicon.svg` (user, 30 December 2026).

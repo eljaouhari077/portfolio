@@ -3,6 +3,9 @@ import { hold, waitTurn } from './machines';
 const speed = 0.2;
 const pause = 320;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const bar = document.querySelector<HTMLElement>('[data-tracks-bar]')!;
+const button = bar.querySelector<HTMLElement>('[data-toggle]')!;
+let paused = false;
 
 interface Lane {
   track: SVGPathElement;
@@ -108,38 +111,41 @@ function setUp(svg: SVGSVGElement) {
     }
     hold(svg, moved);
     request = moved ? requestAnimationFrame(step) : 0;
+    if (!moved) update();
   }
   const play = () => {
-    if (request || still.matches) return;
+    if (request || paused || still.matches) return;
     last = performance.now();
     request = requestAnimationFrame(step);
   };
   const reset = () => {
     lanes = read();
     lanes.forEach(draw);
+    update();
   };
-
-  still.addEventListener('change', () => {
-    if (!still.matches) return;
+  const freeze = () => {
     cancelAnimationFrame(request);
     request = 0;
+    hold(svg, false);
+  };
+  const done = () => lanes.length > 0 && lanes.every(finished);
+
+  still.addEventListener('change', () => {
+    if (still.matches) freeze();
+    else if (near && !lanes.length) lanes = read();
+    else return;
     for (const lane of lanes) {
       lane.time = Infinity;
       draw(lane);
     }
-    hold(svg, false);
+    update();
   });
 
   let near = false;
   new IntersectionObserver(
     ([entry]) => {
       near = entry.isIntersecting;
-      if (!near) {
-        cancelAnimationFrame(request);
-        request = 0;
-        hold(svg, false);
-        return;
-      }
+      if (!near) return freeze();
       if (still.matches) return;
       if (!lanes.length) reset();
       if (down || entry.intersectionRatio >= 0.5) play();
@@ -149,10 +155,34 @@ function setUp(svg: SVGSVGElement) {
   if (down) addEventListener('scroll', () => near && play(), { passive: true });
   else
     svg.addEventListener('pointerenter', () => {
-      if (still.matches || !lanes.length || !lanes.every(finished)) return;
+      if (still.matches || paused || !done()) return;
       reset();
       play();
     });
+
+  const resume = () => {
+    if (done()) reset();
+    if (!near) return;
+    hold(svg, true);
+    play();
+  };
+  return { svg, done, freeze, resume };
 }
 
-document.querySelectorAll<SVGSVGElement>('[data-tracks]').forEach(setUp);
+const drawings = [...document.querySelectorAll<SVGSVGElement>('[data-tracks]')].map(setUp);
+const shown = () => drawings.find(({ svg }) => svg.getClientRects().length)!;
+
+function update() {
+  bar.dataset.state = shown().done() ? 'ended' : paused ? 'paused' : 'playing';
+}
+
+button.addEventListener('click', () => {
+  const drawing = shown();
+  paused = !paused && !drawing.done();
+  if (paused) drawing.freeze();
+  else drawing.resume();
+  update();
+});
+const resized = new ResizeObserver(update);
+for (const { svg } of drawings) resized.observe(svg);
+button.classList.remove('invisible');

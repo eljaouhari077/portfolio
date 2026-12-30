@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { story as copy } from '../copy/en';
-import Steps from './Steps.astro';
+import AiStory from './stories/AiStory.astro';
 import AppStory from './stories/AppStory.astro';
 import StationStory from './stories/StationStory.astro';
 
@@ -19,24 +19,7 @@ const { part, story } = Astro.props;
     ) : 'station' in story ? (
       <StationStory {...story} />
     ) : (
-      <>
-        <div class="grid gap-x-16 md:grid-cols-2">
-          <Steps steps={story.steps} />
-          <div class="mt-6 sm:mt-10 md:sticky md:top-32 md:mt-0 md:self-start">
-            <h4 class="text-[clamp(28px,4vw,40px)]">{copy.hard}</h4>
-            <p class="mt-4 max-w-[32em] text-lg">{story.hard.text}</p>
-          </div>
-        </div>
-        <dl class="mt-12 grid max-w-[44em] gap-3">
-          {
-            story.notes.map((note) => (
-              <div>
-                <dt class="inline font-black">{note.title}:</dt> <dd class="inline">{note.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </>
+      <AiStory {...story} />
     )
   }
   <button type="button" class="button mt-8" data-close>{copy.close}</button>

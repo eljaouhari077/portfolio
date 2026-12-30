@@ -59,17 +59,27 @@ const station = played.extend({
     .refine(({ networks, down }) => networks.includes(down), { message: '"down" must be one of the networks' }),
 });
 
-// A story to read. Each one stays until a played story replaces it.
-const read = z.object({
-  steps: z.array(z.object({ title: z.string(), text: z.string() })),
-  hard: z.object({ text: z.string() }),
-  notes: z.array(z.object({ title: z.string(), text: z.string() })),
+const phrases = (text: string) => text.match(/{[^}]+}/g) ?? [];
+
+const ai = played.extend({
+  ai: z.object({
+    oldPosts: z.string(),
+    newPost: z.string(),
+    note: z.string(),
+    ideas: z.array(
+      z
+        .object({ name: z.string(), old: z.array(z.string()).length(3), post: z.string().regex(/ \[[^\]]+\] {[^}]+}$/) })
+        .refine(({ old, post }) => old.every((text, i) => phrases(text).length === 1 && phrases(text)[0] === phrases(post)[i]), {
+          message: 'The new post must use the phrase of each old post, in the same order',
+        }),
+    ),
+  }),
 });
 
 // Matched to its part by file name, which is the part's drawing name.
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
-  schema: z.union([app, station, read]),
+  schema: z.union([app, station, ai]),
 });
 
 export const collections = { projects, stories };

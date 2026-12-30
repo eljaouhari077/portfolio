@@ -1,0 +1,296 @@
+/* AI writing: the baker's own phrases go from three old posts into a new one, which is then shortened. */
+.ai-story mark {
+  display: inline-block;
+  margin-inline: -0.12em;
+  padding-inline: 0.12em;
+  border-radius: 0.2em;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.ai-idea {
+  justify-self: start;
+  width: max-content;
+  padding: 0.45em 0.8em;
+  border-radius: 0.4em;
+  background: var(--color-line);
+  color: var(--color-paper);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.ai-label {
+  color: var(--color-quiet);
+  font-size: 16px;
+  font-weight: 700;
+}
+.ai-start {
+  place-items: center;
+}
+.ai-start .ai-idea {
+  justify-self: center;
+  font-size: 34px;
+}
+[data-now].ai-start .ai-idea {
+  animation: ai-idea 0.5s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+@keyframes ai-idea {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.ai-examples,
+.ai-result {
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+}
+.ai-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-old {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  container-type: inline-size;
+}
+.ai-old p {
+  padding: 10px 13px;
+  border: 3px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-paper);
+  font-size: min(20px, 6.6cqi);
+  font-weight: 600;
+  line-height: 1.45;
+}
+[data-now] .ai-old p {
+  animation: ai-slide 0.4s calc(0.5s + var(--n) * 0.3s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+/* The marked phrase lies over the plain one, so both stay readable while the pen goes by. */
+.ai-old mark {
+  position: relative;
+  background: none;
+  color: inherit;
+}
+.ai-old mark::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding-inline: inherit;
+  border-radius: inherit;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+[data-now] .ai-old mark::after {
+  animation: ai-marked 0.4s calc(1.8s + var(--i) * 0.6s) linear backwards;
+}
+.ai-old p:nth-child(1) mark {
+  --i: 0;
+}
+.ai-old p:nth-child(2) mark {
+  --i: 1;
+}
+.ai-old p:nth-child(3) mark {
+  --i: 2;
+}
+.ai-pen {
+  position: absolute;
+  z-index: 3;
+  top: -40px;
+  left: 0;
+  width: 40px;
+  opacity: 0;
+}
+[data-now] .ai-pen {
+  animation: ai-pen 1.9s 1.6s linear;
+}
+@keyframes ai-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+@keyframes ai-marked {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+/* 0.2 seconds to get there, then 0.4 on each phrase and 0.2 in between. */
+@keyframes ai-pen {
+  0% {
+    opacity: 0;
+    translate: var(--start-0);
+  }
+  10.5% {
+    opacity: 1;
+    translate: var(--start-0);
+  }
+  31.6% {
+    translate: var(--end-0);
+  }
+  42.1% {
+    translate: var(--start-1);
+  }
+  63.2% {
+    translate: var(--end-1);
+  }
+  73.7% {
+    translate: var(--start-2);
+  }
+  94.7% {
+    opacity: 1;
+    translate: var(--end-2);
+  }
+  100% {
+    opacity: 0;
+    translate: var(--end-2);
+  }
+}
+/* The old posts fade under their phrases, which are already on top. */
+.ai-examples:has(+ [data-now]) {
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+
+.ai-new {
+  align-self: center;
+  container-type: inline-size;
+}
+/* Sized to the picture, so the lines break in the same places on every screen. */
+.ai-post {
+  position: relative;
+  width: 13.8em;
+  margin-inline: auto;
+  /* The post may grow by one line. After that it runs out of its frame, between two lines. */
+  padding: calc(1lh + 1.5px) 0.75em;
+  font-size: min(27px, 100cqi / 13.8);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ai-post::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color-line);
+  border-radius: 8px;
+}
+.ai-post p {
+  position: relative;
+}
+.ai-post .ai-long {
+  position: absolute;
+  inset: calc(1lh + 1.5px) 0.75em auto;
+}
+.ai-long > :not(s) {
+  visibility: hidden;
+}
+.ai-long s {
+  background: linear-gradient(var(--color-line) 0 0) 0 55% / 100% 3px no-repeat;
+  text-decoration: none;
+  opacity: 0;
+}
+.ai-post [data-to] {
+  z-index: 1;
+  position: relative;
+  transform-origin: 0 0;
+}
+[data-now] .ai-post::before {
+  animation: played-in 0.3s 0.3s backwards;
+}
+[data-now] .ai-post [data-to] {
+  animation: ai-fly 0.6s calc(0.6s + var(--i) * 0.5s) cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+.ai-post [data-to] {
+  --i: 0;
+}
+.ai-post [data-to] ~ [data-to] {
+  --i: 1;
+}
+[data-now] .ai-post [data-to]:last-child {
+  --i: 2;
+  --push: calc(2.2s + var(--written) * 0.07s);
+  animation:
+    ai-fly 0.6s 1.6s cubic-bezier(0.4, 0, 0.2, 1) backwards,
+    ai-pushed calc(5.2s - var(--push)) var(--push) cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-now] .ai-post span {
+  animation: ai-word 0.15s calc(2.2s + var(--n) * 0.07s) backwards;
+}
+[data-now] .ai-long s {
+  animation:
+    ai-strike 0.6s 3.8s linear backwards,
+    ai-cut 4.8s;
+}
+@keyframes ai-fly {
+  from {
+    transform: var(--from, none);
+  }
+}
+@keyframes ai-word {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ai-pushed {
+  12%,
+  84% {
+    transform: var(--pushed, none);
+  }
+}
+@keyframes ai-strike {
+  from {
+    background-size: 0 3px;
+  }
+}
+@keyframes ai-cut {
+  0%,
+  95% {
+    opacity: 1;
+  }
+}
+
+.ai-note {
+  max-width: 900px;
+  margin: 8px auto 0;
+  color: var(--color-quiet);
+  font-size: 15px;
+}
+@media (min-width: 48rem) {
+  .ai-start .ai-idea {
+    font-size: 48px;
+  }
+  .ai-idea {
+    font-size: 24px;
+  }
+  .ai-label {
+    font-size: 18px;
+  }
+  .ai-examples,
+  .ai-result {
+    grid-template: 1fr / 190px 1fr;
+    gap: 28px;
+  }
+  .ai-top {
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    gap: 14px;
+  }
+  .ai-old {
+    gap: 14px;
+  }
+  .ai-old p {
+    padding: 16px 20px;
+    font-size: 23px;
+  }
+}

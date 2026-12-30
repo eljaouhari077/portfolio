@@ -76,6 +76,7 @@ export const home = {
   contact: {
     title: 'Talk to me',
     cv: 'Open my CV (PDF)',
+    badge: 'Senior full-stack engineer',
     text: 'I work remotely from Agadir, Morocco (UTC+1). I speak Arabic, French and English.',
   },
   notFound: {

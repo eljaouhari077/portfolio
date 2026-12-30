@@ -251,3 +251,28 @@
 .tracks [data-ticket]:not(.riding) {
   visibility: hidden;
 }
+
+/* The badge swings from its nail. */
+.badge {
+  transform-origin: 50% 7px;
+}
+.go .badge {
+  animation: swing 2.6s ease-in-out;
+}
+@keyframes swing {
+  15% {
+    transform: rotate(9deg);
+  }
+  35% {
+    transform: rotate(-6deg);
+  }
+  55% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+  90% {
+    transform: rotate(1deg);
+  }
+}

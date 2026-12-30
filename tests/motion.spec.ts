@@ -46,7 +46,7 @@ test('a machine stops when it leaves the screen', async ({ page }) => {
   await jump(page, await partTop(page));
   await expect.poll(() => moving(page)).toEqual(['app']);
   await jump(page, await page.evaluate(() => document.body.scrollHeight));
-  await expect.poll(() => moving(page), { timeout: 400 }).toEqual([]);
+  await expect.poll(() => moving(page), { timeout: 400 }).not.toContain('app');
 });
 
 test('hovering a finished machine plays it again', async ({ page }) => {

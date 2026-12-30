@@ -18,7 +18,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 - Astro and Tailwind. One small plain CSS file for the drawing animations, a little TypeScript for the buttons. No React, Vue or animation library.
 - Projects are Markdown files with a `draft` switch. No blog.
 - Hosting: Cloudflare free plan, at `eljaouhari.dev` (the user owns it, already in Cloudflare).
-- Visitor stats: Cloudflare's, without cookies.
+- Visitor stats: Umami Cloud, free plan, without cookies (user, 30 December 2026). It replaces Cloudflare's, which cannot record actions.
 - Link preview image: one of the redrawn machines, with name and role.
 
 ## Pages

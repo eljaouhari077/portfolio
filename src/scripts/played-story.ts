@@ -91,6 +91,7 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
       if (at < last) return play(at + 1);
       state = 'ended';
       update();
+      root.dispatchEvent(new Event('story-end'));
     };
   }
 

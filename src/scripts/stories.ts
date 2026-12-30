@@ -54,7 +54,7 @@ function toggle(button: HTMLElement, open: boolean, animated = false) {
   }
   scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
   show?.();
-  history.replaceState(null, '', open ? `#${partOf(button).id}` : location.pathname);
+  history.replaceState(null, '', open ? `#${partOf(button).id}` : location.pathname + location.search);
 }
 
 for (const button of toggles) {

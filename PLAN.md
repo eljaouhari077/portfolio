@@ -27,16 +27,16 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 
 1. Intro: name, role and "open to remote roles", email, one short headline. No photo for now (user, 29 December 2026). The role line says "7+ years of experience", as the CV does (user, 29 December 2026). The projects follow under the title "Professional projects" (user, 30 December 2026). The user rejected three wordier versions, one of them for the headline, subtext and two buttons typical of AI-made sites (29 December 2026).
 2. Projects: one button per project, Hypefury selected first. The chosen project opens below, top to bottom, with nothing to click to see the work. The buttons stay on screen while scrolling through a project (asked for by the user, 29 December 2026).
-   - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: The dashboard, Billing, Publishing, AI writing, Integrations, Team access, Keeping it running (AI writing moved up by the user, 29 December 2026). The dashboard comes first so the page does not open on publishing. It was called "The app" until the user found that unclear. Users, subscriptions and architecture ownership are in the line under the project buttons. No mentoring (user, 29 December 2026). Say "much of the architecture", never all of it.
+   - Hypefury: the seven parts, each with its drawing, and two or three sentences on what the user built, with one detail that shows judgement. Order: User interface (called "The dashboard" until 30 December 2026), Billing, Publishing, AI writing, Integrations, Team access, Keeping it running (AI writing moved up by the user, 29 December 2026). The dashboard comes first so the page does not open on publishing. It was called "The app" until the user found that unclear. Users, subscriptions and architecture ownership are in the line under the project buttons. No mentoring (user, 29 December 2026). Say "much of the architecture", never all of it.
    - Seera: one drawing with one short text on what was built, then, after some scrolling, a small resume editor that visitors can use. The user found four more steps too much (29 December 2026).
 3. How I work with AI (six steps, and three regular jobs).
-4. Pick a tool: choosing one lights up the parts that used it. Kept to 13 important tools: the user found 22 too many (29 December 2026). NestJS and Redis stay out: never used at work.
+4. Pick a tool: choosing one lights up the parts that used it. Kept to 14 important tools (Serverless added by the user, 30 December 2026): the user found 22 too many (29 December 2026). NestJS and Redis stay out: never used at work.
 5. Contact: photo, email, LinkedIn, GitHub, CV button.
 
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
 - "See how it works" opens the story under its part and becomes "Close". One story is open at a time. It unrolls in about half a second (asked for by the user, 29 December 2026).
-- Short: the steps with a break button (none in AI writing and The dashboard), the hard part, then the choice and the tools in one line each.
+- Short: the steps with a break button (none in AI writing and User interface), the hard part, then the choice and the tools in one line each.
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.
 
@@ -86,7 +86,7 @@ French is off the plan (user, 30 December 2026). The site launches in English.
 
 - 2019 to 2026, senior from 2023. The job has ended, so use the past tense.
 - Two products. In the second, every network stands on its own. The site never mentions that there were two (user, 29 December 2026).
-- Seven parts. "The dashboard" covers the editor, inbox, analytics and live updates.
+- Seven parts. "User interface" covers the editor, inbox, analytics and live updates.
 - Express and PostgreSQL belong to the Paddle backend only, not the first Stripe version. Vue 3 and Nuxt 3 came with the second product, from 2024.
 - Billing: the Stripe integration and the Paddle backend, running side by side. Active Stripe customers stayed on Stripe, and the Paddle team moved them later. Never say this work migrated them.
 - Team access: an approval sent by hand by a ghostwriter was refused, like a manager's delete request (user, 29 December 2026).
@@ -112,7 +112,7 @@ The user says the contract does not stop them talking about the work, including 
 
 ## What visitors can break
 
-Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and The dashboard just run. The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
+Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and User interface just run. The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
 
 ## Limits, so it never gets heavy
 

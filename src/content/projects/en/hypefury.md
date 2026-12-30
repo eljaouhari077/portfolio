@@ -4,9 +4,9 @@ summary: A social media scheduling app with 100,000+ registered users and 10,000
 order: 1
 website: https://hypefury.com
 parts:
-  - title: The dashboard
+  - title: User interface
     drawing: app
-    text: "Built core parts of the dashboard, including post analytics and one inbox for messages and mentions. Teams could see schedule changes as they happened."
+    text: "Built core parts of the interface, including post analytics and one inbox for messages and mentions. Teams could see schedule changes as they happened."
   - title: Billing
     drawing: billing
     text: "Built a billing system with Stripe and Paddle. Subscriptions stayed accurate even when payment updates arrived twice or out of order."

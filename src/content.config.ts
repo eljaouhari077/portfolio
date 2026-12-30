@@ -8,6 +8,8 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
+    // The product's own website, linked under the summary.
+    website: z.url().optional(),
     // The small resume editor, after the parts.
     demo: z.boolean().default(false),
     parts: z.array(

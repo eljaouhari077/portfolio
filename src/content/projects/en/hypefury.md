@@ -2,6 +2,7 @@
 title: Hypefury
 summary: A social media scheduling app with 100,000+ registered users and 10,000+ subscriptions. 2019 to 2026, senior engineer from 2023. Owned much of the architecture and made decisions that shaped the product.
 order: 1
+website: https://hypefury.com
 parts:
   - title: The dashboard
     drawing: app

@@ -10,12 +10,19 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { summary, demo, parts } = project.data;
+const { summary, website, demo, parts } = project.data;
 const stories = new Map((await getCollection('stories')).map(({ id, data }) => [id, data]));
 const storyOf = (name: string) => stories.get(`en/${name}`);
 ---
 
 <p class="text-xl leading-snug font-bold text-balance">{summary}</p>
+{
+  website && (
+    <a class="link mt-2" href={website} target="_blank" rel="noopener">
+      {new URL(website).hostname}
+    </a>
+  )
+}
 <ol class="mt-8 sm:mt-10">
   {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
     <li id={part.story && part.drawing} class="scroll-mt-24">

@@ -62,7 +62,7 @@ const arrow = at(540, lanes[sentBack] - lift);
         <g data-lane>
           <path data-track d={track(lane, i)} />
           {i === sentBack && (
-            <path data-stop="540" data-last d={down ? 'M-6 4L0 -4L6 4' : 'M4 -6L-4 0L4 6'} transform={`translate(${arrow.x} ${arrow.y})`} />
+            <path data-stop="540" data-back d={down ? 'M-6 4L0 -4L6 4' : 'M4 -6L-4 0L4 6'} transform={`translate(${arrow.x} ${arrow.y})`} />
           )}
           <g transform={`translate(${split.x} ${split.y})`}>
             {down ? <rect x="-11" y="-15" width="22" height="30" rx="3" fill="#fff" /> : <><path d={card} fill="#fff" /><text y="5">{words.tickets[i]}</text></>}

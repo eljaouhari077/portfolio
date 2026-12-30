@@ -32,3 +32,17 @@ test('with reduced motion, the finished drawing is there at once', async ({ page
   await show(page);
   await expect(shipped(page)).toHaveCount(4);
 });
+
+test('the arrow appears as the ticket goes back past it', async ({ page }) => {
+  await page.goto('/');
+  await show(page);
+  const distance = await tracks(page).evaluate(async (svg) => {
+    const arrow = svg.querySelector('[data-back]')!;
+    const ticket = arrow.closest('[data-lane]')!.querySelector('[data-ticket]')!;
+    const middle = (el: Element) => el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2;
+    while (!arrow.classList.contains('later')) await new Promise(requestAnimationFrame);
+    while (arrow.classList.contains('later')) await new Promise(requestAnimationFrame);
+    return Math.hypot(middle(arrow) - middle(ticket), arrow.getBoundingClientRect().top - ticket.getBoundingClientRect().top);
+  });
+  expect(distance).toBeLessThan(40);
+});

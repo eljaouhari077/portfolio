@@ -6,7 +6,7 @@ interface Lane {
   track: SVGPathElement;
   ticket: SVGPathElement;
   length: number;
-  stops: { at: number; mark: Element }[];
+  stops: { at: number; wait: number; mark: Element }[];
   /** Counts up from a negative delay, so the tickets do not leave together. */
   time: number;
 }
@@ -27,8 +27,13 @@ function setUp(svg: SVGSVGElement) {
       const stops = [...g.querySelectorAll<SVGElement>('[data-stop]')].map((mark) => {
         const place = Number(mark.dataset.stop);
         // The ticket that is sent back passes some places more than once.
-        const point = 'last' in mark.dataset ? along.findLastIndex((v) => v < place) : along.findIndex((v) => v >= place);
-        return { at: point * 3, mark };
+        const point =
+          'back' in mark.dataset
+            ? along.findIndex((v, i) => v <= place && along[i - 1] > place)
+            : 'last' in mark.dataset
+              ? along.findLastIndex((v) => v < place)
+              : along.findIndex((v) => v >= place);
+        return { at: point * 3, wait: 'back' in mark.dataset ? 0 : pause, mark };
       });
       stops.sort((a, b) => a.at - b.at);
       return { track, length, stops, ticket: g.querySelector<SVGPathElement>('[data-ticket]')!, time: -[0, 700, 300, 1300][i] };
@@ -42,8 +47,8 @@ function setUp(svg: SVGSVGElement) {
       if (left < ride) return at + left * speed;
       at = stop.at;
       left -= ride;
-      if (left < pause) return at;
-      left -= pause;
+      if (left < stop.wait) return at;
+      left -= stop.wait;
     }
     return Math.min(lane.length, at + left * speed);
   };

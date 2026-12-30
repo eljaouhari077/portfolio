@@ -92,6 +92,7 @@ export const story = {
   pause: 'Pause',
   play: 'Play',
   again: 'Play again',
+  touch: 'You can move things too.',
 };
 
 export const resumeDemo = {

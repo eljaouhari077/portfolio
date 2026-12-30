@@ -3,12 +3,23 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   app: Extract<CollectionEntry<'stories'>['data'], { app: unknown }>['app'];
+  // Follows the other week, so nothing in it can be touched.
   teammate?: boolean;
 }
 const { app, teammate } = Astro.props;
 ---
 
 <div class="app-week">
-  <div class="app-days fades">{app.days.map((day) => <span>{day}</span>)}</div>
-  <div class="app-post" data-travels={!teammate}>{app.post}</div>
+  <div class="app-days fades">
+    {
+      app.days.map((day) =>
+        teammate ? (
+          <span>{day.slice(0, 3)}</span>
+        ) : (
+          <button type="button" aria-label={app.move.replace('{day}', day)} aria-pressed="false" data-day data-touch>{day.slice(0, 3)}</button>
+        ),
+      )
+    }
+  </div>
+  <div class="app-post" aria-hidden="true" data-travels={!teammate} data-touch={!teammate}>{app.post}</div>
 </div>

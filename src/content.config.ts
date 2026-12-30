@@ -23,7 +23,7 @@ const projects = defineCollection({
   }),
 });
 
-// A story that plays by itself, like a short film. Each one adds the words in its own pictures.
+// A story that plays by itself, like a short film, and lets the visitor take over. Each one adds the words in its own pictures.
 const played = z.object({
   steps: z.array(
     z.object({
@@ -39,10 +39,11 @@ const app = played.extend({
   app: z.object({
     post: z.string(),
     days: z.array(z.string()).length(5),
+    move: z.string().includes('{day}'),
     you: z.string(),
     teammate: z.string(),
     question: z.string(),
-    answer: z.string(),
+    answers: z.array(z.string()).length(2),
     firstDay: z.string(),
   }),
 });
@@ -52,7 +53,11 @@ const station = played.extend({
     .object({
       post: z.string(),
       networks: z.array(z.string()).length(6),
+      // How many networks are on, for {count} in a caption. {time} and {network} are filled in as well.
+      counts: z.array(z.string()).length(6),
       down: z.string(),
+      clock: z.string(),
+      raise: z.string().includes('{network}'),
       sent: z.string(),
       waiting: z.string(),
     })
@@ -65,6 +70,7 @@ const ai = played.extend({
   ai: z.object({
     oldPosts: z.string(),
     newPost: z.string(),
+    hint: z.string(),
     note: z.string(),
     ideas: z.array(
       z

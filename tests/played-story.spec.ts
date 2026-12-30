@@ -29,7 +29,10 @@ for (const [id, title] of Object.entries(first)) {
     await watch(page, id);
     const layout = () => page.evaluate(() => [document.body.scrollHeight, scrollY, document.activeElement!.tagName]);
     const before = await layout();
-    const captions = await story(page, id).locator('[data-caption]').allTextContents();
+    const example = { '{count}': 'six networks', '{time}': '15:00', '{network}': 'Threads' };
+    const captions = (await story(page, id).locator('[data-caption]').allTextContents()).map((caption) =>
+      Object.entries(example).reduce((text, [gap, word]) => text.replace(gap, word), caption),
+    );
     expect(captions).toHaveLength(id === 'ai' ? 3 : 4);
     for (const caption of captions) {
       await expect(story(page, id).locator('[aria-live]')).toHaveText(caption, { timeout: 7000 });
@@ -105,18 +108,25 @@ test('a closed story stops, and starts from the beginning when opened again', as
   await expect(step(page, 'publishing')).toHaveText('Prepare');
 });
 
-test('with reduced motion nothing plays, and each step shows its finished picture', async ({ page }) => {
+test('with reduced motion nothing plays, and the visitor can still change each step', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#publishing');
   await watch(page, 'publishing');
   expect(await progress(page, 'publishing')).toEqual(['0']);
   await expect(story(page, 'publishing').getByRole('button', { name: /^(Play|Pause)/ })).toHaveCount(0);
-  const threads = story(page, 'publishing').locator('.station-row.station-held');
+  const networks = story(page, 'publishing').locator('[data-pick]');
+  for (const network of await networks.all()) await network.click();
+  // The post always goes somewhere, so the one left stays on.
+  await expect(networks.and(page.locator('[aria-pressed=true]'))).toHaveText(['TikTok']);
+  const held = story(page, 'publishing').locator('.station-row.station-held');
   await stop(page, 'publishing', 'Publish').click();
-  await expect(threads.getByText('Waiting')).toBeVisible();
+  await expect(held.getByText('Waiting')).toBeVisible();
   await stop(page, 'publishing', 'Recover').click();
-  await expect(threads.getByText('Sent')).toBeVisible();
-  await expect(threads.getByText('Waiting')).toBeHidden();
+  await expect(held.getByText('Waiting')).toBeVisible();
+  await story(page, 'publishing').locator('.station-raise:visible').click();
+  await expect(held).toContainText('TikTok');
+  await expect(held.getByText('Sent')).toBeVisible();
+  await expect(held.getByText('Waiting')).toBeHidden();
   expect(await progress(page, 'publishing')).toEqual(['3']);
 });
 
@@ -133,4 +143,86 @@ test('the drawings on the page wait while a story plays', async ({ page }) => {
     await drawing.hover();
     await expect(drawing).toHaveClass(/go/, { timeout: 200 });
   }).toPass();
+});
+
+test('the story waits while the post is held, then goes on from the day it was dropped on', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#app');
+  await watch(page, 'app');
+  const day = (name: string) => story(page, 'app').getByRole('button', { name: `Move the post to ${name}` });
+  const post = (await story(page, 'app').locator('.app-plan [data-travels]').boundingBox())!;
+  const friday = (await day('Friday').boundingBox())!;
+  await page.mouse.move(post.x + 20, post.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(friday.x + 20, friday.y + 60, { steps: 4 });
+  // Longer than the whole step.
+  await page.waitForTimeout(3000);
+  await expect(step(page, 'app')).toHaveText('Plan');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.mouse.up();
+  await expect(day('Friday')).toHaveAttribute('aria-pressed', 'true');
+  await expect(step(page, 'app')).toHaveText('Stay in sync', { timeout: 3000 });
+
+  await day('Monday').click();
+  await expect(async () => {
+    const teammate = (await story(page, 'app').locator('.app-teammate .app-post').boundingBox())!;
+    const monday = (await day('Monday').boundingBox())!;
+    expect(Math.abs(teammate.x - monday.x)).toBeLessThan(10);
+  }).toPass({ timeout: 2000 });
+});
+
+test('the networks and the time the visitor picks are used in the next steps', async ({ page }) => {
+  await page.goto('/#publishing');
+  await watch(page, 'publishing');
+  const says = story(page, 'publishing').locator('[aria-live]');
+  // Before its lamp is lit a tap turns a network on, so wait for the lamps.
+  await page.waitForTimeout(1900);
+  await stop(page, 'publishing', 'Pause').click();
+  await stop(page, 'publishing', 'Threads').click();
+  await expect(says).toHaveText('One post, five networks.');
+  await stop(page, 'publishing', 'Play').click();
+  await expect(step(page, 'publishing')).toHaveText('Schedule', { timeout: 4000 });
+
+  // The bottom of the clock: from 15:00 to 18:00.
+  await story(page, 'publishing').locator('.station-clock').click({ position: { x: 125, y: 225 } });
+  await expect(says).toContainText("It's 18:00.", { timeout: 4000 });
+
+  await stop(page, 'publishing', 'Recover').click();
+  await expect(says).toContainText('Instagram is down.');
+  const held = story(page, 'publishing').locator('.station-row.station-held');
+  await story(page, 'publishing').locator('.station-raise:visible').click();
+  // Sooner than the film would have done it.
+  await expect(held.getByText('Sent')).toHaveCSS('opacity', '1', { timeout: 1000 });
+});
+
+test('the keyboard can take over: the story waits for it and keeps its place', async ({ page }) => {
+  await page.goto('/#publishing');
+  await watch(page, 'publishing');
+  await stop(page, 'publishing', 'Schedule').press('Enter');
+  await stop(page, 'publishing', 'Recover').focus();
+  await page.keyboard.press('Tab');
+  const time = story(page, 'publishing').getByRole('slider');
+  await expect(time).toBeFocused();
+  // Longer than the whole step.
+  await page.waitForTimeout(3200);
+  await expect(step(page, 'publishing')).toHaveText('Schedule');
+  await page.keyboard.press('ArrowRight');
+  await expect(time).toHaveAttribute('aria-valuetext', '15:15');
+  await expect(story(page, 'publishing').locator('[aria-live]')).toContainText("It's 15:15.", { timeout: 4000 });
+  await expect(story(page, 'publishing').getByRole('group', { name: 'Publish' })).toBeFocused();
+});
+
+test('an answer that gets the focus before it has appeared shows at once', async ({ page }) => {
+  await page.goto('/#app');
+  await watch(page, 'app');
+  await stop(page, 'app', 'Reply').press('Enter');
+  await stop(page, 'app', 'Measure').focus();
+  await page.keyboard.press('Tab');
+  const answer = story(page, 'app').getByRole('button', { name: 'Yes, every Friday' });
+  await expect(answer).toBeFocused();
+  await expect(answer).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(step(page, 'app')).toHaveText('Measure', { timeout: 4000 });
+  await expect(story(page, 'app').getByRole('button', { name: 'Not yet, but soon', includeHidden: true })).toHaveAttribute('aria-pressed', 'true');
 });

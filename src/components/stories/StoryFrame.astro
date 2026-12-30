@@ -8,12 +8,15 @@ interface Props {
   steps: { title: string; caption: string; text: string }[];
   // How long each step plays.
   seconds: number[];
+  // Says that the picture can be touched.
+  hint?: string;
   class?: string;
+  [data: `data-${string}`]: string;
 }
-const { steps, seconds, class: className } = Astro.props;
+const { steps, seconds, hint = copy.touch, class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['played', className]} data-played>
+<div class:list={['played', className]} {...rest}>
   <ol class="played-line">
     {steps.map(({ title }, i) => <li>{i > 0 && <i data-line></i>}<button type="button" data-stop data-seconds={seconds[i]}><span>{title}</span></button></li>)}
   </ol>
@@ -21,10 +24,11 @@ const { steps, seconds, class: className } = Astro.props;
     <span aria-live="polite" data-says></span>
     {steps.map(({ caption }) => <span aria-hidden="true" data-caption>{caption}</span>)}
   </p>
-  <div class="played-window" aria-hidden="true"><slot /></div>
-  <button type="button" class="played-button link" data-toggle>
-    <span>{copy.pause}</span><span>{copy.play}</span><span>{copy.again}</span>
-  </button>
+  <div class="played-window"><slot /></div>
+  <div class="played-bar">
+    <p>{hint}</p>
+    <button type="button" class="link" data-toggle><span>{copy.pause}</span><span>{copy.play}</span><span>{copy.again}</span></button>
+  </div>
 </div>
 <noscript>
   <Steps steps={steps} />
@@ -34,6 +38,3 @@ const { steps, seconds, class: className } = Astro.props;
     }
   </style>
 </noscript>
-<script>
-  import '../../scripts/played-story';
-</script>

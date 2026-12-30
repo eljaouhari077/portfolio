@@ -9,25 +9,30 @@ const { steps, app } = Astro.props;
 const results = [18, 40, 62, 76, 86, 93, 97];
 ---
 
-<StoryFrame steps={steps} seconds={[3.2, 3.8, 4, 3.6]}>
+<StoryFrame steps={steps} seconds={[2.4, 2.9, 3.1, 2.6]} class="app-story">
   <StoryScreen steps={[0]} class="app-plan">
     <AppWeek app={app} />
   </StoryScreen>
   <StoryScreen steps={[1]} class="app-sync">
-    <div class="app-person"><p>{app.you}</p><AppWeek app={app} /></div>
-    <div class="app-person app-teammate fades"><p>{app.teammate}</p><AppWeek app={app} teammate /></div>
+    <div class="app-person"><p aria-hidden="true">{app.you}</p><AppWeek app={app} /></div>
+    <div class="app-person app-teammate fades" aria-hidden="true"><p>{app.teammate}</p><AppWeek app={app} teammate /></div>
   </StoryScreen>
   <StoryScreen steps={[2]} class="app-reply">
-    <p class="app-post app-card" data-travels>{app.post}</p>
+    <p class="app-post app-card" aria-hidden="true" data-travels>{app.post}</p>
     <div class="app-talk">
       <p class="app-bubble">{app.question}</p>
-      <p class="app-bubble app-answer">{app.answer}</p>
+      <div class="app-answers">
+        {app.answers.map((answer, i) => <button type="button" class="app-bubble" aria-pressed={i === 0 ? 'true' : 'false'} data-answer data-touch>{answer}</button>)}
+      </div>
     </div>
   </StoryScreen>
   <StoryScreen steps={[3]} class="app-measure">
-    <p class="app-post app-card" data-travels>{app.post}</p>
-    <div class="app-chart fades">
+    <p class="app-post app-card" aria-hidden="true" data-travels>{app.post}</p>
+    <div class="app-chart fades" aria-hidden="true">
       {results.map((height, i) => <div><i style={`--h:${height}%;--n:${i}`}></i><span>{i ? i + 1 : app.firstDay}</span></div>)}
     </div>
   </StoryScreen>
 </StoryFrame>
+<script>
+  import '../../scripts/app-story';
+</script>

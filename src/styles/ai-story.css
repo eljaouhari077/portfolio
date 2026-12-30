@@ -26,14 +26,25 @@
   font-weight: 700;
 }
 .ai-start {
-  place-items: center;
+  place-content: center;
+  gap: 14px;
 }
 .ai-start .ai-idea {
   justify-self: center;
-  font-size: 34px;
+  border: 3px solid var(--color-line);
+  font-size: 26px;
+  cursor: pointer;
 }
-[data-now].ai-start .ai-idea {
-  animation: ai-idea 0.5s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+.ai-start [aria-pressed='false'] {
+  border-style: dashed;
+  background: none;
+  color: inherit;
+}
+.ai-story:not([data-touched]) [data-now].ai-start .ai-idea {
+  animation: ai-idea 0.4s 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+.ai-story:not([data-touched]) [data-now].ai-start .ai-idea + .ai-idea {
+  animation: played-in 0.3s 0.9s backwards;
 }
 @keyframes ai-idea {
   from {
@@ -268,7 +279,7 @@
 }
 @media (min-width: 48rem) {
   .ai-start .ai-idea {
-    font-size: 48px;
+    font-size: 32px;
   }
   .ai-idea {
     font-size: 24px;

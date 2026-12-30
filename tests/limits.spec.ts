@@ -31,3 +31,13 @@ test('the only contact details in the built site are the public ones', () => {
   expect([...emails]).toEqual(['elmahdi@eljaouhari.dev']);
   expect(text).not.toMatch(/tel:|\+212|\b0[67](?:[ .-]?\d\d){4}\b/);
 });
+
+test('steps on a phone do not overlap when the text is twice as large', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html { font-size: 32px }' });
+  const over = await page.locator('#working-with-ai ol > li').evaluateAll((steps) =>
+    steps.map((step) => step.lastElementChild!.getBoundingClientRect().bottom - step.getBoundingClientRect().bottom),
+  );
+  expect(Math.max(...over)).toBeLessThan(1);
+});

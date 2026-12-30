@@ -184,7 +184,8 @@ test('the networks and the time the visitor picks are used in the next steps', a
   await expect(says).toContainText('Instagram is down.');
   const held = story(page, 'publishing').locator('.station-row.station-held');
   await story(page, 'publishing').locator('.station-raise:visible').click();
-  await expect(held.getByText('Sent')).toHaveCSS('opacity', '1', { timeout: 1000 });
+  await expect(held.getByText('Sent')).toHaveCSS('opacity', '0');
+  await expect(held.getByText('Sent')).toHaveCSS('opacity', '1', { timeout: 2500 });
 });
 
 test('the keyboard can take over: the story waits for it and keeps its place', async ({ page }) => {

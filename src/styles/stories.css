@@ -864,23 +864,6 @@
     offset-distance: calc(100% - var(--wait));
   }
 }
-[data-raised][data-step='3'] .station-yard :is(.station-row, .station-lines g, .station-copy, .station-arm, .station-status > *, .station-raise) {
-  animation: none;
-}
-[data-raised] :is(.station-row, .station-copy, .station-lines g) {
-  transition:
-    opacity 0.3s 0.8s,
-    offset-distance 0.7s 0.2s var(--go);
-}
-[data-raised] .station-held .station-arm {
-  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-[data-raised] .station-held .station-sent {
-  transition: opacity 0.2s 0.8s;
-}
-[data-raised] .station-held .station-waiting {
-  transition: visibility 0s 0.8s;
-}
 @media (hover: hover) {
   .station-board button:hover i,
   .station-clock:hover .station-knob {

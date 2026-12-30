@@ -14,6 +14,7 @@ const copies = all('.station-copy');
 const raises = all('[data-raise]');
 const names = picks.map((pick) => pick.textContent!.trim());
 const counts: string[] = JSON.parse(root.dataset.counts!);
+const RAISES_AT = 2000;
 const usual = names.indexOf(root.dataset.down!);
 
 const isOn = (i: number) => picks[i].getAttribute('aria-pressed') === 'true';
@@ -107,6 +108,11 @@ for (const raise of raises) {
   raise.addEventListener('click', () => {
     if (document.activeElement === raise) yard.focus({ preventScroll: true });
     root.toggleAttribute('data-raised', true);
+    for (const animation of yard.getAnimations({ subtree: true })) {
+      if (!('animationName' in animation)) continue;
+      animation.currentTime = Math.max(Number(animation.currentTime), RAISES_AT);
+      animation.play();
+    }
     story.touch();
   });
 }

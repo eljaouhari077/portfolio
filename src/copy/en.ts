@@ -65,7 +65,7 @@ export const home = {
       { name: "RAG", places: ["ai"], text: "I used RAG to give the model examples from each author's past work." },
       { name: "Stripe and Paddle", places: ["billing"], text: "I kept both providers running so existing customers could stay on Stripe." },
       { name: "Elasticsearch", places: ["app"], text: "I used Elasticsearch for post search and analytics." },
-      { name: "Firebase and Google Cloud", places: ["access", "app", "production"], text: "I used them for live updates, access control and production monitoring." },
+      { name: "Google Cloud", places: ["access", "app", "production"], text: "I used Google Cloud and Firebase for live updates, access control and production monitoring." },
       { name: "Serverless", places: ["publishing"], text: "I used serverless functions to publish posts, so a small team had no servers to manage." },
       { name: "AWS S3", places: ["integrations"], text: "I used S3 for large media uploads." },
       { name: "Docker", places: ["production"], text: "I ran browser tests in Docker." },

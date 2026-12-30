@@ -9,7 +9,7 @@ Where this file and the sample (`prototypes/clickable/sample.html`) differ, this
 Each part of Hypefury is a small line-drawn machine. The site shows the engineering instead of listing it.
 
 - **For:** hiring managers for remote senior full-stack roles first, freelance clients second.
-- **Style:** white page, black line drawing, one yellow accent (`#ffc400`, picked by the user from eight colours on branch `color-variants`, 30 December 2026; it was orange before), bold sans type (Figtree).
+- **Style:** white page, black line drawing, one orange accent (`#ff9100`; the user tried yellow, then went back to orange, 30 December 2026), bold sans type (Figtree).
 - **At launch:** Hypefury (opens first) and Seera. The user's own AI projects stay hidden until finished, then join as new project buttons.
 - **Language:** English.
 
@@ -74,8 +74,8 @@ Commit and push each step to a branch: a push to `main` goes online. The user lo
 Build in this order and show the user each one before starting the next. The user requested a site-wide rewrite on 30 December. The shorter copy is in the site files for review. Keep the focus on what was built and why it mattered. Save implementation details for interviews.
 
 1. **Navigation:** "Projects", "How I work with AI" ("AI workflow" on phones, to stay on one row), "Tools", "Contact", and a CV button. "Projects" was added by the user on 30 December 2026. The email leaves the top. It scrolls away with the page, because the project buttons already stay on screen. On a phone the links sit under the name, with no hidden menu. The CV is a copy of the default CV in career-ops with the site email and no phone number: `npm run cv` makes it.
-2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. The drawings have yellow lines on a near-black page, and the text is light. The user picked this from five versions on branch `dark-variants` (30 December 2026). Use “Switch to dark theme” and “Switch to light theme” for screen readers.
-   A color picker next to it offers eight main colors. Yellow is the default, and the choice is kept (user, 30 December 2026).
+2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. The drawings have lines in the main color on a near-black page, and the text is light. The user picked this from five versions on branch `dark-variants` (30 December 2026). Use “Switch to dark theme” and “Switch to light theme” for screen readers.
+   A color picker next to it offers eight main colors. Orange is the default, and the choice is kept (user, 30 December 2026).
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), on a work badge that hangs from a nail and swings when it comes into view, and a second CV button. The user picked the badge from five versions on branch `talk-variants` (30 December 2026). No photo at the top.
 4. **"How I work with AI"** names the tools and describes the way of working in general, with no examples from this site (user, 30 December 2026). Six steps (plan, split, build, review, QA, ship) under one drawing: the plan (two crossed-out versions behind the third, picked by the user from six on branch `plan-variants`) splits into tickets that ride along tracks, with words at each stop, and one is sent back for a fix. The user picked it as version 4b; the prototypes are on branch `ai-prototypes`. On phones it runs top to bottom, and moves without scrolling. Below it, "From time to time": architecture, security audit, learning from past sessions. No generated images.
 5. **Story layout** still needs to put the hard part first. Show one story for approval before applying the layout to the other six.

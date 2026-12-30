@@ -14,9 +14,9 @@
   --color-ink: light-dark(#111, #f6f1ea);
   /* The outlines of the drawings: the main colour in the dark. */
   --color-line: light-dark(#111, var(--color-accent));
-  --color-accent: #ffc400;
-  /* Thin lines need a deeper yellow to show on white. */
-  --color-mark: light-dark(#e09f00, #ffc400);
+  --color-accent: #ff9100;
+  /* Thin lines, such as underlines. Yellow needs a deeper one: see colors.ts. */
+  --color-mark: #ff9100;
   /* Text on the main colour, and the lines that separate shapes in it. */
   --color-on-accent: light-dark(#111, #131110);
   --color-faint: light-dark(#ddd, #3f3c38);
@@ -30,7 +30,6 @@
     --color-paper: #fff;
     --color-ink: #111;
     --color-line: #111;
-    --color-mark: #e09f00;
     --color-on-accent: #111;
     --color-faint: #ddd;
     --color-quiet: #6b6b6b;

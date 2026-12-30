@@ -30,7 +30,7 @@ test('a picked color shows everywhere and is kept', async ({ page }) => {
   await page.goto('/');
   const tab = page.getByRole('tab', { selected: true });
   const button = page.getByRole('button', { name: 'Change the main color' });
-  await expect(tab).toHaveCSS('background-color', 'rgb(255, 196, 0)');
+  await expect(tab).toHaveCSS('background-color', 'rgb(255, 145, 0)');
   await button.click();
   await page.getByTitle('Green').click();
   await expect(tab).toHaveCSS('background-color', 'rgb(47, 196, 108)');

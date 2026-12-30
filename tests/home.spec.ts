@@ -19,8 +19,12 @@ test('the navigation reaches every section it names, and the CV opens', async ({
     await link.click();
     await expect(page.locator((await link.getAttribute('href'))!)).toBeInViewport();
   }
-  const cv = await request.get((await page.getByRole('link', { name: 'CV (PDF)' }).getAttribute('href'))!);
-  expect(cv.headers()['content-type']).toContain('application/pdf');
+  const cvLinks = await page.getByRole('link', { name: 'CV (PDF)' }).all();
+  expect(cvLinks).toHaveLength(2);
+  for (const link of cvLinks) {
+    const cv = await request.get((await link.getAttribute('href'))!);
+    expect(cv.headers()['content-type']).toContain('application/pdf');
+  }
 });
 
 test('the text about a tool is written out, and picking another one starts over', async ({ page }) => {

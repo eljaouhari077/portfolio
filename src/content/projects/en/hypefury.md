@@ -24,5 +24,5 @@ parts:
     text: "I created a way for people to share one account safely. Managers could run it day to day, while writers could only suggest posts for the owner to approve."
   - title: Keeping it running
     drawing: production
-    text: "Kept Hypefury running for its customers. When something broke, I found the cause, fixed it and repaired any affected data. I also set up the alerts and tests that caught problems early."
+    text: "When something broke in production, I found the cause, fixed it and repaired any affected data. I also set up the alerts and tests that caught problems early."
 ---

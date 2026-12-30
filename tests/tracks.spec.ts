@@ -64,6 +64,7 @@ test('paused tickets stay put after scrolling away, then go on and can play agai
   await show(page);
   const button = page.getByRole('button', { name: / moving tickets$/ });
   const places = () => tracks(page).locator('[data-ticket]').evaluateAll((all) => all.map((ticket) => ticket.getAttribute('transform')));
+  await expect.poll(async () => (await places())[0]).not.toBeNull();
   await expect(tracks(page).getByText('fails').first()).toBeVisible();
   await button.focus();
   await page.keyboard.press('Enter');

@@ -97,6 +97,7 @@ export const story = {
 
 export const resumeDemo = {
   title: 'Try the editor',
+  sample: 'Sample resume with made-up details.',
   hint: 'Reorder the sections and fix the underlined text in this sample resume.',
   up: 'Move {section} up',
   down: 'Move {section} down',

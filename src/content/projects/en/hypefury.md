@@ -3,6 +3,7 @@ title: Hypefury
 summary: An app for scheduling social media posts, with 100,000+ registered users and 10,000+ subscriptions. I worked on it from 2019 to 2026 and owned much of the architecture.
 order: 1
 website: https://hypefury.com
+facts: [Contractor, USA, Remote]
 parts:
   - title: User interface
     drawing: app

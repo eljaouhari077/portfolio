@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 
 const moving = (page: Page) => page.evaluate(() => window.movingMachines());
 const jump = (page: Page, top: number) => page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top);
-const firstPart = (page: Page) => page.getByRole('tabpanel').getByRole('listitem').first();
+const firstPart = (page: Page) => page.locator('#panel-hypefury > ol > li').first();
 const partTop = (page: Page) => firstPart(page).evaluate((part) => part.getBoundingClientRect().top + scrollY - 120);
 
 test('machines play when scrolled to, one at a time', async ({ page }) => {

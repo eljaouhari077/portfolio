@@ -35,7 +35,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
     {
       projects.map(({ project, key }, i) => (
         <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} class="wrap pt-6 sm:pt-8" hidden={i > 0}>
-          <noscript><p class="mb-2 text-4xl font-black tracking-[-0.03em]">{project.data.title}</p></noscript>
+          <h3 class="project-name sr-only">{project.data.title}</h3>
           <ProjectPanel project={project} />
         </div>
       ))
@@ -51,6 +51,14 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
     }
     #project-bar {
       display: none;
+    }
+    .project-name {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0 0 0.5rem;
+      clip-path: none;
+      font-size: 2.25rem;
     }
   </style>
 </noscript>

@@ -52,7 +52,8 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5 {
     @apply font-black tracking-[-0.03em] text-balance;
     line-height: 1.05;
   }
@@ -167,7 +168,7 @@
   margin-bottom: 0.4rem;
   border-bottom: 2px solid;
 }
-.resume h4 {
+.resume h5 {
   flex: 1;
   font-size: 18px;
   letter-spacing: -0.01em;

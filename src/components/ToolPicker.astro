@@ -20,8 +20,6 @@ const names = (ids: string[]) =>
           aria-pressed={i === 0 ? 'true' : 'false'}
           data-tool
           data-places={tool.places.join(' ')}
-          data-text={tool.text}
-          data-names={names(tool.places)}
         >
           {tool.name}
         </button>
@@ -30,7 +28,9 @@ const names = (ids: string[]) =>
   </div>
   <div aria-live="polite" class="mt-9 min-h-[4.1em] max-w-[34em] text-[clamp(20px,2.4vw,26px)] leading-snug sm:min-h-[2.8em]">
     <p id="tool-text" aria-hidden="true"><span>{first.text}</span><span class="invisible"></span></p>
-    <p class="sr-only"><span id="tool-spoken">{first.text}</span> {tools.usedIn} <span id="tool-names">{names(first.places)}</span></p>
+    <div class="sr-only">
+      {tools.list.map(({ name, text, places }, i) => <p data-about hidden={i > 0}><b>{name}</b>: <span>{text}</span> {tools.usedIn} {names(places)}.</p>)}
+    </div>
   </div>
   <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4 sm:gap-x-10" aria-hidden="true">
     {

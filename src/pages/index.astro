@@ -11,7 +11,7 @@ import Page from '../layouts/Page.astro';
 import { cv, email, github, linkedin } from '../site';
 ---
 
-<Page title={home.title} description={home.description} person={{ name: home.name, jobTitle: home.previewRole, email, sameAs: [linkedin, github] }}>
+<Page title={home.title} description={home.description} person={{ name: home.name, jobTitle: home.previewRole, email, description: home.description, knowsAbout: home.tools.list.map(({ name }) => name), knowsLanguage: ['Arabic', 'French', 'English'], sameAs: [linkedin, github] }}>
   <header class="wrap grid grid-cols-[1fr_auto] items-start gap-x-3 pt-7 sm:gap-x-6 sm:pt-9 lg:grid-cols-[1fr_auto_auto]">
     <div class="max-lg:contents">
       <p class="text-xl leading-tight font-black tracking-[-0.02em] text-balance max-lg:self-center">{home.name}</p>

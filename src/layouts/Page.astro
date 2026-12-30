@@ -40,7 +40,7 @@ const image = new URL('/preview.png', Astro.site);
         <>
           <link rel="canonical" href={address} />
           <meta property="og:url" content={address} />
-          <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', url: address, ...person })} />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', url: address, mainEntity: { '@type': 'Person', url: address, ...person } })} />
         </>
       )
     }

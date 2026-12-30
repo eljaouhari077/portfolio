@@ -16,7 +16,7 @@ test('search engines get one address for the site, and the 404 page has none', a
   await page.goto('/');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://eljaouhari.dev/');
   const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-  expect(person).toMatchObject({ '@type': 'Person', name: 'El Mahdi El Jaouhari' });
+  expect(person.mainEntity).toMatchObject({ '@type': 'Person', name: 'El Mahdi El Jaouhari' });
   await page.goto('/no-such-page');
   await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
 });

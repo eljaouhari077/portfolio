@@ -91,7 +91,7 @@ function setUp(svg: SVGSVGElement) {
   const finished = (lane: Lane) => distance(lane) >= lane.length;
 
   function step(now: number) {
-    const passed = Math.min(50, now - last);
+    const passed = Math.min(50, Math.max(0, now - last));
     last = now;
     if (!waitTurn(svg)) {
       request = requestAnimationFrame(step);

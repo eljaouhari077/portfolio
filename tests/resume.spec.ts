@@ -23,7 +23,7 @@ test('a section moves in the resume with the keyboard, and stops at the top', as
   await expect(up).toBeFocused();
   await expect(up).toHaveAttribute('aria-disabled', 'true');
   await expect.poll(async () => (await top('Skills')) < (await top('Summary'))).toBe(true);
-  await expect(page.locator('.resume h4')).toHaveText(['Skills', 'Summary', 'Experience']);
+  await expect(page.locator('.resume h5')).toHaveText(['Skills', 'Summary', 'Experience']);
 });
 
 test('the resume fits a small phone', async ({ page }) => {
@@ -33,7 +33,7 @@ test('the resume fits a small phone', async ({ page }) => {
 
 test('nothing around the resume moves when a weak spot is fixed', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  const places = () => page.locator('.resume-demo h3, #tools').evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+  const places = () => page.locator('.resume-demo h4, #tools').evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
   const before = await places();
   for (const name of ['Add a summary', 'Give details', 'Fix the spelling']) {
     await page.getByRole('button', { name }).click();

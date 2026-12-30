@@ -9,6 +9,7 @@ const projects = defineCollection({
     summary: z.string(),
     order: z.number(),
     website: z.url().optional(),
+    facts: z.array(z.string()).optional(),
     demo: z.boolean().default(false),
     parts: z.array(
       z.object({

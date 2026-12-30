@@ -7,8 +7,8 @@ test('picking a tool lights up only the places that used it and says so', async 
   await page.getByRole('button', { name: 'Node.js' }).click();
   await expect(lit(page)).toHaveText(['Publishing', 'Billing', 'Integrations']);
   await expect(page.getByRole('button', { pressed: true })).toHaveText(['Node.js']);
-  await expect(page.locator('#tools [aria-live]')).toContainText('Paddle backend');
-  await expect(page.locator('#tools [aria-live]')).toContainText('Publishing, Billing, Integrations');
+  await expect(page.locator('#tools [data-about]:not([hidden])')).toContainText('Paddle backend');
+  await expect(page.locator('#tools [data-about]:not([hidden])')).toContainText('Publishing, Billing, Integrations');
 });
 
 test('the navigation reaches every section it names, and the CV opens', async ({ page, request }) => {

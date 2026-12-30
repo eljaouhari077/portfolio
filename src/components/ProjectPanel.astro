@@ -10,7 +10,7 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 const { project } = Astro.props;
-const { summary, website, demo, parts } = project.data;
+const { summary, website, facts, demo, parts } = project.data;
 const stories = new Map((await getCollection('stories')).map(({ id, data }) => [id, data]));
 const storyOf = (name: string) => stories.get(`en/${name}`);
 ---
@@ -23,6 +23,13 @@ const storyOf = (name: string) => stories.get(`en/${name}`);
     </a>
   )
 }
+{
+  facts && (
+    <ul class="mt-5 flex border-y-3 text-[clamp(17px,5.4vw,40px)] font-black tracking-[-0.03em] sm:mt-6.5">
+      {facts.map((fact) => <li class="flex-auto py-3 not-first:border-l-3 not-first:pl-3.5 sm:flex-1 sm:py-4 sm:not-first:pl-6.5">{fact}</li>)}
+    </ul>
+  )
+}
 <ol class="mt-8 sm:mt-10">
   {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
     <li id={part.story && part.drawing} class="scroll-mt-24">
@@ -33,7 +40,7 @@ const storyOf = (name: string) => stories.get(`en/${name}`);
           class={`w-[72%] md:w-full md:max-w-[480px] ${i % 2 ? 'ml-auto md:order-2' : ''}`}
         />
         <div class:list={[i % 2 === 1 && 'md:order-1']}>
-          <h3 id={part.story && `${part.drawing}-title`} class="text-[clamp(32px,5vw,52px)]">{part.title}</h3>
+          <h4 id={part.story && `${part.drawing}-title`} class="text-[clamp(32px,5vw,52px)]">{part.title}</h4>
           <p class="mt-4 max-w-[30em] text-lg">{part.text}</p>
           {part.story && (
             <button

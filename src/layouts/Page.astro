@@ -42,6 +42,9 @@ const image = new URL('/preview.png', Astro.site);
     <meta property="og:image:alt" content={home.previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      if (document.documentElement.dataset.color) document.querySelector('link[rel=icon]').href = `/favicon-${document.documentElement.dataset.color}.svg`;
+    </script>
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
   </head>
   <body>

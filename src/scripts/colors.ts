@@ -13,6 +13,7 @@ for (const input of panel.querySelectorAll('input')) {
   if (input.value === root.dataset.color) input.checked = true;
   input.addEventListener('change', () => {
     root.dataset.color = input.value;
+    document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = `/favicon-${input.value}.svg`;
     // Some browsers block storage. The colour still changes, but it is not kept.
     try {
       localStorage.setItem('color', input.value);

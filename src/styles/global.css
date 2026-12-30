@@ -13,7 +13,6 @@
   --color-ink: light-dark(#111, #f3f1ea);
   --color-line: light-dark(#111, #f3f1ea);
   --color-accent: #ff9100;
-  --color-mark: #ff9100;
   --color-on-accent: light-dark(#111, #14213d);
   --color-faint: light-dark(#ddd, #3a4967);
   --color-quiet: light-dark(#6b6b6b, #aab2c0);
@@ -80,11 +79,11 @@
 }
 
 @utility link {
-  @apply inline-block py-2 font-bold underline decoration-mark decoration-3 underline-offset-[5px] hover:decoration-ink;
+  @apply inline-block py-2 font-bold underline decoration-accent decoration-3 underline-offset-[5px] hover:decoration-ink;
 }
 
 @utility nav-link {
-  @apply inline-flex min-h-11 items-center font-bold decoration-mark decoration-3 underline-offset-[5px] hover:underline;
+  @apply inline-flex min-h-11 items-center font-bold decoration-accent decoration-3 underline-offset-[5px] hover:underline;
 }
 
 .place .drawing {
@@ -102,7 +101,7 @@
 }
 .place.lit > span {
   color: inherit;
-  box-shadow: 0 3px var(--color-mark);
+  box-shadow: 0 3px var(--color-accent);
 }
 @media (prefers-reduced-motion: reduce) {
   .place .drawing {
@@ -116,7 +115,7 @@
   width: 3px;
   height: 1.2em;
   margin-left: 2px;
-  background: var(--color-mark);
+  background: var(--color-accent);
 }
 
 .steps li {
@@ -200,7 +199,7 @@
 }
 .resume-before {
   justify-self: start;
-  text-decoration: underline wavy var(--color-mark) 2px;
+  text-decoration: underline wavy var(--color-accent) 2px;
   text-underline-offset: 4px;
 }
 .resume [data-fix] {

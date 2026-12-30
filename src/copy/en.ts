@@ -4,7 +4,7 @@ export const home = {
     'Senior full-stack engineer in Morocco. Open to remote roles and freelance projects.',
   name: 'El Mahdi El Jaouhari',
   role: 'Senior full-stack engineer, 7+ years. Open to remote roles.',
-  nav: { label: 'On this page', projects: 'Projects', ai: 'How I work with AI', aiShort: 'AI workflow', tools: 'Tools', contact: 'Contact', cv: 'CV', cvLabel: 'CV (PDF)', color: 'Change the main color', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
+  nav: { label: 'On this page', projects: 'Projects', ai: 'How I work with AI', aiShort: 'AI workflow', tools: 'Tools', contact: 'Contact', cv: 'CV', cvLabel: 'CV (PDF)', toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   previewRole: 'Senior full-stack engineer',
   previewDetails: ['7+ years of experience', 'Open to remote roles', 'eljaouhari.dev'],
   previewAlt: 'El Mahdi El Jaouhari, senior full-stack engineer, above a line drawing of an app with a calendar, a message and a bar chart',

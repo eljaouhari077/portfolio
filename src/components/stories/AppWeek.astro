@@ -20,5 +20,5 @@ const { app, teammate } = Astro.props;
       )
     }
   </div>
-  <div class="app-post" aria-hidden="true" data-travels={!teammate} data-touch={!teammate}>{app.post}</div>
+  <div class="app-post" aria-hidden="true" data-travels={!teammate || undefined} data-touch={!teammate || undefined}>{app.post}</div>
 </div>

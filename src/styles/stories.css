@@ -47,7 +47,7 @@
   background: var(--color-accent);
 }
 .played-line [aria-current] span {
-  box-shadow: 0 3px var(--color-mark);
+  box-shadow: 0 3px var(--color-accent);
 }
 @media (hover: hover) {
   .played-line button:not([aria-current]):hover span {

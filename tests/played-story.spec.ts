@@ -237,3 +237,30 @@ test('everything stops when the visitor turns on reduced motion', async ({ page 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(step(page, 'publishing')).toHaveText('Publish', { timeout: 7000 });
 });
+
+test('the picture is in place when the keyboard gets there before it has arrived', async ({ page }) => {
+  await page.goto('/#publishing');
+  await watch(page, 'publishing');
+  await stop(page, 'publishing', 'Schedule').press('Enter');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+  await expect(story(page, 'publishing').getByRole('slider')).toBeFocused();
+  const off = () => story(page, 'publishing').locator('.played-screen[data-now]').evaluate((screen) => {
+    const view = screen.closest('.played-window')!;
+    return Math.abs(screen.getBoundingClientRect().left - view.getBoundingClientRect().left - view.clientLeft);
+  });
+  await page.waitForTimeout(300);
+  expect(await off()).toBeLessThan(2);
+});
+
+test('a post picked up from a quick pause still lands on its day', async ({ page }) => {
+  await page.goto('/#app');
+  await watch(page, 'app');
+  await stop(page, 'app', 'Stay in sync').click();
+  await stop(page, 'app', 'Pause').click();
+  const sync = story(page, 'app').locator('.app-sync');
+  const friday = sync.getByRole('button', { name: 'Move the post to Friday' });
+  await friday.click();
+  const width = () => sync.locator('.app-post[data-travels]').evaluate((post) => post.getBoundingClientRect().width - (post as HTMLElement).offsetWidth);
+  await expect.poll(async () => Math.abs(await width())).toBeLessThan(1);
+  await expect.poll(async () => Math.abs((await sync.locator('.app-post[data-travels]').boundingBox())!.x - (await friday.boundingBox())!.x)).toBeLessThan(10);
+});

@@ -32,6 +32,12 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
   const travelling = () => screenAt(at).querySelector<HTMLElement>('[data-travels]');
   const end = (animation: Animation) => Number(animation.effect!.getComputedTiming().endTime);
 
+  const land = (state: AnimationPlayState) => {
+    for (const animation of view.getAnimations({ subtree: true })) {
+      if (!('animationName' in animation) && animation.playState === state) animation.finish();
+    }
+  };
+
   function update() {
     const runs = open && !!seen && !document.hidden && state === 'playing' && !still.matches && !holding.size;
     root.dataset.state = state;
@@ -114,6 +120,7 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
   }
 
   function touch() {
+    land('paused');
     root.toggleAttribute('data-touched', true);
     holding.delete('keyboard');
     say();
@@ -157,6 +164,7 @@ export function playStory(root: HTMLElement, { caption = (text) => text, begin, 
   }
   view.addEventListener('focusin', (event) => {
     if (!touchable(event) || !(event.target as Element).matches(':focus-visible')) return;
+    land('running');
     holding.add('keyboard');
     update();
     root.toggleAttribute('data-touched', true);

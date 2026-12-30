@@ -28,7 +28,7 @@ const ideas = ai.ideas.map(({ name, old, post }) => {
 
 <StoryFrame steps={steps} seconds={[2.3, 3.9, 5.8]} class="ai-story" hint={ai.hint}>
   <StoryScreen steps={[0]} class="ai-start">
-    {ideas.map(({ name }, i) => <button type="button" class="ai-idea" aria-pressed={i === 0 ? 'true' : 'false'} data-travels={i === 0} data-choose data-touch>{name}</button>)}
+    {ideas.map(({ name }, i) => <button type="button" class="ai-idea" aria-pressed={i === 0 ? 'true' : 'false'} data-travels={i === 0 || undefined} data-choose data-touch>{name}</button>)}
   </StoryScreen>
   <StoryScreen steps={[1]} class="ai-examples">
     <div class="ai-top" aria-hidden="true"><p class="ai-idea" data-travels data-name>{ideas[0].name}</p><p class="ai-label fades">{ai.oldPosts}</p></div>

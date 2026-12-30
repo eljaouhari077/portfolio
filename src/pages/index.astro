@@ -1,7 +1,6 @@
 ---
 import AiSteps from '../components/AiSteps.astro';
 import Badge from '../components/Badge.astro';
-import ColorPicker from '../components/ColorPicker.astro';
 import EmailLink from '../components/EmailLink.astro';
 import Projects from '../components/Projects.astro';
 import ThemeButton from '../components/ThemeButton.astro';
@@ -29,8 +28,7 @@ import { cv, email, github, linkedin } from '../site';
       <a class="nav-link" href="#tools">{home.nav.tools}</a>
       <a class="nav-link" href="#contact">{home.nav.contact}</a>
     </nav>
-    <div class="relative flex gap-1.5 sm:gap-2">
-      <ColorPicker />
+    <div class="flex gap-1.5 sm:gap-2">
       <ThemeButton />
       <a class="button hover:bg-accent hover:text-on-accent" href={cv} target="_blank" rel="noopener" aria-label={home.nav.cvLabel}>{home.nav.cv}</a>
     </div>

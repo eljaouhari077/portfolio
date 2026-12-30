@@ -26,7 +26,7 @@ const storyOf = (name: string) => stories.get(`en/${name}`);
 <ol class="mt-8 sm:mt-10">
   {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
     <li id={part.story && part.drawing} class="scroll-mt-24">
-      {i > 0 && <Curve toRight={i % 2 === 1} />}
+      {i > 0 && <Curve toRight={i % 2 === 1} from={parts[i - 1].drawing} />}
       <div class="grid items-center gap-5 py-3 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
         <Drawing
           name={part.drawing}
@@ -56,7 +56,7 @@ const storyOf = (name: string) => stories.get(`en/${name}`);
 {
   demo && (
     <>
-      <Curve toRight={parts.length % 2 === 1} />
+      <Curve toRight={parts.length % 2 === 1} from={parts[parts.length - 1].drawing} />
       <ResumeDemo />
     </>
   )

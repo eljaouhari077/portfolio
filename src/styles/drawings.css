@@ -86,7 +86,6 @@
 }
 .curve {
   position: relative;
-  container-type: size;
 }
 .curve svg {
   position: absolute;

@@ -75,7 +75,7 @@ test('nothing moves when the visitor asks for reduced motion', async ({ page }) 
   expect(await moving(page)).toEqual([]);
 });
 
-test('the sheet between two parts follows the scroll, down and back up', async ({ page }) => {
+test('what a part passes on follows the scroll, down and back up', async ({ page }) => {
   await page.goto('/');
   const curve = page.locator('.curve').filter({ visible: true }).first();
   const top = await curve.evaluate((line) => line.getBoundingClientRect().top + scrollY);
@@ -84,15 +84,34 @@ test('the sheet between two parts follows the scroll, down and back up', async (
     await page.waitForTimeout(100);
     return curve.evaluate((line) => {
       const box = line.getBoundingClientRect();
-      const sheet = line.querySelector('.sheet')!.getBoundingClientRect();
-      return (sheet.top + sheet.height / 2 - box.top) / box.height;
+      const thing = line.querySelector('[data-thing]')!.getBoundingClientRect();
+      return (thing.top + thing.height / 2 - box.top) / box.height;
     });
   };
   const height = page.viewportSize()!.height;
   const early = await progress(height * 0.75);
-  const late = await progress(height * 0.35);
+  const late = await progress(height * 0.5);
   expect(early).toBeGreaterThan(0);
-  expect(late).toBeGreaterThan(early + 0.3);
+  expect(late).toBeGreaterThan(early + 0.2);
   expect(late).toBeLessThan(1);
   expect(await progress(height * 0.75)).toBeCloseTo(early, 1);
+});
+
+test('the lines between parts reach the next drawing', async ({ page }) => {
+  await page.goto('/');
+  for (const curve of await page.locator('li .curve').filter({ visible: true }).all()) {
+    await curve.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(100);
+    const touches = await curve.evaluate((element) => {
+      const line = element.querySelector<SVGPathElement>('[data-line]')!;
+      const end = line.getPointAtLength(line.getTotalLength()).matrixTransform(line.getScreenCTM()!);
+      const shapes = [...element.closest('li')!.querySelectorAll<SVGGeometryElement>('.drawing path, .drawing rect, .drawing circle')];
+      return shapes.some((shape) => {
+        const { x, y } = end.matrixTransform(shape.getScreenCTM()!.inverse());
+        // Up to two pixels lower, for rounding.
+        return [0, 2].some((lower) => shape.isPointInStroke(new DOMPoint(x, y + lower / shape.getScreenCTM()!.d)));
+      });
+    });
+    expect(touches).toBe(true);
+  }
 });

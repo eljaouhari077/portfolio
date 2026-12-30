@@ -23,9 +23,9 @@ if (!thing) throw new Error(`Nothing to pass on from "${above}"`);
 <div class="curve h-20 sm:h-24" aria-hidden="true">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path data-line d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} stroke="var(--color-ink)" vector-effect="non-scaling-stroke"></path>
-    <g data-thing stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} style="display:none">
+    <g data-thing style="display:none">
       {thing.shapes.map((d) => <path d={d} fill={thing.fill} />)}
-      {thing.lines && <path d={thing.lines} />}
+      {thing.lines && <path d={thing.lines} stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} />}
     </g>
   </svg>
 </div>

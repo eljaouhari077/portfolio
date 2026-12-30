@@ -343,7 +343,6 @@
 }
 .house .main {
   fill: var(--color-accent);
-  stroke: var(--color-on-accent);
 }
 .house .latch {
   fill: var(--color-accent);

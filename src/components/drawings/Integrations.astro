@@ -10,14 +10,14 @@ const screens = [...rows.map((y) => [160, y]), ...rows.map((y) => [1040, y])];
       <g>
         <rect x={x} y={y} width="220" height="132" rx="28" fill="var(--color-paper)" />
         <g class="sent" style={`--n:${i}`} stroke-width="13">
-          <rect x={x + 34} y={y + 32} width="68" height="68" rx="14" fill="var(--color-accent)" stroke="var(--color-on-accent)" />
+          <rect x={x + 34} y={y + 32} width="68" height="68" rx="14" fill="var(--color-accent)" />
           <path d={`M${x + 132} ${y + 50}h50M${x + 132} ${y + 84}h32`} />
         </g>
       </g>
     ))}
     <path d="M597 564L527 528A50 50 0 0 1 500 484V334A50 50 0 0 1 550 284H740A50 50 0 0 1 763 290L833 326Z" fill="var(--color-paper)"/>
     <g class="sender" stroke="var(--color-on-accent)">
-      <rect x="570" y="320" width="290" height="250" rx="50" fill="var(--color-accent)"/>
+      <rect x="570" y="320" width="290" height="250" rx="50" fill="var(--color-accent)" stroke="var(--color-line)"/>
       <path d="M640 400H790M640 446H790M640 492H730"/>
     </g>
   </g>

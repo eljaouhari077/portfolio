@@ -12,15 +12,15 @@ const lines = 'M66 45H126M55 80H115M44 115H104';
     <g transform="translate(394 66) rotate(4 90 80)"><path d={sheet} fill="var(--color-paper)"/><path d={lines} stroke-width="13"/></g>
   </g>
   <g transform="rotate(-1.6 225 573)">
-    <path d="M172 512L216 459Q226 447 243 447H1286Q1302 447 1314 457L1366 514Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
-    <path d="M225 505H1330A70 70 0 0 1 1330 645H225A70 70 0 0 1 225 505Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
+    <path d="M172 512L216 459Q226 447 243 447H1286Q1302 447 1314 457L1366 514Z" fill="var(--color-accent)"/>
+    <path d="M225 505H1330A70 70 0 0 1 1330 645H225A70 70 0 0 1 225 505Z" fill="var(--color-accent)"/>
     <svg x="225" y="535" width="1105" height="80">
       <g class="holes" stroke="var(--color-on-accent)" stroke-width="12">
         {holes.map((i) => <circle cx={i * step} cy="40" r="24" />)}
       </g>
     </svg>
     {[225, 1330].map((x) => (
-      <g><circle cx={x} cy="575" r="62" fill="var(--color-accent)" stroke="var(--color-on-accent)" stroke-width="11"/><circle cx={x} cy="575" r="26" fill="var(--color-on-accent)" stroke="none"/></g>
+      <g><circle cx={x} cy="575" r="62" fill="var(--color-accent)" stroke-width="11"/><circle cx={x} cy="575" r="26" fill="var(--color-on-accent)" stroke="none"/></g>
     ))}
     {posts.map((i) => (
       <g class:list={['post', i === 0 && 'post-in']}>

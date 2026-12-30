@@ -16,11 +16,11 @@ const drop = 'M750 410Q780 450 780 468A30 30 0 0 1 720 468Q720 450 750 410Z';
     <path d="M326 150A56 56 0 0 1 434 150" stroke-width="11"/>
     <path class="needle" d="M380 140L412 98"/>
     <path class="crack" d="M730 398L752 360L738 330L764 300" stroke-width="13"/>
-    <g fill="var(--color-accent)" stroke="var(--color-on-accent)">
+    <g fill="var(--color-accent)">
       {[0, 1].map((i) => <path class="drop" style={`--n:${i}`} d={drop} stroke-width="13" />)}
       <g class="clamp">
         <rect x="650" y="236" width="200" height="188" rx="28"/>
-        <path d="M700 236V424M800 236V424" stroke-width="13"/>
+        <path d="M700 236V424M800 236V424" stroke="var(--color-on-accent)" stroke-width="13"/>
       </g>
     </g>
   </g>

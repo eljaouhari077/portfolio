@@ -11,13 +11,13 @@ const bars = [52, 84, 68, 116, 148];
     <path d="M776 220V640M776 430H1260" stroke-width="11"/>
     <g stroke-width="13">
       {days.map((i) => (
-        <rect class:list={[i === planned && 'planned']} x={252 + (i % 4) * 126} y={272 + Math.floor(i / 4) * 118} width="88" height="80" rx="18" {...i === planned && { fill: 'var(--color-accent)', stroke: 'var(--color-on-accent)' }} />
+        <rect class:list={[i === planned && 'planned']} x={252 + (i % 4) * 126} y={272 + Math.floor(i / 4) * 118} width="88" height="80" rx="18" {...i === planned && { fill: 'var(--color-accent)' }} />
       ))}
       <g class="message">
         <path d="M868 264H1172Q1200 264 1200 292V350Q1200 378 1172 378H920L868 412V378Q840 378 840 350V292Q840 264 868 264Z"/>
         <path d="M892 321H1100"/>
       </g>
-      <g fill="var(--color-accent)" stroke="var(--color-on-accent)">
+      <g fill="var(--color-accent)">
         {bars.map((h, i) => <rect class="bar" style={`--n:${i}`} x={842 + i * 76} y={612 - h} width="50" height={h} rx="8" />)}
       </g>
     </g>

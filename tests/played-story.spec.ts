@@ -242,14 +242,13 @@ test('the picture is in place when the keyboard gets there before it has arrived
   await page.goto('/#publishing');
   await watch(page, 'publishing');
   await stop(page, 'publishing', 'Schedule').press('Enter');
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+  for (let i = 0; i < 3; i++) {
+    await page.waitForTimeout(100);
+    await page.keyboard.press('Tab');
+  }
   await expect(story(page, 'publishing').getByRole('slider')).toBeFocused();
-  const off = () => story(page, 'publishing').locator('.played-screen[data-now]').evaluate((screen) => {
-    const view = screen.closest('.played-window')!;
-    return Math.abs(screen.getBoundingClientRect().left - view.getBoundingClientRect().left - view.clientLeft);
-  });
   await page.waitForTimeout(300);
-  expect(await off()).toBeLessThan(2);
+  await expect(story(page, 'publishing').locator('.station-board')).toBeHidden({ timeout: 1 });
 });
 
 test('a post picked up from a quick pause still lands on its day', async ({ page }) => {

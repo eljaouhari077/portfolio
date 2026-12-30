@@ -10,17 +10,17 @@
 /* Static, because the drawings use these colours outside the style sheets. */
 @theme static {
   --font-sans: Figtree, system-ui, sans-serif;
-  --color-paper: light-dark(#fff, #131110);
-  --color-ink: light-dark(#111, #f6f1ea);
-  /* The outlines of the drawings: the main colour in the dark. */
-  --color-line: light-dark(#111, var(--color-accent));
+  --color-paper: light-dark(#fff, #14213d);
+  --color-ink: light-dark(#111, #f3f1ea);
+  /* The outlines of the drawings. */
+  --color-line: light-dark(#111, #f3f1ea);
   --color-accent: #ff9100;
   /* Thin lines, such as underlines. Yellow needs a deeper one: see colors.ts. */
   --color-mark: #ff9100;
   /* Text on the main colour, and the lines that separate shapes in it. */
-  --color-on-accent: light-dark(#111, #131110);
-  --color-faint: light-dark(#ddd, #3f3c38);
-  --color-quiet: light-dark(#6b6b6b, #a6a6a6);
+  --color-on-accent: light-dark(#111, #14213d);
+  --color-faint: light-dark(#ddd, #3a4967);
+  --color-quiet: light-dark(#6b6b6b, #aab2c0);
   --color-focus: light-dark(#1c5cff, #8fb0ff);
 }
 

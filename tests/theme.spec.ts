@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const paper = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const light = 'rgb(255, 255, 255)';
-const dark = 'rgb(19, 17, 16)';
+const dark = 'rgb(20, 33, 61)';
 
 test('the theme follows the system until the visitor picks one, and the choice is kept', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });

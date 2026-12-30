@@ -11,7 +11,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 - **For:** hiring managers for remote senior full-stack roles first, freelance clients second.
 - **Style:** white page, black line drawing, one orange accent, bold sans type (Figtree).
 - **At launch:** Hypefury (opens first) and Seera. The user's own AI projects stay hidden until finished, then join as new project buttons.
-- **Languages:** English and French launch together. The user approves the English, then the French is written and the user checks it.
+- **Language:** English.
 
 ## Stack
 
@@ -31,7 +31,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
    - Seera: one drawing with one short text on what was built, then, after some scrolling, a small resume editor that visitors can use. The user found four more steps too much (29 December 2026).
 3. How I work with AI (five steps).
 4. Pick a tool: choosing one lights up the parts that used it. Kept to 13 important tools: the user found 22 too many (29 December 2026). NestJS and Redis stay out: never used at work.
-5. Contact: email, LinkedIn, GitHub. CV button once the CV is final.
+5. Contact: photo, email, LinkedIn, GitHub, CV button.
 
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
@@ -40,7 +40,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.
 
-Also a "page not found" page. French pages sit under `/fr/`, each with its own link. English is the default, with a clear "Français" link at the top.
+Also a "page not found" page.
 
 ### Draft wording for the intro
 
@@ -66,19 +66,21 @@ Commit and push after each step. The user looks after steps 2 to 6.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
 5. Link preview image (the app machine) and final checks. Built; the image is approved (29 December 2026). Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. The user tried it on their own phone and it looks good (29 December 2026). The test email is left for the user.
-6. French. On hold: do not start until the user says everything else is done (user, 29 December 2026). Then repeat the checks on the French pages.
+6. The revisions below.
 7. Launch on Cloudflare, only after the user's yes.
 
-### To discuss on 30 December 2026
+### Revisions agreed on 30 December 2026
 
-Asked for by the user on 29 December 2026. Nothing is decided yet, so do not build before that talk.
+Build in this order and show the user each one before starting the next. The new text for all of them is in `docs/new-text.md` (approved 30 December 2026): delete that file once everything in it is on the site.
 
-- **CV button:** needs the final CV from the user. See "Still open".
-- **Light and dark theme:** new. The style is a white page with black lines, and the drawings have their black and white written into them, so each one needs a dark version of its colours. To decide: follow the visitor's system, a switch, or both.
-- **Navigation at the top of the page:** new. To decide: which links it holds, whether it stays on screen while scrolling (the project buttons already do), and how it fits on a phone. The CV button, theme switch and French link may belong in it, so discuss it first.
-- **"How I work with AI":** revise the section. The user has not said yet what should change.
-- **The seven stories ("See how it works"):** revise the details. The user has not said yet what should change. The new part texts are the guide: simple sentences, one real engineering problem, short.
-- **French version:** step 6. Best done last, so text added by the other two is translated once.
+1. **Navigation:** "How I work with AI", "Tools", "Contact", and a CV button. No "Work" link, because the projects start right under the headline. The email leaves the top. It scrolls away with the page, because the project buttons already stay on screen. On a phone the links sit under the name, with no hidden menu. The CV is a copy of the default CV in career-ops with the site email and no phone number: `npm run cv` makes it.
+2. **Dark theme:** follows the visitor's system, with a sun/moon button in the navigation that remembers the choice. Dark page, light lines, dark insides, same orange. The user approves one drawing before the rest.
+3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), square with a black outline, and a second CV button. No photo at the top.
+4. **"How I work with AI":** names the tools, with one example from this site per step.
+5. **Part texts, stories and tools:** stories open with the hard part. The user approves one story before the other six.
+6. **Launch**, after the user's yes and the test email.
+
+French is off the plan (user, 30 December 2026). The site launches in English.
 
 ## Hypefury facts, from `~/career-ops` (29 December 2026)
 
@@ -126,5 +128,5 @@ If a feature breaks a limit, the feature goes.
 
 ## Still open
 
-- CV: the user will send it when it is done. Its web copy shows the site email and no phone number. Until then the button stays hidden. Check the site text against the final CV.
+- CV: if the default CV in career-ops changes, run `npm run cv` and check the site text against it. It lists NestJS and Redis under Skills, which the site leaves out.
 - The user has to send a test email to the site address and check that it arrives. Replying from that address may need a separate email service.

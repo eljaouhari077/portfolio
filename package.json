@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "preview-image": "astro build && node scripts/preview-image.mjs",
+    "cv": "node scripts/cv.mjs",
     "test": "astro build && playwright test"
   },
   "dependencies": {

@@ -2,10 +2,10 @@
 
 Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `PLAN.md` before any work: it holds the decisions, the facts and the limits.
 
-## Where things stand (29 December 2026)
+## Where things stand (30 December 2026)
 
-- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and approved. Step 5 (link preview image and final checks) is built and the image is approved. The phone test passed. The user reviewed all the English text and approved the Seera demo (29 December 2026). Left for the user: a test email. French (step 6) is on hold: do not start it until the user says everything else is done.
-- To discuss with the user on 30 December 2026: top navigation, CV button, light and dark theme, "How I work with AI", the seven stories, French. See `PLAN.md`.
+- The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and approved. Step 5 (link preview image and final checks) is built and the image is approved. The phone test passed. The user reviewed all the English text and approved the Seera demo (29 December 2026). Left for the user: a test email.
+- Now: "Revisions agreed on 30 December 2026" in `PLAN.md`, one step at a time. Step 1 (navigation and CV) is built and waits for approval. French is off the plan.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
 
@@ -16,6 +16,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - The Seera demo: `src/components/ResumeDemo.astro`, `src/scripts/resume.ts`, text in `resumeDemo` in `src/copy/en.ts`. `demo: true` in the project file shows it.
 - `npm run dev`, `npm run check` (types), `npm test` (builds, then runs Playwright on the built site).
 - `npm run preview-image` redraws `public/preview.png`, the link preview. Run it after changing its text in `src/copy/en.ts` or the app drawing.
+- `npm run cv` rebuilds the public CV in `public/` from the default CV in `~/career-ops/output/`, with the site email and no phone number.
 - `src/scripts/machines.ts` runs the drawings: one at a time, only on screen. A moving piece needs a CSS animation under `.go` in `src/styles/drawings.css`.
 
 ## Sample files, in `prototypes/clickable/`
@@ -25,7 +26,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 ## Rules
 
-- Facts come from `~/career-ops` (`article-digest.md`, `interview-prep/my-stories.md`, `cv.md`). Read only. Check for changes before writing copy: the CV is still being rewritten.
+- Facts come from `~/career-ops` (`article-digest.md`, `interview-prep/my-stories.md`, `cv.md`). Read only. Check for changes before writing copy.
 - Never invent numbers or results. Never say "lead", "alone" or "exactly once". Say "built", as the CV does, and never "first version" (user, 29 December 2026).
 - The only email on the site is `elmahdi@eljaouhari.dev`. Never show the user's phone number or private email, including in the CV copy. No Hypefury code, screenshots or customer data.
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".

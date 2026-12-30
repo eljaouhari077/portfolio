@@ -31,4 +31,12 @@ function pick(button: HTMLButtonElement) {
   write(chosen.querySelector('span')!.textContent);
 }
 
+const more = document.querySelector<HTMLElement>('[data-more]')!;
+more.addEventListener('click', () => {
+  const later = [...document.querySelectorAll<HTMLElement>('.later-tool')];
+  for (const button of later) button.classList.remove('later-tool');
+  more.remove();
+  later[0].focus({ preventScroll: true });
+});
+
 for (const button of buttons) button.addEventListener('click', () => pick(button));

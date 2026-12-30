@@ -36,7 +36,11 @@ test('without JavaScript the links are on the page itself', async ({ browser }) 
 test('a tool used in many parts shows one drawing and names them all', async ({ page }) => {
   await page.goto('/');
   const places = page.locator('[data-place]');
-  await page.getByRole('button', { name: 'Google Cloud' }).click();
+  const google = page.getByRole('button', { name: 'Google Cloud' });
+  await expect(google).toBeHidden();
+  await page.getByRole('button', { name: '8 more tools' }).click();
+  await expect(page.getByRole('button', { name: 'Stripe and Paddle' })).toBeFocused();
+  await google.click();
   await expect(places.locator('.drawing').filter({ visible: true })).toHaveCount(1);
   await expect(places.filter({ visible: true })).toHaveText(['User interface', 'Team access', 'Keeping it running']);
 });

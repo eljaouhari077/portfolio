@@ -15,12 +15,12 @@ export const home = {
     title: 'How I work with AI',
     intro: 'I use Claude Code, Codex and Antigravity. I decide what ships.',
     steps: [
-      { title: 'Plan', text: 'I set the requirements and the base architecture. Then I plan the details with AI.' },
-      { title: 'Split', text: 'I break the plan into small tickets that are easy to review, so AI can work on several in parallel.' },
-      { title: 'Build', text: 'For each ticket, AI writes failing tests first, then the code that makes them pass.' },
-      { title: 'Review', text: 'Several other models check the change against the spec and the rest of the app.' },
-      { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.' },
-      { title: 'Ship', text: 'I review the change and test the risky parts myself.' },
+      { title: 'Plan', text: 'I set the requirements and the base architecture. Then I plan the details with AI.', short: 'I set the requirements and the architecture.' },
+      { title: 'Split', text: 'I break the plan into small tickets that are easy to review, so AI can work on several in parallel.', short: 'I cut the plan into small tickets.' },
+      { title: 'Build', text: 'For each ticket, AI writes failing tests first, then the code that makes them pass.', short: 'AI writes the tests first, then the code.' },
+      { title: 'Review', text: 'Several other models check the change against the spec and the rest of the app.', short: 'Other models check the change.' },
+      { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.', short: 'An AI agent tries the feature.' },
+      { title: 'Ship', text: 'I review the change and test the risky parts myself.', short: 'I test the risky parts myself.' },
     ],
     tracks: {
       name: 'moving tickets',
@@ -36,9 +36,9 @@ export const home = {
     regular: {
       title: 'Regular upkeep',
       jobs: [
-        { title: 'Improve the architecture', text: 'I keep the architecture simple. With AI, I find where it\'s getting tangled and restructure it.' },
-        { title: 'Audit the security', text: 'I go through the whole codebase with AI, looking for security holes, and fix what we find.' },
-        { title: 'Learn from past sessions', text: 'I look back at past AI sessions to improve the workflow. When a mistake keeps coming back, I add a deterministic check, like a test, a lint rule or a CI step, so catching it doesn\'t depend on AI.' },
+        { title: 'Improve the architecture', text: 'I keep the architecture simple. With AI, I find where it\'s getting tangled and restructure it.', short: 'I find what\'s getting tangled and restructure it.' },
+        { title: 'Audit the security', text: 'I go through the whole codebase with AI, looking for security holes, and fix what we find.', short: 'I look for security holes with AI and fix them.' },
+        { title: 'Learn from past sessions', text: 'I look back at past AI sessions to improve the workflow. When a mistake keeps coming back, I add a deterministic check, like a test, a lint rule or a CI step, so catching it doesn\'t depend on AI.', short: 'When a mistake keeps coming back, I add a check that catches it.' },
       ],
     },
   },
@@ -46,6 +46,7 @@ export const home = {
     title: 'Pick a tool',
     intro: 'See where I used it.',
     usedIn: 'Used in:',
+    more: '{count} more tools',
     places: [
       { id: "app", name: "User interface" },
       { id: "publishing", name: "Publishing" },

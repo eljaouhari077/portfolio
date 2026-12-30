@@ -29,6 +29,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - `src/components/Curve.astro` draws the line between two parts and the thing each part passes on. `src/scripts/curves.ts` moves it by itself when the line comes into view, not with the scroll. A new drawing needs an entry in both (user, 30 December 2026).
 - Main colour: always orange. The colour picker was taken out (user, 30 December 2026).
 - Dark theme: every colour is named in `src/styles/global.css`, with its light and dark value. Use those names in drawings too, never a fixed colour. `src/components/ThemeButton.astro` switches and `src/scripts/theme.ts` remembers the choice. The page is deep navy with cream outlines, and the main colour is for fills, buttons and underlines. Never use near-black with orange: the user rejected it (30 December 2026).
+- Phones (narrower than 640 px) have a roomy layout of their own, version C, picked by the user from four on 30 December 2026: a Menu button (`Menu.astro`, `src/scripts/menu.ts`), one part per screen with the `short` text of the project file, and one large drawing in "Pick a tool". Larger screens show `text`. Change both texts together.
 - `src/scripts/machines.ts` runs the drawings: one at a time, only on screen. A moving piece needs a CSS animation under `.go` in `src/styles/drawings.css`.
 
 ## Sample files, in `prototypes/clickable/`
@@ -46,7 +47,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Run all new site text through the `humanizer` skill before showing it (user, 29 December 2026).
 - Avoid layouts common on AI-made sites, such as headline, subtext and two buttons.
 - Nothing goes online without the user's yes. A push to `main` goes online, so put new work on a separate branch, show it to the user, and merge it only after their yes (user, 30 December 2026).
-- Image generation has cost about $1.23 so far. Ask before making more.
+- Image generation had cost about $1.23 before the four phone layouts of 30 December 2026. Ask before making more.
 
 ## Still open
 

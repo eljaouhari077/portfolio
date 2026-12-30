@@ -12,8 +12,9 @@ const joint = (target: HTMLElement) => joints[target.dataset.machine ?? ''] ?? {
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 48rem)');
+const phone = matchMedia('not (min-width: 40rem)');
 
-const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve) => {
+const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve, i) => {
   const part = curve.closest('li');
   const before = (part ? part.previousElementSibling : curve.previousElementSibling?.lastElementChild) as HTMLElement;
   const after = (part ?? curve.nextElementSibling) as HTMLElement;
@@ -21,6 +22,7 @@ const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve)
   svg.removeAttribute('viewBox');
   return {
     curve,
+    side: i % 2 ? 0.2 : 0.8,
     before,
     after,
     above: before.querySelector<HTMLElement>('.drawing')!,
@@ -38,7 +40,7 @@ type Curve = (typeof curves)[number];
 function shapeLine(c: Curve, box: DOMRect) {
   const above = c.above.getBoundingClientRect();
   const below = c.below.getBoundingClientRect();
-  const x0 = above.left + above.width / 2 - box.left;
+  const x0 = phone.matches ? box.width * c.side : above.left + above.width / 2 - box.left;
   const row = c.above.parentElement!.getBoundingClientRect();
   const free = wide.matches && Math.abs(row.bottom - c.before.getBoundingClientRect().bottom) < 2;
   const y0 = free ? above.top + above.height * joint(c.above).bottom - box.top : 0;

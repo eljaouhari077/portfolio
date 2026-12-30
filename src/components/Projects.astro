@@ -8,9 +8,9 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
   .map((project) => ({ project, key: project.id.split('/').pop() }));
 ---
 
-<section id="projects" class="mt-20 scroll-mt-8 sm:mt-28">
+<section id="projects" class="scroll-mt-8 sm:mt-28">
   <h2 class="wrap">{home.projects}</h2>
-  <div id="project-list" class="mt-5 sm:mt-7">
+  <div id="project-list" class="mt-10 sm:mt-7">
     <div class="sticky top-0 z-10 bg-paper py-3" id="project-bar">
       <div class="wrap">
         <div role="tablist" aria-label={home.projects} class="flex w-full overflow-hidden rounded-lg border-3 sm:w-fit">
@@ -34,7 +34,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
     </div>
     {
       projects.map(({ project, key }, i) => (
-        <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} class="wrap pt-6 sm:pt-8" hidden={i > 0}>
+        <div role="tabpanel" id={`panel-${key}`} aria-labelledby={`tab-${key}`} class="wrap pt-10 sm:pt-8" hidden={i > 0}>
           <h3 class="project-name sr-only">{project.data.title}</h3>
           <ProjectPanel project={project} />
         </div>

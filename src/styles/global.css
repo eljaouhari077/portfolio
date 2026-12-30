@@ -71,7 +71,7 @@
 }
 
 @utility wrap {
-  @apply mx-auto w-full max-w-[1160px] px-5 sm:px-10;
+  @apply mx-auto w-full max-w-[1160px] px-6 sm:px-10;
 }
 
 @utility button {
@@ -98,6 +98,24 @@
 .place.lit .drawing {
   opacity: 1;
   transform: translateY(-5px);
+}
+@media not (min-width: 40rem) {
+  .place:not(.lit),
+  .place.lit ~ .place.lit .drawing {
+    display: none;
+  }
+  .place.lit {
+    flex-basis: 100%;
+  }
+  .place.lit ~ .place.lit {
+    flex-basis: auto;
+  }
+  .place.lit > span {
+    margin-top: 0;
+  }
+  .place.lit:not(.place.lit ~ .place) > span {
+    margin-top: 1.5rem;
+  }
 }
 .place.lit > span {
   color: inherit;

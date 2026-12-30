@@ -61,8 +61,8 @@ test('hovering a finished machine plays it again', async ({ page }) => {
 test('hovering a part does not play its drawing while that is off screen', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
   await page.goto('/');
-  await jump(page, (await partTop(page)) + 230);
-  await firstPart(page).getByText('core parts of the app').hover();
+  await jump(page, (await partTop(page)) + 420);
+  await firstPart(page).getByText('planned posts and answered messages').hover();
   await page.waitForTimeout(200);
   expect(await moving(page)).not.toContain('app');
 });

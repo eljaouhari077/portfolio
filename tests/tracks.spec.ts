@@ -33,16 +33,19 @@ test('with reduced motion, the finished drawing is there at once', async ({ page
   await expect(shipped(page)).toHaveCount(4);
 });
 
-test('the arrow appears as the ticket goes back past it', async ({ page }) => {
+test('on the way back, an arrow takes the place of the ticket and stays on "passes"', async ({ page }) => {
   await page.goto('/');
   await show(page);
-  const distance = await tracks(page).evaluate(async (svg) => {
-    const arrow = svg.querySelector('[data-back]')!;
-    const ticket = arrow.closest('[data-lane]')!.querySelector('[data-ticket]')!;
-    const middle = (el: Element) => el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2;
-    while (!arrow.classList.contains('later')) await new Promise(requestAnimationFrame);
-    while (arrow.classList.contains('later')) await new Promise(requestAnimationFrame);
-    return Math.hypot(middle(arrow) - middle(ticket), arrow.getBoundingClientRect().top - ticket.getBoundingClientRect().top);
-  });
-  expect(distance).toBeLessThan(40);
+  const arrow = tracks(page).locator('[data-arrow]');
+  const ticket = tracks(page).locator('[data-lane]').nth(1).locator('[data-ticket]');
+  const left = () => arrow.evaluate((mark) => mark.getBoundingClientRect().left);
+  await expect(arrow).toBeHidden();
+  await expect(arrow).toBeVisible({ timeout: 10_000 });
+  await expect(ticket).toBeHidden();
+  const start = await left();
+  await expect(ticket).toBeVisible();
+  const end = await left();
+  expect(end).toBeLessThan(start - 100);
+  await expect(shipped(page)).toHaveCount(4, { timeout: 15_000 });
+  expect(await left()).toBeCloseTo(end, 0);
 });

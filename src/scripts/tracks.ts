@@ -6,7 +6,9 @@ interface Lane {
   track: SVGPathElement;
   ticket: SVGPathElement;
   length: number;
-  stops: { at: number; wait: number; mark: Element }[];
+  stops: { at: number; mark: Element }[];
+  /** Takes the place of the ticket on its way back, then stays. */
+  arrow?: { mark: Element; from: number; to: number };
   /** Counts up from a negative delay, so the tickets do not leave together. */
   time: number;
 }
@@ -18,6 +20,19 @@ function setUp(svg: SVGSVGElement) {
   let request = 0;
   let last = 0;
 
+  // The drawing shows the arrow where it ends up: find that place on the track.
+  const landing = (track: SVGPathElement, arrow: SVGPathElement, from: number) => {
+    const { e, f } = arrow.transform.baseVal.consolidate()!.matrix;
+    let best = from;
+    let nearest = Infinity;
+    for (let at = from; at < track.getTotalLength(); at += 1) {
+      const { x, y } = track.getPointAtLength(at);
+      const gap = Math.hypot(x - e, y - f);
+      if (gap < nearest) [best, nearest] = [at, gap];
+    }
+    return best;
+  };
+
   const read = () =>
     [...svg.querySelectorAll('[data-lane]')].map((g, i): Lane => {
       const track = g.querySelector<SVGPathElement>('[data-track]')!;
@@ -28,15 +43,14 @@ function setUp(svg: SVGSVGElement) {
         const place = Number(mark.dataset.stop);
         // The ticket that is sent back passes some places more than once.
         const point =
-          'back' in mark.dataset
-            ? along.findIndex((v, i) => v <= place && along[i - 1] > place)
-            : 'last' in mark.dataset
-              ? along.findLastIndex((v) => v < place)
-              : along.findIndex((v) => v >= place);
-        return { at: point * 3, wait: 'back' in mark.dataset ? 0 : pause, mark };
+          'last' in mark.dataset ? along.findLastIndex((v) => v < place) : along.findIndex((v) => v >= place);
+        return { at: point * 3, mark };
       });
       stops.sort((a, b) => a.at - b.at);
-      return { track, length, stops, ticket: g.querySelector<SVGPathElement>('[data-ticket]')!, time: -[0, 700, 300, 1300][i] };
+      const mark = g.querySelector<SVGPathElement>('[data-arrow]');
+      const from = along.findIndex((v, n) => v < along[n - 1]) * 3;
+      const arrow = mark ? { mark, from, to: landing(track, mark, from) } : undefined;
+      return { track, length, stops, arrow, ticket: g.querySelector<SVGPathElement>('[data-ticket]')!, time: -[0, 700, 300, 1300][i] };
     });
 
   const distance = (lane: Lane) => {
@@ -47,8 +61,8 @@ function setUp(svg: SVGSVGElement) {
       if (left < ride) return at + left * speed;
       at = stop.at;
       left -= ride;
-      if (left < stop.wait) return at;
-      left -= stop.wait;
+      if (left < pause) return at;
+      left -= pause;
     }
     return Math.min(lane.length, at + left * speed);
   };
@@ -59,7 +73,16 @@ function setUp(svg: SVGSVGElement) {
     lane.track.style.strokeDasharray = `${lane.length}`;
     lane.track.style.strokeDashoffset = `${lane.length - at}`;
     lane.ticket.setAttribute('transform', `translate(${x} ${y})`);
-    lane.ticket.classList.toggle('riding', at < lane.length);
+    const { arrow } = lane;
+    lane.ticket.classList.toggle('riding', at < lane.length && !(arrow && at > arrow.from && at < arrow.to));
+    if (arrow) {
+      const tip = Math.min(at, arrow.to);
+      const end = lane.track.getPointAtLength(tip);
+      const before = lane.track.getPointAtLength(tip - 4);
+      const angle = (Math.atan2(end.y - before.y, end.x - before.x) * 180) / Math.PI;
+      arrow.mark.setAttribute('transform', `translate(${end.x} ${end.y}) rotate(${angle})`);
+      arrow.mark.classList.toggle('later', at <= arrow.from);
+    }
     for (const stop of lane.stops) stop.mark.classList.toggle('later', at < stop.at);
   };
 

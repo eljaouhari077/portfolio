@@ -14,7 +14,7 @@ const short = down ? 1 : 0;
 const [fails, passes, review, turn, works, end] = [400, 456, 600, 652, 790, 966];
 const lanes = down ? [36, 100] : [40, 114, 188, 262];
 const middle = down ? 68 : 151;
-const lift = down ? 26 : 34;
+const lift = down ? 20 : 34;
 const sentBack = 1;
 
 const at = (along: number, across: number) => (down ? { x: across, y: along } : { x: along, y: across });
@@ -26,7 +26,7 @@ const track = (lane: number, i: number) => {
   const start = `M${p(122, middle)}C${p(160, middle)} ${p(150, lane)} ${p(190, lane)}`;
   const back =
     i === sentBack
-      ? `L${p(turn, lane)}C${p(turn + 32, lane)} ${p(turn + 26, lane - lift)} ${p(turn - 14, lane - lift)}L${p(passes + 6, lane - lift)}C${p(passes - 34, lane - lift)} ${p(passes - 34, lane)} ${p(passes, lane)}`
+      ? `L${p(turn, lane)}C${p(turn + 32, lane)} ${p(turn + 26, lane - lift)} ${p(turn - 14, lane - lift)}${down ? `L${p(passes, lane - lift)}L${p(passes, lane)}` : `L${p(passes + 6, lane - lift)}Q${p(passes - 14, lane - lift)} ${p(passes - 14, lane - 24)}L${p(passes - 14, lane)}`}`
       : '';
   return `${start}${back}L${p(end, lane)}`;
 };
@@ -40,7 +40,8 @@ const stops = (i: number) => [
 ];
 const card = 'M-59 -24h106l12 12v36h-118z';
 const plan = at(down ? 60 : 62, middle);
-const arrow = at(540, lanes[sentBack] - lift);
+// The arrow rests just outside "passes": above it on computers, below it on phones.
+const landed = (lane: number) => (down ? `translate(${lane - lift} ${passes + 20}) rotate(-90)` : `translate(${passes - 14} ${lane - 20}) rotate(90)`);
 ---
 
 <svg
@@ -61,9 +62,6 @@ const arrow = at(540, lanes[sentBack] - lift);
       return (
         <g data-lane>
           <path data-track d={track(lane, i)} />
-          {i === sentBack && (
-            <path data-stop="540" data-back d={down ? 'M-6 4L0 -4L6 4' : 'M4 -6L-4 0L4 6'} transform={`translate(${arrow.x} ${arrow.y})`} />
-          )}
           <g transform={`translate(${split.x} ${split.y})`}>
             {down ? <rect x="-11" y="-15" width="22" height="30" rx="3" fill="#fff" /> : <><path d={card} fill="#fff" /><text y="5">{words.tickets[i]}</text></>}
           </g>
@@ -80,6 +78,7 @@ const arrow = at(540, lanes[sentBack] - lift);
             {down ? <rect x="-29" y="-15" width="58" height="30" rx="3" fill="#ff9100" /> : <path d={card} fill="#ff9100" />}
             <text y="5">{words.shipped}</text>
           </g>
+          {i === sentBack && <path data-arrow d="M-7 -8L5 0L-7 8z" fill="#111" transform={landed(lane)} />}
           <path data-ticket d="M-9 -13h13l7 7v19h-20z" fill="#fff" />
         </g>
       );

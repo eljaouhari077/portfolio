@@ -8,10 +8,10 @@ import ThemeButton from '../components/ThemeButton.astro';
 import ToolPicker from '../components/ToolPicker.astro';
 import { home } from '../copy/en';
 import Page from '../layouts/Page.astro';
-import { cv, github, linkedin } from '../site';
+import { cv, email, github, linkedin } from '../site';
 ---
 
-<Page title={home.title} description={home.description}>
+<Page title={home.title} description={home.description} person={{ name: home.name, jobTitle: home.previewRole, email, sameAs: [linkedin, github] }}>
   <header class="wrap grid grid-cols-[1fr_auto] items-start gap-x-3 pt-7 sm:gap-x-6 sm:pt-9 lg:grid-cols-[1fr_auto_auto]">
     <div class="max-lg:contents">
       <p class="text-xl leading-tight font-black tracking-[-0.02em] text-balance max-lg:self-center">{home.name}</p>

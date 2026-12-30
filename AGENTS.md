@@ -52,7 +52,7 @@ See "Still open" in `PLAN.md`.
 
 ## Git
 
-Private GitHub repo `eljaouhari077/portfolio`. Site captures in `research/` are not in it.
+Public GitHub repo `eljaouhari077/portfolio` (since 30 December 2026): never commit anything private. Site captures in `research/` are not in it.
 
 ## Agent skills
 

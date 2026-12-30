@@ -9,8 +9,10 @@ import font from '../assets/fonts/figtree-latin-wght-normal.woff2?url';
 interface Props {
   title: string;
   description: string;
+  person?: Record<string, unknown>;
 }
-const { title, description } = Astro.props;
+const { title, description, person } = Astro.props;
+const address = new URL('/', Astro.site);
 const image = new URL('/preview.png', Astro.site);
 ---
 
@@ -33,6 +35,15 @@ const image = new URL('/preview.png', Astro.site);
     <meta name="viewport" content="width=device-width" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {
+      person && (
+        <>
+          <link rel="canonical" href={address} />
+          <meta property="og:url" content={address} />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', url: address, ...person })} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

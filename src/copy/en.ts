@@ -36,7 +36,7 @@ export const home = {
     regular: {
       title: 'Regular upkeep',
       jobs: [
-        { title: 'Improve the architecture', text: 'I ask AI which parts of the code are getting hard to change, then choose what to improve.' },
+        { title: 'Improve the architecture', text: 'I keep the architecture simple. With AI, I find where it\'s getting tangled and restructure it.' },
         { title: 'Audit the security', text: 'An agent checks the whole codebase for problems with sign-in, permissions and private data.' },
         { title: 'Learn from past sessions', text: 'When AI keeps making the same mistake, I add an automatic check and remove the written rule it replaces.' },
       ],

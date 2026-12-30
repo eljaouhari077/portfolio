@@ -3,14 +3,14 @@ const plugs = [0, 1, 2, 3, 4, 5].map((i) => 163 + i * 171);
 const cables = plugs.slice(0, 3);
 ---
 
-<svg viewBox="14 34 1188 504" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg viewBox="14 34 1188 504" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {cables.map((x) => {
     const d = `M${x} 262C${x} -8 ${x + 513} -8 ${x + 513} 262`;
-    return <g><path d={d} stroke-width="48" stroke-linecap="butt"/><path d={d} stroke="#fff" stroke-width="16" stroke-linecap="butt"/></g>;
+    return <g><path d={d} stroke-width="48" stroke-linecap="butt"/><path d={d} stroke="var(--color-paper)" stroke-width="16" stroke-linecap="butt"/></g>;
   })}
-  {plugs.map((x) => <path d={`M${x - 53} 345V277Q${x - 53} 249 ${x - 25} 249H${x + 25}Q${x + 53} 249 ${x + 53} 277V345`} fill="#fff"/>)}
-  <rect x="31" y="340" width="1146" height="180" rx="62" fill="#fff"/>
+  {plugs.map((x) => <path d={`M${x - 53} 345V277Q${x - 53} 249 ${x - 25} 249H${x + 25}Q${x + 53} 249 ${x + 53} 277V345`} fill="var(--color-paper)"/>)}
+  <rect x="31" y="340" width="1146" height="180" rx="62" fill="var(--color-paper)"/>
   {plugs.map((x, i) => (
-    <g><circle cx={x} cy="430" r="30"/><circle class="lamp" style={`--n:${i}`} cx={x} cy="430" r="23" fill="#ff9100" stroke="none"/></g>
+    <g><circle cx={x} cy="430" r="30"/><circle class="lamp" style={`--n:${i}`} cx={x} cy="430" r="23" fill="var(--color-accent)" stroke="none"/></g>
   ))}
 </svg>

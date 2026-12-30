@@ -11,7 +11,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
 <section id="projects" class="mt-20 scroll-mt-8 sm:mt-28">
   <h2 class="wrap">{home.projects}</h2>
   <div id="project-list" class="mt-5 sm:mt-7">
-    <div class="sticky top-0 z-10 bg-white py-3" id="project-bar">
+    <div class="sticky top-0 z-10 bg-paper py-3" id="project-bar">
       <div class="wrap">
         <div role="tablist" aria-label={home.projects} class="flex w-full overflow-hidden rounded-lg border-3 sm:w-fit">
           {
@@ -23,7 +23,7 @@ const projects = (await getCollection('projects', ({ id, data }) => id.startsWit
                 aria-controls={`panel-${key}`}
                 aria-selected={i === 0 ? 'true' : 'false'}
                 tabindex={i === 0 ? 0 : -1}
-                class="flex-1 cursor-pointer px-7 py-2.5 text-xl font-black tracking-[-0.02em] not-first:border-l-3 focus-visible:-outline-offset-4 aria-selected:bg-accent sm:flex-none"
+                class="flex-1 cursor-pointer px-7 py-2.5 text-xl font-black tracking-[-0.02em] border-ink not-first:border-l-3 focus-visible:-outline-offset-4 aria-selected:bg-accent aria-selected:text-on-accent sm:flex-none"
               >
                 {project.data.title}
               </button>

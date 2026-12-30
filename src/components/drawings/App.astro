@@ -4,21 +4,21 @@ const bars = [62, 98, 82, 138, 176];
 const buttons = [906, 1027, 1148];
 ---
 
-<svg viewBox="20 10 1290 632" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M310 619L88 553Q36 536 36 484V312Q36 224 142 208L1050 104Q1080 101 1106 112L1222 176L1200 420Z" fill="#fff"/>
+<svg viewBox="20 10 1290 632" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M310 619L88 553Q36 536 36 484V312Q36 224 142 208L1050 104Q1080 101 1106 112L1222 176L1200 420Z" fill="var(--color-paper)"/>
   <path d="M70 238L280 298"/>
   <path d="M95 357L190 392M95 409L190 444M95 461L190 496"/>
   <g transform="matrix(1 -.117 0 1 0 0)">
-    <rect x="252" y="326" width="1036" height="331" rx="62" fill="#fff"/>
+    <rect x="252" y="326" width="1036" height="331" rx="62" fill="var(--color-paper)"/>
     <rect x="330" y="376" width="517" height="235" rx="42"/>
-    <g fill="#ff9100" stroke="none">
+    <g fill="var(--color-accent)" stroke="none">
       {bars.map((h, i) => <rect class="bar" style={`--n:${i}`} x={396 + i * 82} y={582 - h} width="56" height={h} />)}
     </g>
     {buttons.map((x) => <rect x={x} y="498" width="88" height="77" rx="20" />)}
   </g>
   <g class="pencil">
-    <path d="M697 182L785 121L1078 34Q1112 28 1121 62Q1128 92 1094 103L812 186Z" fill="#fff"/>
+    <path d="M697 182L785 121L1078 34Q1112 28 1121 62Q1128 92 1094 103L812 186Z" fill="var(--color-paper)"/>
     <path d="M785 121Q806 146 800 184M1046 44Q1064 72 1062 110" stroke-width="13"/>
-    <path d="M697 182L737 154L742 183Z" fill="#111" stroke-width="8"/>
+    <path d="M697 182L737 154L742 183Z" fill="var(--color-line)" stroke-width="8"/>
   </g>
 </svg>

@@ -14,6 +14,7 @@ const machine = await page.locator('[data-machine=app]').first().innerHTML();
 await page.setContent(`
   <style>
     @font-face { font-family: Figtree; font-weight: 300 900; src: url(data:font/woff2;base64,${font}); }
+    :root { --color-paper: #fff; --color-line: #111; --color-accent: #ff9100; }
     body { margin: 0; padding: 64px 72px; color: #111; background: #fff; font-family: Figtree; }
     h1 { margin: 0; font-size: 100px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
     p { margin: 20px 0 0; font-size: 38px; font-weight: 500; }

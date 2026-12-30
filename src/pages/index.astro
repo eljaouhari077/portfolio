@@ -3,6 +3,7 @@ import AiSteps from '../components/AiSteps.astro';
 import Badge from '../components/Badge.astro';
 import EmailLink from '../components/EmailLink.astro';
 import Projects from '../components/Projects.astro';
+import ThemeButton from '../components/ThemeButton.astro';
 import ToolPicker from '../components/ToolPicker.astro';
 import { home } from '../copy/en';
 import Page from '../layouts/Page.astro';
@@ -11,9 +12,9 @@ import { cv, github, linkedin } from '../site';
 
 <Page title={home.title} description={home.description}>
   <header class="wrap grid grid-cols-[1fr_auto] items-start gap-x-6 pt-7 sm:pt-9 lg:grid-cols-[1fr_auto_auto]">
-    <div>
-      <p class="text-xl leading-tight font-black tracking-[-0.02em]">{home.name}</p>
-      <p class="text-balance">{home.role}</p>
+    <div class="max-lg:contents">
+      <p class="text-xl leading-tight font-black tracking-[-0.02em] max-lg:self-center">{home.name}</p>
+      <p class="text-balance max-lg:order-1 max-lg:col-span-2 max-lg:mt-1">{home.role}</p>
     </div>
     <nav
       aria-label={home.nav.label}
@@ -27,7 +28,10 @@ import { cv, github, linkedin } from '../site';
       <a class="nav-link" href="#tools">{home.nav.tools}</a>
       <a class="nav-link" href="#contact">{home.nav.contact}</a>
     </nav>
-    <a class="button hover:bg-accent" href={cv} target="_blank" rel="noopener" aria-label={home.nav.cvLabel}>{home.nav.cv}</a>
+    <div class="flex gap-2">
+      <ThemeButton />
+      <a class="button hover:bg-accent hover:text-on-accent" href={cv} target="_blank" rel="noopener" aria-label={home.nav.cvLabel}>{home.nav.cv}</a>
+    </div>
   </header>
   <main>
     <h1 class="wrap pt-12 text-[clamp(40px,8vw,94px)] leading-none sm:pt-20">{home.headline}</h1>
@@ -43,7 +47,7 @@ import { cv, github, linkedin } from '../site';
           <p class="mt-7 max-w-[34em]">{home.availability}</p>
           <p class="mt-3 max-w-[34em]">{home.contact.text}</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3">
-            <a class="button hover:bg-accent" href={cv} target="_blank" rel="noopener">{home.contact.cv}</a>
+            <a class="button hover:bg-accent hover:text-on-accent" href={cv} target="_blank" rel="noopener">{home.contact.cv}</a>
             <div class="flex gap-8 max-sm:basis-full">
               <a class="link" href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
               <a class="link" href={github} target="_blank" rel="noopener">GitHub</a>

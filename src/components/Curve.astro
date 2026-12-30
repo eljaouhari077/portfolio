@@ -6,14 +6,15 @@ interface Props {
 }
 const { toRight, from: above } = Astro.props;
 const [from, to] = toRight ? [25, 75] : [75, 25];
-const page = { shapes: ['M-13 -16h26v32h-26z'], lines: 'M-6 -7h12M-6 0h12M-6 7h6', fill: '#fff' };
+const accent = 'var(--color-accent)';
+const page = { shapes: ['M-13 -16h26v32h-26z'], lines: 'M-6 -7h12M-6 0h12M-6 7h6', fill: 'var(--color-paper)' };
 const things: Record<string, { shapes: string[]; lines?: string; fill: string }> = {
-  app: { shapes: ['M-17 13V3h9v10zM-4 13V-5h9v18zM9 13V-14h9v27z'], fill: '#ff9100' },
-  billing: { shapes: ['M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0z'], lines: 'M0 -8V8', fill: '#ff9100' },
+  app: { shapes: ['M-17 13V3h9v10zM-4 13V-5h9v18zM9 13V-14h9v27z'], fill: accent },
+  billing: { shapes: ['M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0z'], lines: 'M0 -8V8', fill: accent },
   publishing: page,
-  ai: { shapes: ['M-19 13v-26h13l5 6h20v20z'], fill: '#ff9100' },
-  integrations: { shapes: ['M-13 -8h26v13h-26z'], lines: 'M-7 5v9M7 5v9M0 -8v-9', fill: '#fff' },
-  access: { shapes: ['M-4 0h8v5l5 3l-5 3l4 4l-8 7l-4 -4z', 'M-12 -11a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z', 'M-3 -13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z'], fill: '#fff' },
+  ai: { shapes: ['M-19 13v-26h13l5 6h20v20z'], fill: accent },
+  integrations: { shapes: ['M-13 -8h26v13h-26z'], lines: 'M-7 5v9M7 5v9M0 -8v-9', fill: 'var(--color-paper)' },
+  access: { shapes: ['M-4 0h8v5l5 3l-5 3l4 4l-8 7l-4 -4z', 'M-12 -11a12 12 0 1 0 24 0a12 12 0 1 0 -24 0z', 'M-3 -13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z'], fill: 'var(--color-paper)' },
   seera: page,
 };
 const thing = things[above];
@@ -22,9 +23,9 @@ if (!thing) throw new Error(`Nothing to pass on from "${above}"`);
 
 <div class="curve h-16 sm:h-24" aria-hidden="true">
   {/* Without JavaScript this simple line stays. The script redraws it to reach both drawings. */}
-  <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path data-line d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} vector-effect="non-scaling-stroke"></path>
-    <g data-thing data-rolls={above === 'billing' ? '' : undefined} style="display:none">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path data-line d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} stroke="var(--color-ink)" vector-effect="non-scaling-stroke"></path>
+    <g data-thing stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} data-rolls={above === 'billing' ? '' : undefined} style="display:none">
       {thing.shapes.map((d) => <path d={d} fill={thing.fill} />)}
       {thing.lines && <path d={thing.lines} />}
     </g>

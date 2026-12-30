@@ -12,8 +12,8 @@ const path = scenario.path.map(({ at, ...stop }) => ({ ...stop, step: steps.find
 ---
 
 <div class="break grid gap-x-16 md:grid-cols-2" data-path={JSON.stringify(path)}>
-  <div class="break-bar sticky top-18 z-[5] bg-white pt-3 pb-3 md:top-32 md:self-start md:py-0">
-    <button type="button" class="button bg-accent text-lg">{scenario.button}</button>
+  <div class="break-bar sticky top-18 z-[5] bg-paper pt-3 pb-3 md:top-32 md:self-start md:py-0">
+    <button type="button" class="button bg-accent text-lg text-on-accent">{scenario.button}</button>
     <p aria-live="polite" class="mt-3 min-h-[3.9em] max-w-[24em] leading-snug font-bold sm:text-2xl sm:leading-snug">
       {scenario.hint}
     </p>

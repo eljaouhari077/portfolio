@@ -3,17 +3,17 @@
 const ridges = [235, 280, 328, 376, 421].map((y) => ({ y, x: 835 + 94 * Math.sqrt(1 - ((y - 328) / 130) ** 2) }));
 ---
 
-<svg viewBox="14 12 996 496" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M205 488L78 428Q31 404 31 350V152Q31 84 110 77L655 30Q688 27 714 42L812 98Q840 116 840 150L800 430Z" fill="#fff"/>
+<svg viewBox="14 12 996 496" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M205 488L78 428Q31 404 31 350V152Q31 84 110 77L655 30Q688 27 714 42L812 98Q840 116 840 150L800 430Z" fill="var(--color-paper)"/>
   <path d="M52 104L192 184"/>
   <g transform="matrix(1 -.1 0 1 0 0)">
-    <rect x="175" y="194" width="665" height="318" rx="52" fill="#fff"/>
+    <rect x="175" y="194" width="665" height="318" rx="52" fill="var(--color-paper)"/>
     <rect x="362" y="266" width="54" height="178" rx="27"/>
     <rect x="584" y="266" width="54" height="178" rx="27"/>
   </g>
   <g class="coin">
-    <path d="M835 198H897A94 130 0 0 1 897 458H835Z" fill="#ff9100"/>
-    {ridges.map(({ y, x }) => <path d={`M${x} ${y}H${x + 62}`} stroke-width="11" stroke-linecap="butt"/>)}
-    <ellipse cx="835" cy="328" rx="94" ry="130" fill="#ff9100"/>
+    <path d="M835 198H897A94 130 0 0 1 897 458H835Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
+    {ridges.map(({ y, x }) => <path d={`M${x} ${y}H${x + 62}`} stroke="var(--color-on-accent)" stroke-width="11" stroke-linecap="butt"/>)}
+    <ellipse cx="835" cy="328" rx="94" ry="130" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
   </g>
 </svg>

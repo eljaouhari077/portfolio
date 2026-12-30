@@ -31,12 +31,12 @@ const track = (lane: number, i: number) => {
   return `${start}${back}L${p(end, lane)}`;
 };
 const stops = (i: number) => [
-  { along: fails, word: words.fails, width: 44, fill: '#ff9100' },
-  { along: passes, word: words.passes, width: 57, fill: '#111', color: '#fff' },
+  { along: fails, word: words.fails, width: 44, fill: 'var(--color-accent)', color: 'var(--color-on-accent)' },
+  { along: passes, word: words.passes, width: 57, fill: 'var(--color-ink)', stroke: 'var(--color-ink)', color: 'var(--color-paper)' },
   i === sentBack
-    ? { along: review, word: words.problem[short], width: down ? 60 : 82, fill: '#ff9100' }
-    : { along: review, word: words.reviewed[short], width: down ? 60 : 78, fill: '#fff' },
-  { along: works, word: words.works, width: 57, fill: '#fff', last: true },
+    ? { along: review, word: words.problem[short], width: down ? 60 : 82, fill: 'var(--color-accent)', color: 'var(--color-on-accent)' }
+    : { along: review, word: words.reviewed[short], width: down ? 60 : 78, fill: 'var(--color-paper)' },
+  { along: works, word: words.works, width: 57, fill: 'var(--color-paper)', last: true },
 ];
 const card = 'M-59 -24h106l12 12v36h-118z';
 const plan = at(down ? 60 : 62, middle);
@@ -49,37 +49,37 @@ const landed = (lane: number) => (down ? `translate(${lane - lift} ${passes + 20
   data-tracks={down ? 'down' : 'across'}
   viewBox={down ? '0 0 136 1080' : '0 0 1080 302'}
   fill="none"
-  stroke="#111"
+  stroke="var(--color-line)"
   stroke-width="3"
   stroke-linejoin="round"
   aria-hidden="true"
 >
-  {lanes.map((lane, i) => <path d={track(lane, i)} stroke="#ddd" />)}
+  {lanes.map((lane, i) => <path d={track(lane, i)} stroke="var(--color-faint)" />)}
   {
     lanes.map((lane, i) => {
       const split = at(down ? 223 : 248, lane);
       const ship = at(end, lane);
       return (
         <g data-lane>
-          <path data-track d={track(lane, i)} />
+          <path data-track d={track(lane, i)} stroke="var(--color-ink)" />
           <g transform={`translate(${split.x} ${split.y})`}>
-            {down ? <rect x="-11" y="-15" width="22" height="30" rx="3" fill="#fff" /> : <><path d={card} fill="#fff" /><text y="5">{words.tickets[i]}</text></>}
+            {down ? <rect x="-11" y="-15" width="22" height="30" rx="3" fill="var(--color-paper)" /> : <><path d={card} fill="var(--color-paper)" /><text y="5">{words.tickets[i]}</text></>}
           </g>
-          {stops(i).map(({ along, word, width, fill, color, last }) => {
+          {stops(i).map(({ along, word, width, fill, stroke, color, last }) => {
             const { x, y } = at(along, lane);
             return (
               <g data-stop={along} data-last={last} transform={`translate(${x} ${y})`}>
-                <rect x={-width / 2} y="-13" width={width} height="26" rx="4" fill={fill} />
+                <rect x={-width / 2} y="-13" width={width} height="26" rx="4" fill={fill} stroke={stroke} />
                 <text y="5" style={color && `fill:${color}`}>{word}</text>
               </g>
             );
           })}
           <g data-stop={end - 2} data-last transform={`translate(${ship.x} ${ship.y})`}>
-            {down ? <rect x="-29" y="-15" width="58" height="30" rx="3" fill="#ff9100" /> : <path d={card} fill="#ff9100" />}
-            <text y="5">{words.shipped}</text>
+            {down ? <rect x="-29" y="-15" width="58" height="30" rx="3" fill="var(--color-accent)" /> : <path d={card} fill="var(--color-accent)" />}
+            <text y="5" style="fill:var(--color-on-accent)">{words.shipped}</text>
           </g>
-          {i === sentBack && <path data-arrow d="M-7 -8L5 0L-7 8z" fill="#111" transform={landed(lane)} />}
-          <path data-ticket d="M-9 -13h13l7 7v19h-20z" fill="#fff" />
+          {i === sentBack && <path data-arrow d="M-7 -8L5 0L-7 8z" fill="var(--color-ink)" stroke="var(--color-ink)" transform={landed(lane)} />}
+          <path data-ticket d="M-9 -13h13l7 7v19h-20z" fill="var(--color-paper)" />
         </g>
       );
     })
@@ -88,13 +88,13 @@ const landed = (lane: number) => (down ? `translate(${lane - lift} ${passes + 20
     {
       words.plans.slice(0, 2).map((name, i) => (
         <g transform={`translate(${-60 + i * 21} ${-62 + i * 23})`}>
-          <rect width="80" height="80" rx="4" fill="#fff" />
+          <rect width="80" height="80" rx="4" fill="var(--color-paper)" />
           <text x="16" y="17" style="font-size:13px">{name}</text>
           <path d="M5 13H27" stroke-width="2" />
         </g>
       ))
     }
-    <rect x="-18" y="-16" width="78" height="78" rx="4" fill="#ff9100" />
-    <text x="21" y="33" style="font-size:28px;font-weight:900">{words.plans[2]}</text>
+    <rect x="-18" y="-16" width="78" height="78" rx="4" fill="var(--color-accent)" />
+    <text x="21" y="33" style="font-size:28px;font-weight:900;fill:var(--color-on-accent)">{words.plans[2]}</text>
   </g>
 </svg>

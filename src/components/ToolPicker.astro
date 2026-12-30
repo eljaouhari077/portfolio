@@ -16,7 +16,7 @@ const names = (ids: string[]) =>
       tools.list.map((tool, i) => (
         <button
           type="button"
-          class="button aria-pressed:bg-accent"
+          class="button aria-pressed:bg-accent aria-pressed:text-on-accent"
           aria-pressed={i === 0 ? 'true' : 'false'}
           data-tool
           data-places={tool.places.join(' ')}

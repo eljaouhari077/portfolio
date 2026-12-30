@@ -1,0 +1,94 @@
+---
+// One plan splits into tickets, and each ticket follows its own track to Ship. Drawn finished; src/scripts/tracks.ts plays it.
+import { home } from '../copy/en';
+
+interface Props {
+  /** Top to bottom, for narrow screens. */
+  down?: boolean;
+}
+const { down = false } = Astro.props;
+const words = home.ai.tracks;
+const short = down ? 1 : 0;
+
+// Every step is 180 long, like the text beside it.
+const [fails, passes, review, turn, works, end] = [400, 456, 600, 652, 790, 966];
+const lanes = down ? [36, 100] : [40, 114, 188, 262];
+const middle = down ? 68 : 151;
+const lift = down ? 26 : 34;
+const sentBack = 1;
+
+const at = (along: number, across: number) => (down ? { x: across, y: along } : { x: along, y: across });
+const p = (along: number, across: number) => {
+  const { x, y } = at(along, across);
+  return `${x} ${y}`;
+};
+const track = (lane: number, i: number) => {
+  const start = `M${p(122, middle)}C${p(160, middle)} ${p(150, lane)} ${p(190, lane)}`;
+  const back =
+    i === sentBack
+      ? `L${p(turn, lane)}C${p(turn + 32, lane)} ${p(turn + 26, lane - lift)} ${p(turn - 14, lane - lift)}L${p(passes + 6, lane - lift)}C${p(passes - 34, lane - lift)} ${p(passes - 34, lane)} ${p(passes, lane)}`
+      : '';
+  return `${start}${back}L${p(end, lane)}`;
+};
+const stops = (i: number) => [
+  { along: fails, word: words.fails, width: 44, fill: '#ff9100' },
+  { along: passes, word: words.passes, width: 57, fill: '#111', color: '#fff' },
+  i === sentBack
+    ? { along: review, word: words.problem[short], width: down ? 60 : 82, fill: '#ff9100' }
+    : { along: review, word: words.reviewed[short], width: down ? 60 : 78, fill: '#fff' },
+  { along: works, word: words.works, width: 57, fill: '#fff', last: true },
+];
+const card = 'M-59 -24h106l12 12v36h-118z';
+const plan = at(down ? 69 : 61, middle);
+const arrow = at(540, lanes[sentBack] - lift);
+---
+
+<svg
+  class="tracks"
+  data-tracks={down ? 'down' : 'across'}
+  viewBox={down ? '0 0 136 1080' : '0 0 1080 302'}
+  fill="none"
+  stroke="#111"
+  stroke-width="3"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {lanes.map((lane, i) => <path d={track(lane, i)} stroke="#ddd" />)}
+  {
+    lanes.map((lane, i) => {
+      const split = at(down ? 223 : 248, lane);
+      const ship = at(end, lane);
+      return (
+        <g data-lane>
+          <path data-track d={track(lane, i)} />
+          {i === sentBack && (
+            <path data-stop="540" data-last d={down ? 'M-6 4L0 -4L6 4' : 'M4 -6L-4 0L4 6'} transform={`translate(${arrow.x} ${arrow.y})`} />
+          )}
+          <g transform={`translate(${split.x} ${split.y})`}>
+            {down ? <rect x="-11" y="-15" width="22" height="30" rx="3" fill="#fff" /> : <><path d={card} fill="#fff" /><text y="5">{words.tickets[i]}</text></>}
+          </g>
+          {stops(i).map(({ along, word, width, fill, color, last }) => {
+            const { x, y } = at(along, lane);
+            return (
+              <g data-stop={along} data-last={last} transform={`translate(${x} ${y})`}>
+                <rect x={-width / 2} y="-13" width={width} height="26" rx="4" fill={fill} />
+                <text y="5" style={color && `fill:${color}`}>{word}</text>
+              </g>
+            );
+          })}
+          <g data-stop={end - 2} data-last transform={`translate(${ship.x} ${ship.y})`}>
+            {down ? <rect x="-29" y="-15" width="58" height="30" rx="3" fill="#ff9100" /> : <path d={card} fill="#ff9100" />}
+            <text y="5">{words.shipped}</text>
+          </g>
+          <path data-ticket d="M-9 -13h13l7 7v19h-20z" fill="#fff" />
+        </g>
+      );
+    })
+  }
+  <g transform={`translate(${plan.x} ${plan.y}) scale(${down ? 0.78 : 1} ${down ? 0.9 : 1})`}>
+    <rect x="-60" y="-62" width="120" height="124" rx="4" fill="#fff" />
+    <path d="M-42 -36H42M-42 -12H14M-42 38H8" stroke-width="5" />
+    <path d="M-49 -7L23 -17" />
+    <path d="M-42 13H34" stroke="#ff9100" stroke-width="9" />
+  </g>
+</svg>

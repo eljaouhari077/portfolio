@@ -13,15 +13,33 @@ export const home = {
   projects: 'Professional projects',
   ai: {
     title: 'How I work with AI',
-    intro: 'I use Claude Code, Codex and Antigravity to write and review code. I decide what ships.',
-    me: 'Me',
+    intro: 'I use Claude Code, Codex and Antigravity. I decide what ships.',
     steps: [
-      { title: 'Question the plan', who: 'Me and AI', text: 'Before any code, AI challenges my plan and looks for weak points. I make the decisions.' },
-      { title: 'Write the spec', who: 'Me and AI', text: 'The spec says what the feature must do. Everything after that is checked against it.' },
-      { title: 'Split and build', who: 'Me and AI', text: 'The work is split into small changes, each with its own tests, so it stays easy to review.' },
-      { title: 'Test and review', who: 'AI', text: 'The tests run again, then different models review the code against the spec.' },
-      { title: 'Check the risky parts', who: 'Me', text: 'I check payments, permissions and private data myself. When a mistake comes back, I turn it into an automatic check.' },
+      { title: 'Plan', text: 'I set the requirements and the base architecture. Then AI questions me until the plan holds up.' },
+      { title: 'Split', text: 'I break the plan into small tickets that are easy to review.' },
+      { title: 'Build', text: 'For each ticket, AI writes failing tests first, then the code that makes them pass.' },
+      { title: 'Review', text: 'Several other models check the change against the spec and the rest of the app.' },
+      { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.' },
+      { title: 'Ship', text: 'I review the change and test the risky parts myself, especially anything I can\'t undo.' },
     ],
+    // The small phone drawing has room for one short word per stop.
+    tracks: {
+      tickets: ['Choose columns', 'Create the file', 'Email the link', 'Delete old files'],
+      fails: 'fails',
+      passes: 'passes',
+      reviewed: ['3 reviews', 'fine'],
+      problem: ['1 problem', 'problem'],
+      works: 'works',
+      shipped: 'shipped',
+    },
+    regular: {
+      title: 'From time to time',
+      jobs: [
+        { title: 'Improve the architecture', text: 'I ask AI which parts of the code are getting hard to change, then choose what to improve.' },
+        { title: 'Audit the security', text: 'An agent checks the whole codebase for problems with sign-in, permissions and private data.' },
+        { title: 'Learn from past sessions', text: 'When AI keeps making the same mistake, I add an automatic check and remove the written rule it replaces.' },
+      ],
+    },
   },
   tools: {
     title: 'Pick a tool',

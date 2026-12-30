@@ -1,27 +1,42 @@
 ---
 import { home } from '../copy/en';
+import Tracks from './Tracks.astro';
 
 const { ai } = home;
 ---
 
-<section id="working-with-ai" class="wrap mt-28 grid scroll-mt-8 gap-12 sm:mt-40 lg:grid-cols-[5fr_7fr]">
-  <div class="lg:sticky lg:top-16 lg:self-start">
-    <h2>{ai.title}</h2>
-    <p class="mt-5 max-w-[30em]">{ai.intro}</p>
+<section id="working-with-ai" class="wrap mt-28 scroll-mt-8 sm:mt-40">
+  <h2>{ai.title}</h2>
+  <p class="mt-5">{ai.intro}</p>
+  <div class="mt-10 grid grid-cols-[136px_1fr] gap-x-3 min-[380px]:gap-x-5 lg:block">
+    <div class="max-lg:hidden"><Tracks /></div>
+    <div class="lg:hidden"><Tracks down /></div>
+    <ol class="lg:mt-6 lg:grid lg:grid-cols-6 lg:border-t-3 lg:pt-4">
+      {
+        ai.steps.map((step) => (
+          <li class="max-lg:h-[180px] lg:pr-5">
+            <h3 class="text-2xl min-[380px]:text-[28px]">{step.title}</h3>
+            <p class="mt-2 max-w-[30em] text-sm leading-[1.4] min-[380px]:text-base">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
-  <ol>
-    {
-      ai.steps.map((step) => (
-        <li class="grid gap-x-10 gap-y-3 border-t-3 pt-5 pb-10 sm:grid-cols-2 sm:pb-12">
-          <div>
-            <h3 class="text-[clamp(24px,3vw,30px)]">{step.title}</h3>
-            <p class="mt-2 font-bold">
-              <span class:list={[step.who === ai.me && 'rounded-sm bg-accent px-2 py-0.5']}>{step.who}</span>
-            </p>
-          </div>
-          <p class="max-w-[34em]">{step.text}</p>
-        </li>
-      ))
-    }
-  </ol>
+  <div class="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-[5fr_7fr] lg:gap-12">
+    <h3 class="text-[34px]">{ai.regular.title}</h3>
+    <ul class="grid gap-7">
+      {
+        ai.regular.jobs.map((job) => (
+          <li>
+            <h4 class="text-[21px]">{job.title}</h4>
+            <p class="mt-1 max-w-[34em]">{job.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>
+
+<script>
+  import '../scripts/tracks';
+</script>

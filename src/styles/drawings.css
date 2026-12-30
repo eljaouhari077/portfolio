@@ -265,3 +265,23 @@
     transform: translateY(-215px);
   }
 }
+
+/* The tickets in "How I work with AI". */
+.tracks {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.tracks text {
+  fill: var(--color-ink);
+  stroke: none;
+  font: 700 14.5px var(--font-sans);
+  text-anchor: middle;
+}
+.tracks[data-tracks='down'] text {
+  font-size: 13px;
+}
+.tracks .later,
+.tracks [data-ticket]:not(.riding) {
+  visibility: hidden;
+}

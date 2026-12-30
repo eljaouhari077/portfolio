@@ -178,7 +178,7 @@
   align-self: center;
   container-type: inline-size;
 }
-/* Sized to the picture, so the lines break in the same places on every screen. */
+/* Sized to the picture, so the lines break in about the same places on every screen. */
 .ai-post {
   position: relative;
   width: 13.5em;

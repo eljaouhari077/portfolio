@@ -5,7 +5,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     const seera = page.getByRole('tab', { name: 'Seera' });
-    await expect(page.getByRole('tabpanel')).toContainText('social media scheduling');
+    await expect(page.getByRole('tabpanel')).toContainText('scheduling social media posts');
 
     await page.getByRole('heading', { name: 'Keeping it running' }).evaluate((h) => h.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(seera).toBeInViewport({ ratio: 1 });

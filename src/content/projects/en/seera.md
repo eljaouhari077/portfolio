@@ -6,5 +6,5 @@ demo: true
 parts:
   - title: The resume builder
     drawing: seera
-    text: "Built an editor that let people import a resume, see changes as they typed and get suggestions before exporting it as a PDF or Word document."
+    text: "The editor where people wrote their resumes. They could start from an old PDF, pick a template and see it change as they typed. A score showed what to improve before they downloaded it."
 ---

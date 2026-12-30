@@ -1,28 +1,28 @@
 ---
 title: Hypefury
-summary: A social media scheduling app with 100,000+ registered users and 10,000+ subscriptions. Worked on Hypefury from 2019 to 2026. Became a senior engineer in 2023 and owned much of the architecture.
+summary: An app for scheduling social media posts, with 100,000+ registered users and 10,000+ subscriptions. I worked on it from 2019 to 2026 and owned much of the architecture.
 order: 1
 website: https://hypefury.com
 parts:
   - title: User interface
     drawing: app
-    text: "Built core parts of the interface, including post analytics and one inbox for messages and mentions. Teams could see schedule changes as they happened."
+    text: "I worked on core parts of the app, where users planned posts, answered messages and checked their results. Changes showed up live for the whole team."
   - title: Billing
     drawing: billing
-    text: "Built a billing system with Stripe and Paddle. Subscriptions stayed accurate even when payment updates arrived twice or out of order."
+    text: "Plans and payments with Stripe and Paddle: checkout, plan changes, cancellations and team seats. I also took care of the work behind it, from payment updates to supporting two providers at once."
   - title: Publishing
     drawing: publishing
-    text: "Built the system that published thousands of posts a day across six social networks. An outage on one network didn't hold up the others."
+    text: "I built the system that published thousands of posts a day to six social networks. It covered everything from scheduling and media to recovering from failures."
   - title: AI writing
     drawing: ai
-    text: "Built a writing tool that used each person's past posts as examples for new drafts. Users chose what to edit and publish."
+    text: "An AI tool that wrote new posts in each user's own style. I worked on the search through their past posts, the prompts, the drafts and the length checks."
   - title: Integrations
     drawing: integrations
-    text: "Built most of Hypefury's integrations with X, LinkedIn, Instagram, Threads, Bluesky and TikTok. Users could schedule posts for all six from one place."
+    text: "I did most of the work connecting Hypefury to X, LinkedIn, Instagram, Threads, Bluesky and TikTok: account login, publishing, media uploads and analytics."
   - title: Team access
     drawing: access
-    text: "Built an approval process so writers could prepare posts while account owners kept the final say."
+    text: "I created a way for people to share one account safely. Managers could run it day to day, while writers could only suggest posts for the owner to approve."
   - title: Keeping it running
     drawing: production
-    text: "Handled production incidents and repaired customer data while on call. Set up error tracking and automated checks that blocked releases when tests failed."
+    text: "Kept Hypefury running for its customers. When something broke, I found the cause, fixed it and repaired any affected data. I also set up the alerts and tests that caught problems early."
 ---

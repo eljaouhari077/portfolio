@@ -185,6 +185,7 @@ test('the networks and the time the visitor picks are used in the next steps', a
   const held = story(page, 'publishing').locator('.station-row.station-held');
   await story(page, 'publishing').locator('.station-raise:visible').click();
   await expect(held.getByText('Sent')).toHaveCSS('opacity', '0');
+  await watch(page, 'publishing');
   await expect(held.getByText('Sent')).toHaveCSS('opacity', '1', { timeout: 2500 });
 });
 

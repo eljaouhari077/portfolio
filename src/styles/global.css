@@ -83,6 +83,16 @@
   }
 }
 
+/* The pen, while the text about a tool is being written. */
+.writing > :first-child::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 1.2em;
+  margin-left: 2px;
+  background: var(--color-accent);
+}
+
 /* A project told as steps on one line, for projects with a single drawing. */
 .steps li {
   position: relative;

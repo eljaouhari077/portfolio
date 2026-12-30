@@ -22,3 +22,15 @@ test('the navigation reaches every section it names, and the CV opens', async ({
   const cv = await request.get((await page.getByRole('link', { name: 'CV (PDF)' }).getAttribute('href'))!);
   expect(cv.headers()['content-type']).toContain('application/pdf');
 });
+
+test('the text about a tool is written out, and picking another one starts over', async ({ page }) => {
+  await page.goto('/');
+  const written = page.locator('#tool-text > :first-child');
+  await page.getByRole('button', { name: 'Docker' }).click();
+  await page.getByRole('button', { name: 'Google Cloud' }).click();
+  expect((await written.textContent())!.length).toBeLessThan(40);
+  await expect(written).toHaveText('I used Google Cloud and Firebase for live updates, access control and production monitoring.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: 'Docker' }).click();
+  expect(await written.textContent()).toBe('I ran browser tests in Docker.');
+});

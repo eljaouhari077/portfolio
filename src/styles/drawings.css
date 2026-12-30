@@ -107,16 +107,21 @@
   }
 }
 
-.lamp {
-  opacity: 0;
+/* Integrations: the app sends its post, and it arrives on one screen after the other. */
+.sender,
+.sent {
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.go .lamp {
-  animation: lamp 0.7s calc(var(--n) * 0.16s) both;
+.go .sender {
+  animation: sender 0.35s ease-in-out;
 }
-@keyframes lamp {
-  30%,
-  70% {
-    opacity: 1;
+.go .sent {
+  animation: pop 0.35s calc(0.25s + var(--n) * 0.12s) both cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes sender {
+  50% {
+    transform: scale(1.06);
   }
 }
 

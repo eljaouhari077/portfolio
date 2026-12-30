@@ -9,7 +9,7 @@ const joints: Record<string, { top: number; bottom: number }> = {
   publishing: { top: 0.439, bottom: 0.958 },
   ai: { top: 0.336, bottom: 0.907 },
   integrations: { top: 0.323, bottom: 0.78 },
-  access: { top: 0.018, bottom: 0.982 },
+  access: { top: 0.123, bottom: 0.929 },
   production: { top: 0.228, bottom: 0.527 },
   seera: { top: 0.02, bottom: 0.971 },
 };

@@ -1,12 +1,25 @@
 ---
-const shaft = 'M264 280V452L292 478L332 438L310 416L332 396L310 376V362L332 350V280';
+// One row per person, from the most rights to the fewest. The front is drawn square, then slanted as a whole.
+const rights = [3, 2, 1];
+const switches = rights.flatMap((given, row) => [0, 1, 2].map((i) => ({ x: 446 + i * 264, y: 236 + row * 160, on: i < given })));
+const order = switches.filter(({ on }) => on);
 ---
 
-<svg viewBox="14 12 1126 590" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <rect x="32" y="30" width="1090" height="554" rx="82" fill="var(--color-paper)"/>
-  <rect x="92" y="86" width="968" height="442" rx="40"/>
-  <circle cx="1001" cy="320" r="26"/>
-  <g class="key k0"><path d={shaft}/><circle cx="294" cy="214" r="78" fill="var(--color-paper)"/><circle cx="294" cy="190" r="21" fill="var(--color-line)" stroke="none"/></g>
-  <g class="key k1"><path transform="translate(270)" d={shaft}/><rect x="484" y="147" width="162" height="136" rx="30" fill="var(--color-paper)"/><circle cx="565" cy="198" r="16"/></g>
-  <g class="key k2"><path transform="translate(535)" d={shaft}/><path d="M790 283A44 44 0 1 1 786 195A46 46 0 1 1 872 195A44 44 0 1 1 868 283Z" fill="var(--color-paper)"/></g>
+<svg viewBox="112 -10 1166 660" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g transform="matrix(1 -.117 0 1 0 0)">
+    <path d="M227 670L157 634A50 50 0 0 1 130 590V210A50 50 0 0 1 180 160H1140A50 50 0 0 1 1163 166L1233 202Z" fill="var(--color-paper)"/>
+    <rect x="200" y="196" width="1060" height="480" rx="50" fill="var(--color-paper)"/>
+    <path d="M200 356H1260M200 516H1260" stroke-width="11"/>
+    {rights.map((_, row) => (
+      <g transform={`translate(310 ${270 + row * 160})`} stroke-width="11"><path d="M-44 63Q-44 17 0 17T44 63Z"/><circle cy="-15" r="28"/></g>
+    ))}
+    {switches.map(({ x, y }) => <g><rect x={x} y={y} width="196" height="84" rx="42"/><circle cx={x + 42} cy={y + 42} r="24" stroke-width="13"/></g>)}
+    {order.map(({ x, y }, i) => (
+      <g class="right" style={`--n:${i}`} stroke="var(--color-on-accent)">
+        {/* The orange goes inside the outline, so nothing shows around it in the dark theme. */}
+        <rect x={x + 7} y={y + 7} width="182" height="70" rx="35" fill="var(--color-accent)" stroke="none"/>
+        <circle class="knob" cx={x + 154} cy={y + 42} r="24" fill="var(--color-paper)" stroke-width="13"/>
+      </g>
+    ))}
+  </g>
 </svg>

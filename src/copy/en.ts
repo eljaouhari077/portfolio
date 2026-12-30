@@ -38,7 +38,7 @@ export const home = {
       jobs: [
         { title: 'Improve the architecture', text: 'I keep the architecture simple. With AI, I find where it\'s getting tangled and restructure it.' },
         { title: 'Audit the security', text: 'I go through the whole codebase with AI, looking for security holes, and fix what we find.' },
-        { title: 'Learn from past sessions', text: 'When AI keeps making the same mistake, I add an automatic check and remove the written rule it replaces.' },
+        { title: 'Learn from past sessions', text: 'I look back at past AI sessions to improve the workflow. When a mistake keeps coming back, I add a deterministic check, like a test or a CI rule, so catching it doesn\'t depend on AI.' },
       ],
     },
   },

@@ -10,7 +10,7 @@ const accent = 'var(--color-accent)';
 const page = { shapes: ['M-13 -16h26v32h-26z'], lines: 'M-6 -7h12M-6 0h12M-6 7h6', fill: 'var(--color-paper)' };
 const things: Record<string, { shapes: string[]; lines?: string; fill: string }> = {
   app: { shapes: ['M-17 13V3h9v10zM-4 13V-5h9v18zM9 13V-14h9v27z'], fill: accent },
-  billing: { shapes: ['M-16 0a16 16 0 1 0 32 0a16 16 0 1 0 -32 0z'], lines: 'M0 -8V8', fill: accent },
+  billing: { shapes: ['M-15 -12h30a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-30a4 4 0 0 1 -4 -4v-16a4 4 0 0 1 4 -4z'], lines: 'M-19 -4h38M6 5h6', fill: accent },
   publishing: page,
   ai: { shapes: ['M-19 13v-26h13l5 6h20v20z'], fill: accent },
   integrations: { shapes: ['M-13 -8h26v13h-26z'], lines: 'M-7 5v9M7 5v9M0 -8v-9', fill: 'var(--color-paper)' },
@@ -25,7 +25,7 @@ if (!thing) throw new Error(`Nothing to pass on from "${above}"`);
   {/* Without JavaScript this simple line stays. The script redraws it to reach both drawings. */}
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path data-line d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} stroke="var(--color-ink)" vector-effect="non-scaling-stroke"></path>
-    <g data-thing stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} data-rolls={above === 'billing' ? '' : undefined} style="display:none">
+    <g data-thing stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} style="display:none">
       {thing.shapes.map((d) => <path d={d} fill={thing.fill} />)}
       {thing.lines && <path d={thing.lines} />}
     </g>

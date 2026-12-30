@@ -120,12 +120,27 @@
   }
 }
 
-.go .coin {
-  animation: coin 0.8s cubic-bezier(0.3, 1.35, 0.5, 1);
+/* Billing: the card goes in, the payment is accepted, then the receipt comes out line by line. */
+.go .payment {
+  animation: payment 0.6s both cubic-bezier(0.4, 0, 0.2, 1);
 }
-@keyframes coin {
+/* The line from above goes behind the receipt, which is hidden at first. */
+[data-machine='billing'] {
+  position: relative;
+  z-index: 1;
+  --delay: 0.7s;
+}
+.go .receipt {
+  animation: receipt 0.8s 1.1s both steps(6);
+}
+@keyframes payment {
   from {
-    transform: translateX(120px);
+    transform: translateX(130px);
+  }
+}
+@keyframes receipt {
+  from {
+    transform: translateY(215px);
   }
 }
 

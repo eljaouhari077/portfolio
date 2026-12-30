@@ -5,7 +5,7 @@
 // Measured, because most drawings have slanted edges.
 const joints: Record<string, { top: number; bottom: number }> = {
   app: { top: 0.122, bottom: 0.87 },
-  billing: { top: 0.046, bottom: 0.921 },
+  billing: { top: 0.267, bottom: 0.931 },
   publishing: { top: 0.439, bottom: 0.958 },
   ai: { top: 0.336, bottom: 0.907 },
   integrations: { top: 0.005, bottom: 0.978 },
@@ -71,9 +71,8 @@ function move(c: Curve, now: number) {
   const { x, y } = c.line.getPointAtLength(at);
   // It grows out of one drawing and shrinks into the next.
   const size = Math.min(1, at / 26, (c.length - at) / 26) * (wide.matches ? 1.15 : 0.85);
-  const roll = 'rolls' in c.thing.dataset ? ((x - c.line.getPointAtLength(0).x) / 18) * (180 / Math.PI) : 0;
   c.thing.style.display = size > 0 ? '' : 'none';
-  c.thing.setAttribute('transform', `translate(${x} ${y}) scale(${size}) rotate(${roll})`);
+  c.thing.setAttribute('transform', `translate(${x} ${y}) scale(${size})`);
   if (t < 1) requestAnimationFrame((next) => move(c, next));
   else c.started = 0;
 }

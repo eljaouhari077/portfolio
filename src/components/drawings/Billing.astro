@@ -1,19 +1,23 @@
 ---
-// Each ridge starts on the edge of the coin's face, an ellipse of 94 by 130.
-const ridges = [235, 280, 328, 376, 421].map((y) => ({ y, x: 835 + 94 * Math.sqrt(1 - ((y - 328) / 130) ** 2) }));
+// The front is drawn square, then slanted as a whole.
+const keys = [0, 1, 2, 3, 4, 5];
 ---
 
-<svg viewBox="14 12 996 496" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M205 488L78 428Q31 404 31 350V152Q31 84 110 77L655 30Q688 27 714 42L812 98Q840 116 840 150L800 430Z" fill="var(--color-paper)"/>
-  <path d="M52 104L192 184"/>
-  <g transform="matrix(1 -.1 0 1 0 0)">
-    <rect x="175" y="194" width="665" height="318" rx="52" fill="var(--color-paper)"/>
-    <rect x="362" y="266" width="54" height="178" rx="27"/>
-    <rect x="584" y="266" width="54" height="178" rx="27"/>
-  </g>
-  <g class="coin">
-    <path d="M835 198H897A94 130 0 0 1 897 458H835Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
-    {ridges.map(({ y, x }) => <path d={`M${x} ${y}H${x + 62}`} stroke="var(--color-on-accent)" stroke-width="11" stroke-linecap="butt"/>)}
-    <ellipse cx="835" cy="328" rx="94" ry="130" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
+<svg viewBox="180 -48 1180 696" fill="none" stroke="var(--color-line)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g transform="matrix(1 -.117 0 1 0 0)">
+    <g class="receipt">
+      <path d="M530 300V62L574 90L618 62L662 90L706 62L750 90L794 62V300Z" fill="var(--color-paper)"/>
+      <path d="M578 146H738M578 200H678" stroke-width="13"/>
+    </g>
+    <g class="payment" stroke="var(--color-on-accent)">
+      <rect x="800" y="420" width="370" height="214" rx="32" fill="var(--color-accent)"/>
+      <path d="M800 482H1170" stroke-width="30" stroke-linecap="butt"/>
+      <path d="M1040 580H1120" stroke-width="13"/>
+    </g>
+    <path d="M469 684L399 648A54 54 0 0 1 370 600V288A54 54 0 0 1 424 234H756A54 54 0 0 1 781 240L851 276Z" fill="var(--color-paper)"/>
+    <rect x="440" y="270" width="440" height="420" rx="54" fill="var(--color-paper)"/>
+    <rect x="490" y="318" width="340" height="126" rx="24"/>
+    <path class="ink" style="--n:0" pathLength="1" d="M610 380L648 414L716 346"/>
+    {keys.map((i) => <rect x={492 + (i % 3) * 120} y={486 + Math.floor(i / 3) * 84} width="96" height="56" rx="18" stroke-width="13" />)}
   </g>
 </svg>

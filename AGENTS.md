@@ -8,7 +8,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Now: "Revisions agreed on 30 December 2026" in `PLAN.md`, one step at a time. Navigation, CV, shorter site copy and smoother story closing are built. French is off the plan.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
-- Launched on 30 December 2026 at `https://eljaouhari.dev` (Cloudflare Pages project `eljaouhari`). Every push to `main` is tested, then published by `.github/workflows/deploy.yml`, about two minutes later. A failed test stops it.
+- Launched on 30 December 2026 at `https://eljaouhari.dev` (Cloudflare Pages project `eljaouhari`). Every push to `main` is tested, then published by `.github/workflows/deploy.yml`, about three minutes later. A failed test stops it.
 
 ## The site
 

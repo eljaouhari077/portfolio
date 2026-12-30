@@ -12,7 +12,7 @@ One area of a **Project**, with its own drawing and a short text.
 _Avoid_: Feature, section
 
 **Story**:
-The longer explanation of a **Part**, which opens in place under it.
+What opens in place under a **Part** to show how it works. The visitor reads it, or plays it one small action per step.
 _Avoid_: Part page, details, case study
 
 **Break button**:

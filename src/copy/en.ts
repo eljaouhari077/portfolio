@@ -90,6 +90,7 @@ export const story = {
   open: 'See how it works',
   close: 'Close',
   hard: 'The hard part',
+  again: 'Start again',
 };
 
 export const resumeDemo = {

@@ -8,5 +8,6 @@ test('without JavaScript, every project and story can be read and no button is d
   const stories = page.locator('.story');
   await expect(stories).toHaveCount(7);
   await expect(stories.filter({ visible: true })).toHaveCount(7);
+  await expect(page.locator('#app-story').getByRole('listitem').filter({ visible: true })).toHaveText([/^Plan/, /^Stay in sync/, /^Reply/, /^Measure/]);
   await expect(page.locator('button').filter({ visible: true })).toHaveCount(0);
 });

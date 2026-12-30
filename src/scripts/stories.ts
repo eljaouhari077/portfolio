@@ -33,6 +33,7 @@ function roll(story: HTMLElement, open: boolean) {
 }
 
 function set(story: HTMLElement, open: boolean, animated: boolean) {
+  story.dispatchEvent(new Event(open ? 'story-open' : 'story-close'));
   rolls.get(story)?.cancel();
   rolls.delete(story);
   hold(story, false);

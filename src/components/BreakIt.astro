@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Steps from './Steps.astro';
 
-type Data = CollectionEntry<'stories'>['data'];
+type Data = Extract<CollectionEntry<'stories'>['data'], { hard: unknown }>;
 interface Props {
   steps: Data['steps'];
   scenario: NonNullable<Data['break']>;

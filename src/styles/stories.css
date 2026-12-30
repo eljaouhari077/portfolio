@@ -1,0 +1,331 @@
+/* The frame every played story shares. */
+.played {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.played-line {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.played-line li {
+  position: relative;
+}
+.played-line li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 50%;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(var(--color-accent) 0 0) 0 0 / 0 100% no-repeat var(--color-faint);
+  transition: background-size 0.5s;
+}
+.played-line li:has([data-reached])::before {
+  background-size: 100% 100%;
+}
+.played-line button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 800;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.played-line button::before {
+  content: '';
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-paper);
+  transition: background 0.3s 0.3s;
+}
+.played-line [data-reached]::before {
+  background: var(--color-accent);
+}
+.played-line [aria-current] span {
+  box-shadow: 0 3px var(--color-mark);
+}
+@media (hover: hover) {
+  .played-line button:not([aria-current]):hover span {
+    box-shadow: 0 3px var(--color-faint);
+  }
+}
+
+/* Every hint takes up room, and so does every screen, so the page keeps its height between steps. */
+.played-hint,
+.played-window {
+  display: grid;
+}
+.played-hint > *,
+.played-screen {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.played-hint {
+  margin: 24px 0 14px;
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.played-hint [data-hint],
+.played-screen:not([data-now]) {
+  visibility: hidden;
+}
+.played-window {
+  min-height: 400px;
+  padding: 10px;
+  border: 3px solid var(--color-line);
+  border-radius: 10px;
+}
+.played-screen {
+  display: grid;
+  border-radius: 4px;
+}
+.played-screen:focus-visible {
+  outline-offset: 4px;
+}
+.played-screen[data-now] .fades {
+  animation: played-in 0.35s;
+}
+.played-screen [data-travels] {
+  z-index: 2;
+}
+@keyframes played-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 48rem) {
+  .played-window {
+    min-height: 320px;
+    padding: 16px;
+  }
+}
+
+/* User interface: a post is planned, moved, answered and measured. */
+.app-post {
+  display: grid;
+  align-content: center;
+  border: 3px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.app-card {
+  position: relative;
+  align-content: end;
+  padding: 14px 16px;
+  font-size: 24px;
+}
+.app-week {
+  --slot: 34px;
+  position: relative;
+  display: grid;
+  min-height: 150px;
+}
+.app-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 2px solid var(--color-faint);
+  border-radius: 6px;
+}
+.app-days > * {
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+  color: var(--color-quiet);
+  font-size: 14px;
+  font-weight: 700;
+}
+.app-days > * + * {
+  border-left: 2px solid var(--color-faint);
+}
+.app-days button {
+  cursor: pointer;
+}
+.app-days [data-over] {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+.app-week .app-post {
+  position: absolute;
+  top: var(--slot);
+  left: calc(var(--day, 1) * 20% + 5px);
+  width: calc(20% - 10px);
+  height: min(62%, 150px);
+  font-size: 14px;
+  text-align: center;
+}
+.app-tray:not([data-placed]) .app-days {
+  margin-bottom: 78px;
+}
+.app-tray:not([data-placed]) .app-post {
+  top: calc(100% - 64px);
+  left: 0;
+  width: 150px;
+  height: 64px;
+}
+.app-week:not(.app-mirror) .app-post {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+/* Only on the screen in view: a hidden week must already be in place when the post arrives. */
+[data-now] .app-days {
+  transition: margin 0.4s cubic-bezier(0.3, 0, 0.15, 1);
+}
+[data-now] .app-week .app-post {
+  transition: 0.4s cubic-bezier(0.3, 0, 0.15, 1);
+  transition-property: top, left, width, height, translate, rotate;
+}
+[data-now] .app-mirror .app-post {
+  transition-delay: 0.35s;
+}
+.app-week .app-post[data-held] {
+  rotate: -2deg;
+  cursor: grabbing;
+  transition: none;
+}
+.app-sync {
+  gap: 12px;
+}
+.app-person {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.app-reply {
+  grid-template-rows: 1fr auto;
+  gap: 18px;
+}
+.app-talk {
+  display: grid;
+  gap: 14px;
+}
+.app-answers {
+  display: grid;
+  gap: 10px;
+}
+.app-bubble {
+  justify-self: start;
+  min-height: 48px;
+  padding: 9px 16px;
+  border: 3px solid var(--color-line);
+  border-radius: 16px 16px 16px 3px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.app-answers .app-bubble {
+  justify-self: end;
+  border-style: dashed;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.app-answers [aria-pressed='true'] {
+  border-style: solid;
+  border-bottom-right-radius: 3px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.app-measure {
+  grid-template: 84px 1fr / 1fr auto;
+  gap: 14px;
+}
+.app-measure .link {
+  align-self: center;
+}
+.app-chart {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.app-chart > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  color: var(--color-quiet);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.app-chart i {
+  height: var(--h);
+  border: 3px solid var(--color-line);
+  border-radius: 5px 5px 0 0;
+  background: var(--color-accent);
+  transform-origin: bottom;
+}
+[data-now] .app-chart i {
+  animation: app-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.5s + var(--n) * 0.13s) backwards;
+}
+@keyframes app-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (hover: hover) {
+  .app-days button:hover {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+  .app-answers .app-bubble:hover {
+    border-style: solid;
+  }
+}
+@media (width < 48rem) {
+  .app-week .app-post {
+    left: calc(var(--day, 1) * 20% + 3px);
+    width: calc(20% - 6px);
+    font-size: 13px;
+  }
+}
+@media (min-width: 48rem) {
+  .app-sync {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .app-card {
+    padding: 18px 20px;
+    font-size: 32px;
+  }
+  .app-reply {
+    grid-template: 1fr / 260px 1fr;
+    gap: 40px;
+  }
+  .app-talk {
+    align-content: space-between;
+  }
+  .app-bubble {
+    padding: 12px 20px;
+    font-size: 22px;
+  }
+  .app-measure {
+    grid-template: 1fr auto / 190px 1fr;
+    gap: 6px 36px;
+  }
+  .app-chart {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .played *,
+  .played *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

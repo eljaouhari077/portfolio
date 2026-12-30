@@ -1,0 +1,29 @@
+---
+// What every played story shares: the line of steps, the hint and the app window.
+// The slot holds one StoryScreen per step.
+import Steps from '../Steps.astro';
+
+interface Props {
+  steps: { title: string; hint: string; text: string }[];
+}
+const { steps } = Astro.props;
+---
+
+<div class="played" data-played>
+  <ol class="played-line">
+    {steps.map(({ title }) => <li><button type="button" data-stop><span>{title}</span></button></li>)}
+  </ol>
+  <p class="played-hint">
+    <span aria-live="polite">{steps[0].hint}</span>
+    {steps.map(({ hint }) => <span aria-hidden="true" data-hint>{hint}</span>)}
+  </p>
+  <div class="played-window"><slot /></div>
+</div>
+<noscript>
+  <Steps steps={steps} />
+  <style>
+    .played {
+      display: none;
+    }
+  </style>
+</noscript>

@@ -1,0 +1,10 @@
+---
+// One screen of a played story. The object marked data-travels moves here from the screen before.
+interface Props {
+  title: string;
+  class?: string;
+}
+const { title, class: className } = Astro.props;
+---
+
+<div class:list={['played-screen', className]} role="group" aria-label={title} tabindex="-1" data-screen><slot /></div>

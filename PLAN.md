@@ -36,7 +36,7 @@ Each part of Hypefury is a small line-drawn machine. The site shows the engineer
 **Seven stories**, one per part, opening in place on the home page. There are no part pages: the user did not want to leave the page to read more (29 December 2026).
 
 - "See how it works" opens the story under its part and becomes "Close". One story is open at a time. It unrolls in about half a second (asked for by the user, 29 December 2026).
-- Short: the steps with a break button (none in AI writing and User interface), the hard part, then the choice and the tools in one line each.
+- Short: the steps with a break button (none in AI writing), the hard part, then the choice and the tools in one line each. User interface is played instead: see revision 5.
 - Each story has its own address, such as `/#publishing`.
 - "Production" is now called "Keeping it running": the user disliked the old title.
 
@@ -78,7 +78,7 @@ Build in this order and show the user each one before starting the next. The use
    A color picker next to it offers eight main colors. Orange is the default, and the choice is kept (user, 30 December 2026).
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), on a work badge that hangs from a nail and swings when it comes into view, and a second CV button. The user picked the badge from five versions on branch `talk-variants` (30 December 2026). No photo at the top.
 4. **"How I work with AI"** names the tools and describes the way of working in general, with no examples from this site (user, 30 December 2026). Six steps (plan, split, build, review, QA, ship) under one drawing: the plan (two crossed-out versions behind the third, picked by the user from six on branch `plan-variants`) splits into tickets that ride along tracks, with words at each stop, and one is sent back for a fix. The user picked it as version 4b; the prototypes are on branch `ai-prototypes`. On phones it runs top to bottom, and moves without scrolling. Below it, "From time to time" is a house with one job per floor: a post lifts a sagging beam (architecture), an open window shuts (security audit), and a hatch replaces the written note and keeps a mouse from the cheese (learning from past sessions). It is the calm house, picked by the user on 30 December 2026 from five on branch `house-variants`, after a first five on `time-variants`. No generated images.
-5. **Stories show, they don't tell** (user, 30 December 2026). This replaces the steps, the hard part, the choice and the tools. Each story is one small app screen with a timeline on top. The visitor does one small thing per step, and the same object travels from step to step. A few words per step at most. User interface: a post goes through Plan, Stay in sync, Reply and Measure. The user picked version B, "One app", on branch `app-story-variants`. All seven are agreed (user, 30 December 2026):
+5. **Stories show, they don't tell** (user, 30 December 2026). This replaces the steps, the hard part, the choice and the tools. Each story is one small app screen with a timeline on top. The visitor does one small thing per step, and the same object travels from step to step. A few words per step at most. User interface: a post goes through Plan, Stay in sync, Reply and Measure. The user picked version B, "One app", on branch `app-story-variants`. It is built on branch `app-story` and waits for the user's approval (30 December 2026). It also has "Start again" at the end, and visitors can change their day and answer. All seven are agreed (user, 30 December 2026):
    - **Billing**, a customer's plan: Choose a plan; Pay, and the plan turns on (no Stripe or Paddle switch); Add the team, the bill grows with each seat; Change or cancel, updated right away. Simple shapes, no real plans or prices.
    - **Publishing**, a post: Prepare (photo, networks); Schedule (turn a clock); Publish (one copy per network); Recover (one network is down, its copy waits, the visitor switches the network back on and it goes out by itself).
    - **AI writing**, an idea: Pick an idea (topic, tone); Find your style (the closest old posts slide out); Write (several drafts); Choose (a draft that is too long gets shortened, then edit or schedule). Sample drafts written in advance and labelled as samples, no real AI.
@@ -123,7 +123,7 @@ The user says the contract does not stop them talking about the work, including 
 
 ## What visitors can break
 
-Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing and User interface just run. The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
+Five of the seven stories have a break button: Publishing, Integrations, Billing, Keeping it running and Team access. AI writing just runs, and User interface is played (revision 5). The steps and messages are in `src/content/stories/en/` (`break`). While one runs, the page follows the marker on a phone, until the visitor scrolls.
 
 ## Limits, so it never gets heavy
 

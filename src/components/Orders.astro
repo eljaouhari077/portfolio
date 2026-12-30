@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-type Props = NonNullable<CollectionEntry<'stories'>['data']['hard']['compare']>;
+type Props = NonNullable<Extract<CollectionEntry<'stories'>['data'], { hard: unknown }>['hard']['compare']>;
 const { orders, failLabel } = Astro.props;
 ---
 

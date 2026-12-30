@@ -5,7 +5,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 ## Where things stand (30 December 2026)
 
 - The plan is agreed. Build step 2 (home page in English) is built and approved. The drawings are redrawn. Steps 3 and 4 (the seven stories, opening in place on the home page) are built and approved. Step 5 (link preview image and final checks) is built and the image is approved. The phone test passed. The user reviewed all the English text and approved the Seera demo (29 December 2026). The user confirmed receipt of the test email and approved launch on 30 December 2026.
-- Now: "Revisions agreed on 30 December 2026" in `PLAN.md`, one step at a time. Navigation, CV, shorter site copy and smoother story closing are built. French is off the plan.
+- Now: "Revisions agreed on 30 December 2026" in `PLAN.md`, one step at a time. The new User interface story (revision 5) is built on branch `app-story` and waits for the user's approval. The other six stories keep their old form until then. Navigation, CV, shorter site copy and smoother story closing are built. French is off the plan.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
 - Launched on 30 December 2026 at `https://eljaouhari.dev` (Cloudflare Pages project `eljaouhari`). Every push to `main` is tested, then published by `.github/workflows/deploy.yml`, about three minutes later. A failed test stops it.
@@ -14,6 +14,8 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 
 - Text: `src/copy/en.ts` and `src/content/projects/en/*.md` (`draft: true` hides a project). Contact links: `src/site.ts`.
 - Stories: one file per part in `src/content/stories/en/`, named after the part's drawing. The button appears once the file exists. `break` and `hard.compare` are optional. `src/scripts/stories.ts` opens them, `src/scripts/break.ts` runs the break button.
+- Played stories (revision 5): User interface is the first. `src/components/stories/StoryFrame.astro` and `src/scripts/played-story.ts` are the shared frame: the line of steps, the hint, moving on, the travelling object. `StoryScreen.astro` is one step. The story's own screens are in `AppStory.astro` and `AppWeek.astro`, its actions in `src/scripts/app-story.ts`, the styles of both in `src/styles/stories.css`, its text in `src/content/stories/en/app.md`.
+- For the next story: give `playStory` a `reset`, call `done(step, wait)` after each action, and mark one thing per screen with `data-travels`. Its content needs its own shape in `played` in `src/content.config.ts`, and `Story.astro` picks the component. `text` in each step shows only without JavaScript.
 - The Seera demo: `src/components/ResumeDemo.astro`, `src/scripts/resume.ts`, text in `resumeDemo` in `src/copy/en.ts`. `demo: true` in the project file shows it.
 - `npm run dev`, `npm run check` (types), `npm test` (builds, then runs Playwright on the built site).
 - `npm run preview-image` redraws `public/preview.png`, the link preview. Run it after changing its text in `src/copy/en.ts` or the app drawing.

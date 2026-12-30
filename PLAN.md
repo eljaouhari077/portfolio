@@ -1,6 +1,6 @@
 # Portfolio plan
 
-Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Step 5 is built and waits for the test email. Nothing is online.
+Status: plan agreed with the user, 29 December 2026. Step 2 (home page in English) is built and approved (29 December 2026). Steps 3 and 4 (the seven stories) are built and approved (29 December 2026). Step 5 is complete. The user confirmed email delivery and authorized launch on 30 December 2026.
 
 Where this file and the sample (`prototypes/clickable/sample.html`) differ, this file wins. The sample stays the reference for style and motion.
 
@@ -65,7 +65,7 @@ Commit and push after each step. The user looks after steps 2 to 6.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
 3. The Publishing story. Built and approved.
 4. The other six stories. Built and approved.
-5. Link preview image (the app machine) and final checks. Built; the image is approved (29 December 2026). Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. The user tried it on their own phone and it looks good (29 December 2026). The test email is left for the user.
+5. Link preview image (the app machine) and final checks. Built; the image is approved (29 December 2026). Speed (60 frames a second on a computer slowed 6 times), phone widths, keyboard, links and reading without JavaScript were checked on 29 December 2026. Firefox passed a short check. The tests also ran on Safari's engine (WebKit, in Playwright's Docker image): 60 of 61 pass, and the last one is a rounding difference of 0.3% in a button that is fully visible. The user tried it on their own phone and it looks good (29 December 2026). The user confirmed receipt of the test email on 30 December 2026.
 6. The revisions below.
 7. Launch on Cloudflare, only after the user's yes.
 
@@ -78,7 +78,7 @@ Build in this order and show the user each one before starting the next. The use
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), square with a black outline, and a second CV button. No photo at the top.
 4. **"How I work with AI"** now names the tools, with one example from this site per step.
 5. **Story layout** still needs to put the hard part first. Show one story for approval before applying the layout to the other six.
-6. **Launch**, after the user's yes and the test email.
+6. **Launch:** done on 30 December 2026, before steps 2 and 3 (user's choice). Later steps go online with `npm run deploy`, after the user's yes.
 
 French is off the plan (user, 30 December 2026). The site launches in English.
 
@@ -129,4 +129,4 @@ If a feature breaks a limit, the feature goes.
 ## Still open
 
 - CV: if the default CV in career-ops changes, run `npm run cv` and check the site text against it. It lists NestJS and Redis under Skills, which the site leaves out.
-- The user has to send a test email to the site address and check that it arrives. Replying from that address may need a separate email service.
+- Incoming mail works. Replying from the site address may need a separate email service.

@@ -9,3 +9,4 @@ research/**/*.png
 research/**/*.html
 test-results/
 playwright-report/
+.wrangler/

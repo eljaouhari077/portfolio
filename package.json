@@ -9,8 +9,7 @@
     "check": "astro check",
     "preview-image": "astro build && node scripts/preview-image.mjs",
     "cv": "node scripts/cv.mjs",
-    "test": "astro build && playwright test",
-    "deploy": "npm test && npx wrangler pages deploy dist --project-name eljaouhari --branch main"
+    "test": "astro build && playwright test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

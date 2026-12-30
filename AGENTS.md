@@ -8,7 +8,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Now: "Revisions agreed on 30 December 2026" in `PLAN.md`, one step at a time. Navigation, CV, shorter site copy and smoother story closing are built. French is off the plan.
 - Work step by step and show the user each result. Do not build it all at once.
 - The user approved the clickable sample: `prototypes/clickable/sample.html`. It is the reference for style and motion. Page order and home page content changed since: follow `PLAN.md`.
-- Launched on 30 December 2026 at `https://eljaouhari.dev` (Cloudflare Pages project `eljaouhari`). Pushing to GitHub does not update it: `npm run deploy` tests, builds and publishes, and needs the user's yes.
+- Launched on 30 December 2026 at `https://eljaouhari.dev` (Cloudflare Pages project `eljaouhari`). Every push to `main` is tested, then published by `.github/workflows/deploy.yml`, about two minutes later. A failed test stops it.
 
 ## The site
 
@@ -33,7 +33,7 @@ Personal portfolio for El Mahdi El Jaouhari, senior full-stack engineer. Read `P
 - Do not send the user's name or project details to outside services. Mockups use "Your Name".
 - Run all new site text through the `humanizer` skill before showing it (user, 29 December 2026).
 - Avoid layouts common on AI-made sites, such as headline, subtext and two buttons.
-- Nothing goes online without the user's yes.
+- Nothing goes online without the user's yes. A push to `main` goes online, so push work the user has not approved to a branch, and merge it after their yes.
 - Image generation has cost about $1.23 so far. Ask before making more.
 
 ## Still open

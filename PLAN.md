@@ -59,7 +59,7 @@ Redraw all of them as clean vector lines, traced from the approved images, with 
 
 ## Build steps
 
-Commit and push after each step. The user looks after steps 2 to 6.
+Commit and push each step to a branch: a push to `main` goes online. The user looks after steps 2 to 6.
 
 1. Save the plan. Done.
 2. Home page in English, with one new drawing. Built and approved. All drawings are now clean vector lines, in `src/components/drawings/`.
@@ -78,7 +78,7 @@ Build in this order and show the user each one before starting the next. The use
 3. **"Talk to me":** the user's GitHub photo (199 x 199 pixels, so show it at about 100 at most), square with a black outline, and a second CV button. No photo at the top.
 4. **"How I work with AI"** now names the tools, with one example from this site per step.
 5. **Story layout** still needs to put the hard part first. Show one story for approval before applying the layout to the other six.
-6. **Launch:** done on 30 December 2026, before steps 2 and 3 (user's choice). Later steps go online with `npm run deploy`, after the user's yes.
+6. **Launch:** done on 30 December 2026, before steps 2 and 3 (user's choice). Later steps are built on a branch and go online when merged to `main`, after the user's yes.
 
 French is off the plan (user, 30 December 2026). The site launches in English.
 

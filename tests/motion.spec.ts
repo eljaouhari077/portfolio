@@ -75,26 +75,23 @@ test('nothing moves when the visitor asks for reduced motion', async ({ page }) 
   expect(await moving(page)).toEqual([]);
 });
 
-test('what a part passes on follows the scroll, down and back up', async ({ page }) => {
+test('what a part passes on travels by itself when its line comes into view, and again on return', async ({ page }) => {
   await page.goto('/');
   const curve = page.locator('.curve').filter({ visible: true }).first();
+  const thing = curve.locator('[data-thing]');
   const top = await curve.evaluate((line) => line.getBoundingClientRect().top + scrollY);
-  const progress = async (onScreen: number) => {
-    await jump(page, top - onScreen);
-    await page.waitForTimeout(100);
-    return curve.evaluate((line) => {
-      const box = line.getBoundingClientRect();
-      const thing = line.querySelector('[data-thing]')!.getBoundingClientRect();
-      return (thing.top + thing.height / 2 - box.top) / box.height;
-    });
-  };
   const height = page.viewportSize()!.height;
-  const early = await progress(height * 0.75);
-  const late = await progress(height * 0.5);
-  expect(early).toBeGreaterThan(0);
-  expect(late).toBeGreaterThan(early + 0.2);
-  expect(late).toBeLessThan(1);
-  expect(await progress(height * 0.75)).toBeCloseTo(early, 1);
+  await expect(thing).toBeHidden();
+  for (let visit = 0; visit < 2; visit += 1) {
+    await jump(page, top - height * 0.5);
+    await expect(thing).toBeVisible();
+    const early = (await thing.boundingBox())!.x;
+    await page.waitForTimeout(500);
+    expect((await thing.boundingBox())!.x).toBeGreaterThan(early + 20);
+    await expect(thing).toBeHidden();
+    await jump(page, top + height);
+    await page.waitForTimeout(100);
+  }
 });
 
 test('the lines between parts reach the next drawing', async ({ page }) => {

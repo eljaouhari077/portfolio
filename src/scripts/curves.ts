@@ -1,5 +1,5 @@
 // The line between two parts reaches both drawings. Something from the drawing above
-// travels along it with the scroll, down and back up.
+// travels along it, by itself, each time the line comes into view.
 
 // Where a line meets each drawing at half its width, as shares of its height.
 // Measured, because most drawings have slanted edges.
@@ -28,12 +28,15 @@ const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve)
   return {
     curve,
     before,
+    after,
     above: before.querySelector<HTMLElement>('.drawing')!,
     below: after.querySelector<HTMLElement>('.drawing, .resume')!,
     line: svg.querySelector<SVGPathElement>('[data-line]')!,
     thing: svg.querySelector<SVGGElement>('[data-thing]')!,
     shape: '',
     length: 0,
+    started: 0,
+    left: true,
   };
 });
 type Curve = (typeof curves)[number];
@@ -59,33 +62,47 @@ function shapeLine(c: Curve, box: DOMRect) {
   c.length = c.line.getTotalLength();
 }
 
-let request = 0;
-function follow() {
-  request = 0;
-  for (const c of curves) {
-    const box = c.curve.getBoundingClientRect();
-    if (!box.height || box.top > innerHeight + 100 || box.bottom < -100) continue;
-    shapeLine(c, box);
-    if (still) continue;
-    // It leaves when the line is on screen and arrives before the line reaches the top.
-    const t = Math.min(1, Math.max(0, (innerHeight * 0.86 - box.top) / (innerHeight * 0.5)));
-    const at = c.length * t;
-    const { x, y } = c.line.getPointAtLength(at);
-    // It grows out of one drawing and shrinks into the next.
-    const size = Math.min(1, at / 26, (c.length - at) / 26) * (wide.matches ? 1.15 : 0.85);
-    const roll = 'rolls' in c.thing.dataset ? ((x - c.line.getPointAtLength(0).x) / 18) * (180 / Math.PI) : 0;
-    c.thing.style.display = size > 0 ? '' : 'none';
-    c.thing.setAttribute('transform', `translate(${x} ${y}) scale(${size}) rotate(${roll})`);
-  }
+const travel = 1700;
+const ease = (t: number) => (1 - Math.cos(Math.PI * t)) / 2;
+
+function move(c: Curve, now: number) {
+  const t = Math.min(1, Math.max(0, (now - c.started) / travel));
+  const at = c.length * ease(t);
+  const { x, y } = c.line.getPointAtLength(at);
+  // It grows out of one drawing and shrinks into the next.
+  const size = Math.min(1, at / 26, (c.length - at) / 26) * (wide.matches ? 1.15 : 0.85);
+  const roll = 'rolls' in c.thing.dataset ? ((x - c.line.getPointAtLength(0).x) / 18) * (180 / Math.PI) : 0;
+  c.thing.style.display = size > 0 ? '' : 'none';
+  c.thing.setAttribute('transform', `translate(${x} ${y}) scale(${size}) rotate(${roll})`);
+  if (t < 1) requestAnimationFrame((next) => move(c, next));
+  else c.started = 0;
 }
 
-const ask = () => (request ||= requestAnimationFrame(follow));
-addEventListener('scroll', ask, { passive: true });
 // Also when a story opens, a project is picked or the window changes size.
-const sizes = new ResizeObserver(ask);
-for (const { curve, before } of curves) {
-  sizes.observe(curve);
-  sizes.observe(before);
+const sizes = new ResizeObserver(() => {
+  for (const c of curves) {
+    const box = c.curve.getBoundingClientRect();
+    if (box.height) shapeLine(c, box);
+  }
+});
+// The project buttons cover the top 80px while scrolling.
+const views = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      const c = curves.find(({ curve }) => curve === target)!;
+      if (!isIntersecting) c.left = true;
+      else if (intersectionRatio > 0.95 && c.left && !c.started) {
+        c.left = false;
+        c.started = performance.now();
+        requestAnimationFrame((now) => move(c, now));
+      }
+    }
+  },
+  { threshold: [0, 0.96, 1], rootMargin: '-80px 0px -20%' },
+);
+for (const { curve, before, after } of curves) {
+  for (const element of [curve, before, after]) sizes.observe(element);
+  if (!still) views.observe(curve);
 }
 
 export {};

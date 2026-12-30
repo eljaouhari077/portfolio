@@ -1,16 +1,13 @@
 ---
-// One plan splits into tickets, and each ticket follows its own track to Ship. Drawn finished; src/scripts/tracks.ts plays it.
 import { home } from '../copy/en';
 
 interface Props {
-  /** Top to bottom, for narrow screens. */
   down?: boolean;
 }
 const { down = false } = Astro.props;
 const words = home.ai.tracks;
 const short = down ? 1 : 0;
 
-// Every step is 180 long, like the text beside it.
 const [fails, passes, review, turn, works, end] = [400, 456, 600, 652, 790, 966];
 const lanes = down ? [36, 100] : [40, 114, 188, 262];
 const middle = down ? 68 : 151;
@@ -40,7 +37,6 @@ const stops = (i: number) => [
 ];
 const card = 'M-59 -24h106l12 12v36h-118z';
 const plan = at(down ? 60 : 62, middle);
-// The arrow rests just outside "passes": above it on computers, below it on phones.
 const landed = (lane: number) => (down ? `translate(${lane - lift} ${passes + 20}) rotate(-90)` : `translate(${passes - 14} ${lane - 20}) rotate(90)`);
 ---
 

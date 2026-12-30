@@ -8,11 +8,9 @@ const press = (buttons: Iterable<Element>, chosen: number) => {
   for (const [i, button] of [...buttons].entries()) button.setAttribute('aria-pressed', String(i === chosen));
 };
 
-/** Puts the post on a day. In "Plan" that is where the next step starts from. */
 function place(step: 'plan' | 'sync', day: number) {
   root.style.setProperty(`--${step}`, String(day));
   press(root.querySelectorAll(`.app-${step} [data-day]`), day);
-  // The film always moves the post in the next step, so never to the day it is on.
   if (step === 'plan') place('sync', day === THURSDAY ? TUESDAY : THURSDAY);
 }
 
@@ -23,7 +21,6 @@ const story = playStory(root, {
   },
 });
 
-// Tap a day, or drag the post onto it.
 for (const step of ['plan', 'sync'] as const) {
   const post = root.querySelector<HTMLElement>(`.app-${step} [data-travels]`)!;
   const days = [...root.querySelectorAll<HTMLElement>(`.app-${step} [data-day]`)];
@@ -60,7 +57,6 @@ for (const step of ['plan', 'sync'] as const) {
     grab = undefined;
     light(-1);
     post.removeAttribute('data-held');
-    // Turns the transitions back on before letting go, so the post glides into place.
     void post.offsetWidth;
     post.style.translate = '';
     if (day >= 0) choose(day);

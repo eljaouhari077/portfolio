@@ -1,5 +1,4 @@
 ---
-// One row per person, from the most rights to the fewest. The front is drawn square, then slanted as a whole.
 const rights = [3, 2, 1];
 const switches = rights.flatMap((given, row) => [0, 1, 2].map((i) => ({ x: 446 + i * 264, y: 236 + row * 160, on: i < given })));
 const order = switches.filter(({ on }) => on);
@@ -16,7 +15,6 @@ const order = switches.filter(({ on }) => on);
     {switches.map(({ x, y }) => <g><rect x={x} y={y} width="196" height="84" rx="42"/><circle cx={x + 42} cy={y + 42} r="24" stroke-width="13"/></g>)}
     {order.map(({ x, y }, i) => (
       <g class="right" style={`--n:${i}`} stroke="var(--color-on-accent)">
-        {/* The orange goes inside the outline, so nothing shows around it in the dark theme. */}
         <rect x={x + 7} y={y + 7} width="182" height="70" rx="35" fill="var(--color-accent)" stroke="none"/>
         <circle class="knob" cx={x + 154} cy={y + 42} r="24" fill="var(--color-paper)" stroke-width="13"/>
       </g>

@@ -1,8 +1,3 @@
-// The line between two parts reaches both drawings. Something from the drawing above
-// travels along it, by itself, each time the line comes into view.
-
-// Where a line meets each drawing at half its width, as shares of its height.
-// Measured, because most drawings have slanted edges.
 const joints: Record<string, { top: number; bottom: number }> = {
   app: { top: 0.122, bottom: 0.87 },
   billing: { top: 0.267, bottom: 0.931 },
@@ -20,7 +15,6 @@ const wide = matchMedia('(min-width: 48rem)');
 
 const curves = [...document.querySelectorAll<HTMLElement>('.curve')].map((curve) => {
   const part = curve.closest('li');
-  // The last line of a project leads to the demo, which follows the list.
   const before = (part ? part.previousElementSibling : curve.previousElementSibling?.lastElementChild) as HTMLElement;
   const after = (part ?? curve.nextElementSibling) as HTMLElement;
   const svg = curve.querySelector('svg')!;
@@ -45,11 +39,9 @@ function shapeLine(c: Curve, box: DOMRect) {
   const above = c.above.getBoundingClientRect();
   const below = c.below.getBoundingClientRect();
   const x0 = above.left + above.width / 2 - box.left;
-  // On phones, and while a story is open, text sits between the drawing above and the line.
   const row = c.above.parentElement!.getBoundingClientRect();
   const free = wide.matches && Math.abs(row.bottom - c.before.getBoundingClientRect().bottom) < 2;
   const y0 = free ? above.top + above.height * joint(c.above).bottom - box.top : 0;
-  // On phones the demo starts with its text.
   const blocked = !wide.matches && c.below.matches('.resume');
   const x1 = blocked ? box.width * 0.75 : below.left + below.width / 2 - box.left;
   const y1 = blocked ? box.height : below.top + below.height * joint(c.below).top - box.top;
@@ -69,7 +61,6 @@ function move(c: Curve, now: number) {
   const t = Math.min(1, Math.max(0, (now - c.started) / travel));
   const at = c.length * ease(t);
   const { x, y } = c.line.getPointAtLength(at);
-  // It grows out of one drawing and shrinks into the next.
   const size = Math.min(1, at / 26, (c.length - at) / 26) * (wide.matches ? 1.15 : 0.85);
   c.thing.style.display = size > 0 ? '' : 'none';
   c.thing.setAttribute('transform', `translate(${x} ${y}) scale(${size})`);
@@ -77,14 +68,12 @@ function move(c: Curve, now: number) {
   else c.started = 0;
 }
 
-// Also when a story opens, a project is picked or the window changes size.
 const sizes = new ResizeObserver(() => {
   for (const c of curves) {
     const box = c.curve.getBoundingClientRect();
     if (box.height) shapeLine(c, box);
   }
 });
-// The project buttons cover the top 80px while scrolling.
 const views = new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting, intersectionRatio } of entries) {

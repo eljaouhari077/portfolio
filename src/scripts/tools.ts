@@ -5,10 +5,9 @@ const [written, rest] = text.children;
 const spoken = document.querySelector('#tool-spoken')!;
 const names = document.querySelector('#tool-names')!;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const perLetter = 14; // milliseconds
+const perLetter = 14;
 let frame = 0;
 
-// The letters still to come keep their place, so words do not jump to the next line halfway.
 function write(sentence: string) {
   cancelAnimationFrame(frame);
   const start = performance.now();

@@ -19,7 +19,6 @@ const image = new URL('/preview.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      // Runs before the page is drawn, so the wrong theme or colour never flashes.
       (() => {
         let theme, color;
         try {

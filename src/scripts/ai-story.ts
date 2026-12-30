@@ -6,7 +6,6 @@ const examples = [...root.querySelectorAll<HTMLElement>('.ai-old')];
 const posts = [...root.querySelectorAll<HTMLElement>('.ai-new')];
 const marks = (parent: HTMLElement, kind: string) => [...parent.querySelectorAll<HTMLElement>(`[data-${kind}]`)];
 
-/** The place in the window, without the movement of the moment. */
 function place(element: HTMLElement) {
   let [x, y] = [0, 0];
   for (let e = element; e !== view; e = e.offsetParent as HTMLElement) {
@@ -16,7 +15,6 @@ function place(element: HTMLElement) {
   return { x, y, width: element.offsetWidth, height: element.offsetHeight };
 }
 
-/** Where the phrases fly from and to depends on how the lines break. */
 function measure() {
   for (const [idea, example] of examples.entries()) {
     if (!example.offsetWidth) continue;

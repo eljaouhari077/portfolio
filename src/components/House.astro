@@ -1,15 +1,12 @@
 ---
-// The regular jobs as a house, one per floor. Drawn finished; src/scripts/machines.ts plays each floor.
 import { home } from '../copy/en';
 
 const { title, jobs } = home.ai.regular;
 const drawings = ['beam', 'windows', 'mouse'] as const;
-// Word joiners, because "sign-in" must not break over two lines.
 const floors = jobs.map((job, i) => ({ title: job.title, text: job.text.replace('sign-in', 'sign\u2060-\u2060in'), drawing: drawings[i] }));
 const windows = [36, 172, 308];
 ---
 
-{/* The space on the right is for the mouse outside. */}
 <div class="house mt-26 pr-12 lg:mt-34 lg:pr-17.5" data-autoplay>
   <div class="relative grid h-25 place-items-end justify-center pb-5 lg:h-34 lg:pb-8">
     <svg class="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -26,7 +23,6 @@ const windows = [36, 172, 308];
             <h4 class="text-2xl leading-[1.05] lg:text-3xl lg:leading-[1.05]">{title}</h4>
             <p class="mt-2 max-w-[26em] text-pretty">{text}</p>
           </div>
-          {/* A wider drawing would push the mouse off the screen. */}
           <div class="mt-3 ml-auto w-full max-w-75 md:mt-0 lg:max-w-none">
             <svg class:list={['w-full', drawing]} viewBox="0 0 440 180" data-machine={drawing} data-waits aria-hidden="true">
               {drawing === 'beam' && (
@@ -54,7 +50,6 @@ const windows = [36, 172, 308];
                 ))}
               {drawing === 'mouse' && (
                 <>
-                  {/* The right edge of the drawing is the outside wall: this cuts a hole in it. */}
                   <path class="hole" d="M440 180V106" />
                   <path d="M418 106H458" />
                   <g class="note">

@@ -1,14 +1,10 @@
 ---
-// What every played story shares: the line of steps, the caption, the picture and the button that pauses it.
-// The slot holds the StoryScreens.
 import { story as copy } from '../../copy/en';
 import Steps from '../Steps.astro';
 
 interface Props {
   steps: { title: string; caption: string; text: string }[];
-  // How long each step plays.
   seconds: number[];
-  // Says that the picture can be touched.
   hint?: string;
   class?: string;
   [data: `data-${string}`]: string;

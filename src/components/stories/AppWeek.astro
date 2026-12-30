@@ -3,7 +3,6 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   app: Extract<CollectionEntry<'stories'>['data'], { app: unknown }>['app'];
-  // Follows the other week, so nothing in it can be touched.
   teammate?: boolean;
 }
 const { app, teammate } = Astro.props;

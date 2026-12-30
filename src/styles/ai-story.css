@@ -1,4 +1,3 @@
-/* AI writing: the baker's own phrases go from three old posts into a new one, which is then shortened. */
 .ai-story mark {
   display: inline-block;
   margin-inline: -0.12em;
@@ -85,7 +84,6 @@
 [data-now] .ai-old p {
   animation: ai-slide 0.4s calc(0.5s + var(--n) * 0.3s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
-/* The marked phrase lies over the plain one, so both stay readable while the pen goes by. */
 .ai-old mark {
   position: relative;
   background: none;
@@ -135,7 +133,6 @@
     clip-path: inset(0 100% 0 0);
   }
 }
-/* 0.2 seconds to get there, then 0.4 on each phrase and 0.2 in between. */
 @keyframes ai-pen {
   0% {
     opacity: 0;
@@ -166,7 +163,6 @@
     translate: var(--end-2);
   }
 }
-/* The old posts fade under their phrases, which are already on top. */
 .ai-examples:has(+ [data-now]) {
   opacity: 0;
   transition:
@@ -178,12 +174,10 @@
   align-self: center;
   container-type: inline-size;
 }
-/* Sized to the picture, so the lines break in about the same places on every screen. */
 .ai-post {
   position: relative;
   width: 13.5em;
   margin-inline: auto;
-  /* The post may grow by one line. After that it runs out of its frame, between two lines. */
   padding: calc(1lh + 1.5px) 0.75em;
   font-size: min(27px, 100cqi / 13.5);
   font-weight: 600;

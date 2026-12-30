@@ -1,7 +1,6 @@
-// Tickets ride along the tracks in "How I work with AI" and leave a word at each stop.
 import { hold, waitTurn } from './machines';
 
-const speed = 0.2; // drawing units per millisecond
+const speed = 0.2;
 const pause = 320;
 
 interface Lane {
@@ -9,9 +8,7 @@ interface Lane {
   ticket: SVGPathElement;
   length: number;
   stops: { at: number; mark: Element }[];
-  /** Takes the place of the ticket on its way back, then stays. */
   arrow?: { mark: Element; from: number; to: number };
-  /** Counts up from a negative delay, so the tickets do not leave together. */
   time: number;
 }
 
@@ -22,7 +19,6 @@ function setUp(svg: SVGSVGElement) {
   let request = 0;
   let last = 0;
 
-  // The drawing shows the arrow where it ends up: find that place on the track.
   const landing = (track: SVGPathElement, arrow: SVGPathElement, from: number) => {
     const { e, f } = arrow.transform.baseVal.consolidate()!.matrix;
     let best = from;
@@ -43,7 +39,6 @@ function setUp(svg: SVGSVGElement) {
       for (let at = 0; at <= length; at += 3) along.push(track.getPointAtLength(at)[axis]);
       const stops = [...g.querySelectorAll<SVGElement>('[data-stop]')].map((mark) => {
         const place = Number(mark.dataset.stop);
-        // The ticket that is sent back passes some places more than once.
         const point =
           'last' in mark.dataset ? along.findLastIndex((v) => v < place) : along.findIndex((v) => v >= place);
         return { at: point * 3, mark };
@@ -99,7 +94,6 @@ function setUp(svg: SVGSVGElement) {
       return;
     }
     let moved = false;
-    // The tall drawing does not fit on a phone: tickets wait at the bottom of the screen, and catch up if left behind above it.
     const box = svg.getBoundingClientRect();
     const scale = box.height / svg.viewBox.baseVal.height;
     const bottom = down && box.bottom > innerHeight + 1 ? (innerHeight * 0.8 - box.top) / scale : Infinity;

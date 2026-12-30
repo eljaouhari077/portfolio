@@ -22,7 +22,6 @@ export const home = {
       { title: 'QA', text: 'An AI agent tries the feature in the app and checks the edge cases.' },
       { title: 'Ship', text: 'I review the change and test the risky parts myself.' },
     ],
-    // The small phone drawing has room for one short word per stop.
     tracks: {
       plans: ['v1', 'v2', 'v3'],
       tickets: ['Choose columns', 'Create the file', 'Email the link', 'Delete old files'],

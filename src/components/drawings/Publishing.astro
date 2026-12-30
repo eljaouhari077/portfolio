@@ -1,5 +1,4 @@
 ---
-// Traced from the approved conveyor image. The belt is drawn level, then tilted as a whole.
 const step = 173;
 const posts = [0, 1, 2, 3, 4, 5];
 const holes = [0, 1, 2, 3, 4, 5];
@@ -15,7 +14,6 @@ const lines = 'M66 45H126M55 80H115M44 115H104';
   <g transform="rotate(-1.6 225 573)">
     <path d="M172 512L216 459Q226 447 243 447H1286Q1302 447 1314 457L1366 514Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
     <path d="M225 505H1330A70 70 0 0 1 1330 645H225A70 70 0 0 1 225 505Z" fill="var(--color-accent)" stroke="var(--color-on-accent)"/>
-    {/* The inner svg hides the holes that are past the ends of the belt. */}
     <svg x="225" y="535" width="1105" height="80">
       <g class="holes" stroke="var(--color-on-accent)" stroke-width="12">
         {holes.map((i) => <circle cx={i * step} cy="40" r="24" />)}

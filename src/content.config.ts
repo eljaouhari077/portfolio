@@ -8,9 +8,7 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     order: z.number(),
-    // The product's own website, linked under the summary.
     website: z.url().optional(),
-    // The small resume editor, after the parts.
     demo: z.boolean().default(false),
     parts: z.array(
       z.object({
@@ -23,13 +21,11 @@ const projects = defineCollection({
   }),
 });
 
-// A story that plays by itself, like a short film, and lets the visitor take over. Each one adds the words in its own pictures.
 const played = z.object({
   steps: z.array(
     z.object({
       title: z.string(),
       caption: z.string(),
-      // Shown only without JavaScript, where nothing can play.
       text: z.string(),
     }),
   ),
@@ -53,7 +49,6 @@ const station = played.extend({
     .object({
       post: z.string(),
       networks: z.array(z.string()).length(6),
-      // How many networks are on, for {count} in a caption. {time} and {network} are filled in as well.
       counts: z.array(z.string()).length(6),
       down: z.string(),
       clock: z.string(),
@@ -82,7 +77,6 @@ const ai = played.extend({
   }),
 });
 
-// Matched to its part by file name, which is the part's drawing name.
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
   schema: z.union([app, station, ai]),

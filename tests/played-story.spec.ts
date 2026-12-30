@@ -7,7 +7,6 @@ const step = (page: Page, id: string) => story(page, id).locator('[aria-current=
 const open = (page: Page, id: string) => page.locator(`#${id} .story-button`);
 const watch = (page: Page, id: string) =>
   story(page, id).locator('.played-window').evaluate((w) => w.scrollIntoView({ block: 'center', behavior: 'instant' }));
-/** Everything that tells how far a story is: its step, and the time of each animation in it. */
 const progress = (page: Page, id: string) =>
   story(page, id).locator('.played').evaluate((p) => [
     (p as HTMLElement).dataset.step,
@@ -18,7 +17,6 @@ const expectStill = async (page: Page, id: string) => {
   await page.waitForTimeout(400);
   expect(await progress(page, id)).toEqual(before);
 };
-// Clicking for real would scroll the page to the button.
 const press = (page: Page, id: string) => open(page, id).evaluate((b: HTMLElement) => b.click());
 
 for (const [id, title] of Object.entries(first)) {
@@ -116,7 +114,6 @@ test('with reduced motion nothing plays, and the visitor can still change each s
   await expect(story(page, 'publishing').getByRole('button', { name: /^(Play|Pause)/ })).toHaveCount(0);
   const networks = story(page, 'publishing').locator('[data-pick]');
   for (const network of await networks.all()) await network.click();
-  // The post always goes somewhere, so the one left stays on.
   await expect(networks.and(page.locator('[aria-pressed=true]'))).toHaveText(['TikTok']);
   const held = story(page, 'publishing').locator('.station-row.station-held');
   await stop(page, 'publishing', 'Publish').click();
@@ -135,7 +132,6 @@ test('the drawings on the page wait while a story plays', async ({ page }) => {
   await page.goto('/#app');
   const drawing = page.locator('#app [data-machine=app]');
   await drawing.hover();
-  // Read once: a retrying check would wait until the drawing had finished.
   expect(await drawing.getAttribute('class')).not.toMatch(/\bgo\b/);
   await stop(page, 'app', 'Pause').click();
   await expect(async () => {
@@ -155,7 +151,6 @@ test('the story waits while the post is held, then goes on from the day it was d
   await page.mouse.move(post.x + 20, post.y + 20);
   await page.mouse.down();
   await page.mouse.move(friday.x + 20, friday.y + 60, { steps: 4 });
-  // Longer than the whole step.
   await page.waitForTimeout(3000);
   await expect(step(page, 'app')).toHaveText('Plan');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
@@ -175,7 +170,6 @@ test('the networks and the time the visitor picks are used in the next steps', a
   await page.goto('/#publishing');
   await watch(page, 'publishing');
   const says = story(page, 'publishing').locator('[aria-live]');
-  // Before its lamp is lit a tap turns a network on, so wait for the lamps.
   await page.waitForTimeout(1900);
   await stop(page, 'publishing', 'Pause').click();
   await stop(page, 'publishing', 'Threads').click();
@@ -183,7 +177,6 @@ test('the networks and the time the visitor picks are used in the next steps', a
   await stop(page, 'publishing', 'Play').click();
   await expect(step(page, 'publishing')).toHaveText('Schedule', { timeout: 4000 });
 
-  // The bottom of the clock: from 15:00 to 18:00.
   await story(page, 'publishing').locator('.station-clock').click({ position: { x: 125, y: 225 } });
   await expect(says).toContainText("It's 18:00.", { timeout: 4000 });
 
@@ -191,7 +184,6 @@ test('the networks and the time the visitor picks are used in the next steps', a
   await expect(says).toContainText('Instagram is down.');
   const held = story(page, 'publishing').locator('.station-row.station-held');
   await story(page, 'publishing').locator('.station-raise:visible').click();
-  // Sooner than the film would have done it.
   await expect(held.getByText('Sent')).toHaveCSS('opacity', '1', { timeout: 1000 });
 });
 
@@ -203,7 +195,6 @@ test('the keyboard can take over: the story waits for it and keeps its place', a
   await page.keyboard.press('Tab');
   const time = story(page, 'publishing').getByRole('slider');
   await expect(time).toBeFocused();
-  // Longer than the whole step.
   await page.waitForTimeout(3200);
   await expect(step(page, 'publishing')).toHaveText('Schedule');
   await page.keyboard.press('ArrowRight');

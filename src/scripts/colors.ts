@@ -1,4 +1,3 @@
-// The visitor's colour. The one kept from last time is set in Page.astro, before the page is drawn.
 const root = document.documentElement;
 const picker = document.querySelector<HTMLElement>('.color-picker')!;
 const button = picker.querySelector('button')!;
@@ -14,7 +13,6 @@ for (const input of panel.querySelectorAll('input')) {
   input.addEventListener('change', () => {
     root.dataset.color = input.value;
     document.querySelector<HTMLLinkElement>('link[rel=icon]')!.href = `/favicon-${input.value}.svg`;
-    // Some browsers block storage. The colour still changes, but it is not kept.
     try {
       localStorage.setItem('color', input.value);
     } catch {}

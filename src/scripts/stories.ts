@@ -6,7 +6,6 @@ const toggles = [...document.querySelectorAll<HTMLElement>('.story-button')];
 const storyOf = (button: HTMLElement) => document.getElementById(button.getAttribute('aria-controls')!)!;
 const partOf = (button: HTMLElement) => button.closest('li')!;
 
-// Only the part on screen unrolls. The rest is as tall as it likes, below the fold.
 function roll(story: HTMLElement, open: boolean) {
   story.hidden = false;
   const seen = Math.min(story.offsetHeight, Math.max(innerHeight - story.getBoundingClientRect().top, 0));
@@ -39,10 +38,8 @@ function toggle(button: HTMLElement, open: boolean, animated = false) {
   for (const b of toggles) {
     const on = open && b === button;
     b.setAttribute('aria-expanded', String(on));
-    // Another story closing at the same moment closes at once, so only one thing moves.
     if (on || !storyOf(b).hidden) set(storyOf(b), on, animated && b === button);
   }
-  // Closing a story higher up would otherwise pull the page from under the visitor.
   scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
   history.replaceState(null, '', open ? `#${partOf(button).id}` : location.pathname);
 }

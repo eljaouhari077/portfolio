@@ -18,7 +18,6 @@ const usual = names.indexOf(root.dataset.down!);
 
 const isOn = (i: number) => picks[i].getAttribute('aria-pressed') === 'true';
 const on = () => [...picks.keys()].filter(isOn);
-/** The network that goes down is always one the post goes to. */
 const down = () => (isOn(usual) ? usual : on()[Math.floor(on().length / 2)]);
 
 const story = playStory(root, {
@@ -30,7 +29,6 @@ const story = playStory(root, {
   },
 });
 
-// Prepare: tap a network on or off.
 function choose(i: number, chosen: boolean) {
   picks[i].setAttribute('aria-pressed', String(chosen));
   for (const n of picks.keys()) {
@@ -38,13 +36,11 @@ function choose(i: number, chosen: boolean) {
       part.toggleAttribute('data-off', !isOn(n));
       part.classList.toggle('station-held', n === down());
     }
-    // Drawn last, so the tracks in use lie on top.
     if (isOn(n)) one('.station-lines').append(lines[n]);
   }
 }
 for (const [i, pick] of picks.entries()) {
   pick.addEventListener('click', () => {
-    // Before its lamp has lit up in the film, a tap means on.
     const dark = pick.querySelector('i')!.getAnimations().some((a) => 'animationName' in a);
     if (isOn(i) && !dark && on().length === 1) {
       if (!still.matches) pick.animate({ translate: ['0', '-5px', '5px', '0'] }, 250);
@@ -54,7 +50,6 @@ for (const [i, pick] of picks.entries()) {
   });
 }
 
-// Schedule: one turn of the clock is twelve hours.
 const clock = one('.station-clock');
 const slider = one<HTMLInputElement>('.station-clock input');
 let time = 0;
@@ -65,7 +60,6 @@ function clockText() {
 function turn(to: number) {
   time = ((Math.round(to) % 1440) + 1440) % 1440;
   root.style.setProperty('--chosen', String(time));
-  // In the film, the hands start up to six hours earlier.
   root.style.setProperty('--early', String(Math.max(0, time - 360)));
   slider.value = String(time);
   slider.setAttribute('aria-valuetext', clockText());
@@ -109,16 +103,13 @@ slider.addEventListener('input', () => {
   story.touch();
 });
 
-// Recover: raise the signal, and the copy goes on at once.
 for (const raise of raises) {
   raise.addEventListener('click', () => {
-    // The button disappears, so the focus moves to the picture around it.
     if (document.activeElement === raise) yard.focus({ preventScroll: true });
     root.toggleAttribute('data-raised', true);
     story.touch();
   });
 }
-// The tracks run from the wagon to the rows, so they depend on the width of the picture. The copies follow them.
 new ResizeObserver(() => {
   const { clientWidth: width, clientHeight: height } = yard;
   if (!width) return;

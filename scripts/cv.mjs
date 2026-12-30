@@ -11,7 +11,6 @@ const html = readFileSync(`${homedir()}/career-ops/output/cv-default.html`, 'utf
   .replace(/<div class="edu-location">Agadir<\/div>/, '')
   .replace(/<title>[^<]*<\/title>/, '<title>El Mahdi El Jaouhari - CV</title>');
 
-// This file is public, so stop if the CV's layout changed and something private got through.
 if (html.includes('Agadir')) throw new Error('The CV still names the city. Nothing was written.');
 const emails = new Set(html.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}\b/gi));
 if (/tel:|\+212/.test(html) || emails.size !== 1 || !emails.has(email)) {

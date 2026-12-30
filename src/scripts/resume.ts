@@ -7,10 +7,8 @@ const score = demo.querySelector('output')!;
 const bar = demo.querySelector<HTMLElement>('.resume-bar')!;
 const fixes = all('[data-fix]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-// Always in the order the visitor sees.
 const sections = all('[data-section]');
 
-// Each section slides from where it was to where the change put it.
 function slide(change: () => void) {
   const before = new Map(sections.map((section) => [section, section.getBoundingClientRect().top]));
   change();

@@ -105,7 +105,6 @@ test('the lines between parts reach the next drawing', async ({ page }) => {
       const shapes = [...element.closest('li')!.querySelectorAll<SVGGeometryElement>('.drawing path, .drawing rect, .drawing circle')];
       return shapes.some((shape) => {
         const { x, y } = end.matrixTransform(shape.getScreenCTM()!.inverse());
-        // Up to two pixels lower, for rounding.
         return [0, 2].some((lower) => shape.isPointInStroke(new DOMPoint(x, y + lower / shape.getScreenCTM()!.d)));
       });
     });

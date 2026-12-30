@@ -1,6 +1,5 @@
 import { defineConfig } from '@playwright/test';
 
-// Two worktrees can test at the same time.
 const port = process.env.TEST_PORT ?? 4329;
 
 export default defineConfig({

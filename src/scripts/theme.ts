@@ -1,4 +1,3 @@
-// The page follows the system until the visitor picks a theme. The first choice is made in Page.astro.
 const root = document.documentElement;
 const button = document.querySelector<HTMLElement>('.theme-button')!;
 const system = matchMedia('(prefers-color-scheme: dark)');
@@ -12,7 +11,6 @@ show(root.dataset.theme!);
 button.addEventListener('click', () => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   show(theme);
-  // Some browsers block storage. The button still works, but the choice is not kept.
   try {
     localStorage.setItem('theme', theme);
   } catch {}

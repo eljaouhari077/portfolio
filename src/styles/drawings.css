@@ -5,7 +5,6 @@
   overflow: visible;
 }
 
-/* The app: a post is planned, a message comes in, then the numbers grow. */
 .planned,
 .message {
   transform-box: fill-box;
@@ -27,7 +26,6 @@
   }
 }
 
-/* 173px is the gap between two posts, so each run ends on the picture it started from. */
 .post-out {
   opacity: 0;
 }
@@ -107,7 +105,6 @@
   }
 }
 
-/* Integrations: the app sends its post, and it arrives on one screen after the other. */
 .sender,
 .sent {
   transform-box: fill-box;
@@ -125,11 +122,9 @@
   }
 }
 
-/* Billing: the card goes in, the payment is accepted, then the receipt slides out in one quick move. */
 .go .payment {
   animation: payment 0.45s both cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* The line from above goes behind the receipt and the clamp, which are hidden at first. */
 [data-machine='billing'],
 [data-machine='production'] {
   position: relative;
@@ -152,7 +147,6 @@
   }
 }
 
-/* Keeping it running: a pipe leaks, a clamp stops it, and the pressure comes back. */
 .crack,
 .drop {
   opacity: 0;
@@ -206,7 +200,6 @@
   }
 }
 
-/* AI writing: the closest old posts rise first, then the new one is written. */
 .go .card {
   animation: card 0.5s calc(var(--n) * 0.12s) ease-in-out;
 }
@@ -245,7 +238,6 @@
   }
 }
 
-/* Team access: each person's rights are switched on, one after the other. */
 .go .right,
 .go .knob {
   animation: right 0.12s calc(0.15s + var(--n) * 0.13s) both;
@@ -274,7 +266,6 @@
   }
 }
 
-/* The tickets in "How I work with AI". */
 .tracks {
   display: block;
   width: 100%;
@@ -294,7 +285,6 @@
   visibility: hidden;
 }
 
-/* The badge swings from its nail. */
 .badge {
   transform-origin: 50% 7px;
 }
@@ -319,7 +309,6 @@
   }
 }
 
-/* The house in "How I work with AI". Its pen keeps the same width at every size. */
 .house {
   --pen: 4px;
 }
@@ -356,7 +345,6 @@
   fill: var(--color-accent);
   stroke: var(--color-on-accent);
 }
-/* So small that a dark outline would hide most of its colour in the dark theme. */
 .house .latch {
   fill: var(--color-accent);
 }
@@ -368,11 +356,9 @@
   stroke-width: calc(var(--pen) + 3px);
   stroke-linecap: butt;
 }
-/* The post comes up through the floor. */
 .house .beam {
   overflow: hidden;
 }
-/* The hole has to be in the middle of the wall. */
 .house .mouse {
   width: calc(100% + var(--pen) / 2);
 }
@@ -393,7 +379,6 @@
 .note {
   transform-origin: center;
 }
-/* A floor waits in its first frame, so the visitor does not see it repaired before it breaks. */
 @media (prefers-reduced-motion: no-preference) {
   :is(.go, .waits) .sag-left {
     animation: sag-left 1.5s both;
@@ -450,7 +435,6 @@
     transform: translateY(-46px);
   }
 }
-/* It gets to the cheese once, and the second time the hatch is in the way. */
 @keyframes visitor {
   from {
     transform: none;

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const ids = ['app', 'publishing'];
+const first = { app: 'Plan', publishing: 'Prepare', ai: 'Idea' };
 const story = (page: Page, id: string) => page.locator(`#${id}-story`);
 const stop = (page: Page, id: string, name: string) => story(page, id).getByRole('button', { name, exact: true });
 const step = (page: Page, id: string) => story(page, id).locator('[aria-current=step]');
@@ -21,7 +21,7 @@ const expectStill = async (page: Page, id: string) => {
 // Clicking for real would scroll the page to the button.
 const press = (page: Page, id: string) => open(page, id).evaluate((b: HTMLElement) => b.click());
 
-for (const id of ids) {
+for (const [id, title] of Object.entries(first)) {
   test(`the ${id} story plays by itself, stops at the end and plays again`, async ({ page }) => {
     test.setTimeout(45_000);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -33,7 +33,7 @@ for (const id of ids) {
     const captions = (await story(page, id).locator('[data-caption]').allTextContents()).map((caption) =>
       Object.entries(example).reduce((text, [gap, word]) => text.replace(gap, word), caption),
     );
-    expect(captions).toHaveLength(4);
+    expect(captions).toHaveLength(id === 'ai' ? 3 : 4);
     for (const caption of captions) {
       await expect(story(page, id).locator('[aria-live]')).toHaveText(caption, { timeout: 7000 });
       expect(await layout()).toEqual(before);
@@ -42,7 +42,7 @@ for (const id of ids) {
     await expect(again).toBeVisible({ timeout: 7000 });
     await expectStill(page, id);
     await again.click();
-    await expect(step(page, id)).toHaveText(id === 'app' ? 'Plan' : 'Prepare');
+    await expect(step(page, id)).toHaveText(title);
     await expect(stop(page, id, 'Pause')).toBeFocused();
   });
 }

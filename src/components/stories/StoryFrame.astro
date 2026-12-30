@@ -8,10 +8,12 @@ interface Props {
   steps: { title: string; caption: string; text: string }[];
   // How long each step plays.
   seconds: number[];
+  // Says that the picture can be touched.
+  hint?: string;
   class?: string;
   [data: `data-${string}`]: string;
 }
-const { steps, seconds, class: className, ...rest } = Astro.props;
+const { steps, seconds, hint = copy.touch, class: className, ...rest } = Astro.props;
 ---
 
 <div class:list={['played', className]} {...rest}>
@@ -24,7 +26,7 @@ const { steps, seconds, class: className, ...rest } = Astro.props;
   </p>
   <div class="played-window"><slot /></div>
   <div class="played-bar">
-    <p>{copy.touch}</p>
+    <p>{hint}</p>
     <button type="button" class="link" data-toggle><span>{copy.pause}</span><span>{copy.play}</span><span>{copy.again}</span></button>
   </div>
 </div>

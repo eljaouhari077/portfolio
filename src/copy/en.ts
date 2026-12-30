@@ -89,7 +89,6 @@ export const home = {
 export const story = {
   open: 'See how it works',
   close: 'Close',
-  hard: 'The hard part',
   pause: 'Pause',
   play: 'Play',
   again: 'Play again',

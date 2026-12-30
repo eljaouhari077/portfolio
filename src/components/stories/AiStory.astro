@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import '../../styles/ai-story.css';
+import StoryFrame from './StoryFrame.astro';
+import StoryScreen from './StoryScreen.astro';
+
+type Props = Extract<CollectionEntry<'stories'>['data'], { ai: unknown }>;
+const { steps, ai } = Astro.props;
+
+type Piece = { phrase: string } | { word: string; n: number };
+const words = (text: string) => text.split(/(?<=\s)/).filter(Boolean);
+const ideas = ai.ideas.map(({ name, old, post }) => {
+  const [start, cut, end] = post.split(/[[\]]/);
+  // Phrases and loose words, in order. The words are written one after another.
+  let n = 0;
+  const pieces = start.split(/(?={)|(?<=})/).flatMap((text): Piece[] =>
+    text.startsWith('{') ? [{ phrase: text.slice(1, -1) }] : words(text).map((word) => ({ word, n: n++ })),
+  );
+  return {
+    name,
+    old: old.map((text) => text.split(/[{}]/)),
+    pieces,
+    written: n,
+    cut: words(cut).map((word) => ({ word, n: n++ })),
+    last: end.trim().slice(1, -1),
+  };
+});
+---
+
+<StoryFrame steps={steps} seconds={[2.3, 3.9, 5.8]} class="ai-story" hint={ai.hint}>
+  <StoryScreen steps={[0]} class="ai-start">
+    {ideas.map(({ name }, i) => <button type="button" class="ai-idea" aria-pressed={i === 0 ? 'true' : 'false'} data-travels={i === 0} data-choose data-touch>{name}</button>)}
+  </StoryScreen>
+  <StoryScreen steps={[1]} class="ai-examples">
+    <div class="ai-top" aria-hidden="true"><p class="ai-idea" data-travels data-name>{ideas[0].name}</p><p class="ai-label fades">{ai.oldPosts}</p></div>
+    {ideas.map(({ old }, i) => (
+      <div class="ai-old" hidden={i > 0} aria-hidden="true">
+        {old.map(([before, phrase, after], n) => <p style={`--n:${n}`}>{before}<mark data-text={phrase} data-from>{phrase}</mark>{after}</p>)}
+        <svg class="ai-pen" viewBox="0 0 48 48" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round">
+          <path d="M3 45L8 32L16 40Z" fill="var(--color-accent)" />
+          <path d="M8 32L16 40L23 37L11 25Z" fill="var(--color-paper)" />
+          <path d="M11 25L23 37L44 16Q47 13 44 10L38 4Q35 1 32 4Z" fill="var(--color-accent)" />
+        </svg>
+      </div>
+    ))}
+  </StoryScreen>
+  <StoryScreen steps={[2]} class="ai-result">
+    <div class="ai-top" aria-hidden="true"><p class="ai-idea" data-travels data-name>{ideas[0].name}</p><p class="ai-label fades">{ai.newPost}</p></div>
+    {ideas.map(({ pieces, written, cut, last }, i) => (
+      <div class="ai-new" style={`--written:${written}`} hidden={i > 0} aria-hidden="true">
+        <div class="ai-post">
+          <p>{pieces.map((piece) => ('phrase' in piece ? <mark data-to>{piece.phrase}</mark> : <span style={`--n:${piece.n}`}>{piece.word}</span>))}<mark data-to>{last}</mark></p>
+          {/* The same post before it was shortened. Only the words that get cut show. */}
+          <p class="ai-long">{pieces.map((piece) => ('phrase' in piece ? <mark>{piece.phrase}</mark> : <span>{piece.word}</span>))}<s>{cut.map(({ word, n }) => <span style={`--n:${n}`}>{word}</span>)}</s>{' '}<mark data-pushed>{last}</mark></p>
+        </div>
+      </div>
+    ))}
+  </StoryScreen>
+</StoryFrame>
+<p class="ai-note">{ai.note}</p>
+<noscript>
+  <style>
+    .ai-note {
+      display: none;
+    }
+  </style>
+</noscript>
+<script>
+  import '../../scripts/ai-story';
+</script>

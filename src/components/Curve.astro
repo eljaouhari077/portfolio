@@ -20,7 +20,7 @@ const thing = things[above];
 if (!thing) throw new Error(`Nothing to pass on from "${above}"`);
 ---
 
-<div class="curve h-24" aria-hidden="true">
+<div class="curve h-20 sm:h-24" aria-hidden="true">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <path data-line d={`M${from} 0C${from} 60 ${to} 40 ${to} 100`} stroke="var(--color-ink)" vector-effect="non-scaling-stroke"></path>
     <g data-thing stroke={thing.fill === accent ? 'var(--color-on-accent)' : undefined} style="display:none">

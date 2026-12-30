@@ -25,28 +25,28 @@ const storyOf = (name: string) => stories.get(`en/${name}`);
 }
 {
   facts && (
-    <ul class="mt-10 flex border-y-3 text-[clamp(17px,5.4vw,40px)] font-black tracking-[-0.03em] sm:mt-6.5">
+    <ul class="mt-7 flex border-y-3 text-[clamp(17px,5.4vw,40px)] font-black tracking-[-0.03em] sm:mt-6.5">
       {facts.map((fact) => <li class="flex-auto py-3 not-first:border-l-3 not-first:pl-3.5 sm:flex-1 sm:py-4 sm:not-first:pl-6.5">{fact}</li>)}
     </ul>
   )
 }
-<ol class="mt-14 sm:mt-10">
+<ol class="mt-10 sm:mt-10">
   {parts.map((part) => ({ ...part, story: storyOf(part.drawing) })).map((part, i) => (
     <li id={part.story && part.drawing} class="scroll-mt-24">
       {i > 0 && <Curve toRight={i % 2 === 1} from={parts[i - 1].drawing} />}
-      <div class="grid items-center gap-5 py-3 max-sm:min-h-[calc(100svh-12rem)] max-sm:content-center max-sm:gap-12 max-sm:py-10 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
+      <div class="grid items-center gap-5 py-3 max-sm:gap-7 md:grid-cols-2 md:gap-16" data-hover data-autoplay>
         <Drawing
           name={part.drawing}
           class={`sm:w-[72%] md:w-full md:max-w-[480px] ${i % 2 ? 'ml-auto md:order-2' : ''}`}
         />
         <div class:list={[i % 2 === 1 && 'md:order-1']}>
           <h4 id={part.story && `${part.drawing}-title`} class="text-[clamp(38px,12vw,52px)] sm:text-[clamp(32px,5vw,52px)]">{part.title}</h4>
-          <p class="mt-6 text-xl leading-normal sm:hidden">{part.short}</p>
+          <p class="mt-4 text-xl leading-normal sm:hidden">{part.short}</p>
           <p class="mt-4 max-w-[30em] text-lg max-sm:hidden">{part.text}</p>
           {part.story && (
             <button
               type="button"
-              class="story-button link mt-6 max-sm:text-lg sm:mt-2 cursor-pointer"
+              class="story-button link mt-3 max-sm:text-lg sm:mt-2 cursor-pointer"
               aria-expanded="false"
               aria-controls={`${part.drawing}-story`}
               aria-describedby={`${part.drawing}-title`}

@@ -24,6 +24,7 @@ export const home = {
     ],
     // The small phone drawing has room for one short word per stop.
     tracks: {
+      plans: ['v1', 'v2', 'v3'],
       tickets: ['Choose columns', 'Create the file', 'Email the link', 'Delete old files'],
       fails: 'fails',
       passes: 'passes',

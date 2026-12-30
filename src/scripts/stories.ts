@@ -10,10 +10,10 @@ const partOf = (button: HTMLElement) => button.closest('li')!;
 function roll(story: HTMLElement, open: boolean) {
   story.hidden = false;
   const seen = Math.min(story.offsetHeight, Math.max(innerHeight - story.getBoundingClientRect().top, 0));
-  const flat = { height: '0', paddingBlock: '0', overflow: 'clip' };
-  const full = { height: `${seen}px`, overflow: 'clip' };
+  const flat = { marginBlock: '0', borderBlockWidth: '0', height: '0', paddingBlock: '0', overflow: 'clip' };
+  const full = { height: `${open ? seen : story.offsetHeight}px`, overflow: 'clip' };
   const animation = story.animate(open ? [flat, full] : [full, flat], {
-    duration: open ? 550 : 260,
+    duration: open ? 550 : 500,
     easing: open ? 'cubic-bezier(.3,0,.15,1)' : 'cubic-bezier(.4,0,.6,1)',
   });
   rolls.set(story, animation);
@@ -56,9 +56,9 @@ function toggle(button: HTMLElement, open: boolean, animated = false) {
 for (const button of toggles) {
   button.addEventListener('click', () => toggle(button, button.getAttribute('aria-expanded') === 'false', true));
   storyOf(button).querySelector('[data-close]')!.addEventListener('click', () => {
-    toggle(button, false);
+    toggle(button, false, true);
     button.focus({ preventScroll: true });
-    partOf(button).scrollIntoView({ behavior: 'instant' });
+    partOf(button).scrollIntoView({ behavior: still.matches ? 'instant' : 'smooth' });
   });
 }
 

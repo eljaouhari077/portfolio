@@ -22,6 +22,27 @@ test('a story opens in place and closes from its end, back at its part', async (
   await expect(open).toBeFocused();
 });
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`the bottom Close button respects motion preferences (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/#app');
+    const panel = page.locator('#app-story');
+    const close = panel.locator('[data-close]');
+    await close.scrollIntoViewIfNeeded();
+    const state = await close.evaluate((button: HTMLElement) => {
+      const story = button.closest('section')!;
+      const before = scrollY;
+      button.click();
+      return { hidden: story.hidden, animating: story.getAnimations().length > 0, jumped: scrollY !== before };
+    });
+    if (reducedMotion === 'reduce') expect(state.hidden).toBe(true);
+    else expect(state).toEqual({ hidden: false, animating: true, jumped: false });
+    await expect(panel).toBeHidden();
+    await expect(page.locator('#app-title')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#app .story-button')).toBeFocused();
+  });
+}
+
 test('the address of an open story opens it again', async ({ page }) => {
   await page.goto('/');
   await part(page).getByRole('button', { name: 'See how it works' }).click();

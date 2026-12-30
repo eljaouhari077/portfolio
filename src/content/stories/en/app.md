@@ -14,10 +14,11 @@ steps:
     text: "Authors could track how each post did over its first week."
 app:
   post: Fresh bread
-  days: [Mon, Tue, Wed, Thu, Fri]
+  days: [Monday, Tuesday, Wednesday, Thursday, Friday]
+  move: "Move the post to {day}"
   you: You
   teammate: Your teammate
   question: Do you have rye?
-  answer: "Yes, every Friday"
+  answers: ["Yes, every Friday", "Not yet, but soon"]
   firstDay: Day 1
 ---

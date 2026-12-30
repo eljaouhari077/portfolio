@@ -80,6 +80,7 @@
 }
 .played-window {
   position: relative;
+  overflow: clip;
   min-height: 400px;
   padding: 10px;
   border: 3px solid var(--color-line);
@@ -99,18 +100,30 @@
     opacity: 0;
   }
 }
-.played-button {
-  display: block;
+.played-screen:focus-visible {
+  outline-offset: -6px;
+}
+.played-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 44px;
-  margin: 4px 0 0 auto;
+  margin-top: 4px;
+}
+.played-bar p {
+  color: var(--color-quiet);
+  font-size: 15px;
+}
+.played-bar button {
   cursor: pointer;
 }
-.played-button span {
+.played-bar span {
   display: none;
 }
-[data-state='playing'] .played-button span:nth-child(1),
-[data-state='paused'] .played-button span:nth-child(2),
-[data-state='ended'] .played-button span:nth-child(3) {
+[data-state='playing'] .played-bar span:nth-child(1),
+[data-state='paused'] .played-bar span:nth-child(2),
+[data-state='ended'] .played-bar span:nth-child(3) {
   display: inline;
 }
 @media (min-width: 48rem) {
@@ -160,26 +173,53 @@
 .app-days > * + * {
   border-left: 2px solid var(--color-faint);
 }
+.app-days button {
+  cursor: pointer;
+}
+.app-days [data-over] {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
 .app-week .app-post {
   position: absolute;
   top: 34px;
-  left: calc(60% + var(--side));
+  left: calc(var(--sync, 3) * 20% + var(--side));
   width: calc(20% - var(--side) * 2);
   height: min(62%, 150px);
   font-size: 13px;
   text-align: center;
 }
 .app-plan .app-post {
-  left: calc(20% + var(--side));
+  left: calc(var(--plan, 1) * 20% + var(--side));
+}
+.app-week .app-post[data-touch] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+/* Only on the screen in view: a hidden week must already be in place when the post arrives. */
+[data-now] .app-days {
+  transition: margin 0.4s cubic-bezier(0.3, 0, 0.15, 1);
+}
+[data-now] .app-week .app-post {
+  transition: 0.4s cubic-bezier(0.3, 0, 0.15, 1);
+  transition-property: top, left, width, height, translate, rotate;
+}
+[data-now] .app-teammate .app-week .app-post {
+  transition-delay: 0.3s;
+}
+.app-week .app-post[data-held] {
+  rotate: -2deg;
+  cursor: grabbing;
+  transition: none;
 }
 /* The post starts under the days, which leave room for it until it has a place. */
 [data-now].app-plan .app-days {
   animation:
     played-in 0.35s,
-    app-room 0.7s 1.1s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+    app-room 0.6s 0.8s cubic-bezier(0.3, 0, 0.15, 1) backwards;
 }
 [data-now].app-plan .app-post {
-  animation: app-planned 0.7s 1.1s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+  animation: app-planned 0.6s 0.8s cubic-bezier(0.3, 0, 0.15, 1) backwards;
 }
 @keyframes app-room {
   from {
@@ -205,14 +245,14 @@
   font-weight: 800;
 }
 [data-now].app-sync .app-post {
-  animation: app-moved 0.6s 1.5s cubic-bezier(0.3, 0, 0.15, 1) backwards;
+  animation: app-moved 0.5s 1.1s cubic-bezier(0.3, 0, 0.15, 1) backwards;
 }
 [data-now].app-sync .app-teammate .app-post {
-  animation-delay: 1.85s;
+  animation-delay: 1.4s;
 }
 @keyframes app-moved {
   from {
-    left: calc(20% + var(--side));
+    left: calc(var(--plan, 1) * 20% + var(--side));
   }
 }
 
@@ -233,24 +273,51 @@
   font-weight: 700;
   transform-origin: 0 100%;
 }
-.app-answer {
+.app-answers {
+  display: grid;
+  gap: 10px;
+}
+.app-answers .app-bubble {
   justify-self: end;
-  border-radius: 16px 16px 3px;
+  border-style: dashed;
+  border-radius: 16px;
+  transform-origin: 100% 100%;
+  cursor: pointer;
+}
+.app-answers [aria-pressed='true'] {
+  border-style: solid;
+  border-bottom-right-radius: 3px;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  transform-origin: 100% 100%;
 }
 [data-now] .app-bubble {
-  animation: app-said 0.35s 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation: app-said 0.3s 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
 }
-[data-now] .app-answer {
-  animation-delay: 2.3s;
+[data-now] .app-answers .app-bubble {
+  animation-delay: 1.1s;
+}
+[data-now] .app-answers [aria-pressed='true'] {
+  animation:
+    app-said 0.3s 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards,
+    app-picked 0.2s 1.9s backwards;
 }
 @keyframes app-said {
   from {
     opacity: 0;
     transform: scale(0.6);
   }
+}
+@keyframes app-picked {
+  from {
+    border-style: dashed;
+    border-radius: 16px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+/* What the visitor touched goes straight to where they put it. */
+[data-touched] [data-now] :is(.app-days, .app-post, .app-answers *, .app-bubble) {
+  animation: none;
 }
 
 .app-measure {
@@ -280,11 +347,19 @@
   transform-origin: bottom;
 }
 [data-now] .app-chart i {
-  animation: app-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1s + var(--n) * 0.22s) backwards;
+  animation: app-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.6s + var(--n) * 0.15s) backwards;
 }
 @keyframes app-grow {
   from {
     transform: scaleY(0);
+  }
+}
+@media (hover: hover) {
+  .app-days button:hover {
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+  .app-answers .app-bubble:hover {
+    border-style: solid;
   }
 }
 @media (min-width: 48rem) {
@@ -320,6 +395,12 @@
 }
 
 /* Publishing: a post on a wagon rolls through a station, where the line splits into one track per network. */
+/* The time on the clock, in minutes, and the hours and minutes it shows. */
+@property --time {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 900;
+}
 @property --hour {
   syntax: '<integer>';
   inherits: false;
@@ -331,15 +412,20 @@
   --train: 104px;
   --at: 10px;
   --go: cubic-bezier(0.5, 0, 0.2, 1);
+  --chosen: 900;
+  --early: 540;
 }
 .station .played-window {
   padding: 0;
-  overflow: clip;
 }
 .station .played-screen {
   position: relative;
-  transition: 1s var(--go);
+  transition: 0.8s var(--go);
   transition-property: translate, visibility;
+}
+/* Visible at once, or it could not take the focus from the screen before. */
+.station .played-screen[data-now] {
+  transition-property: translate;
 }
 .station .played-screen:has(~ [data-now]) {
   translate: -100%;
@@ -417,7 +503,7 @@
   height: 3.4em;
 }
 [data-step='0'] .station-slot .station-photo {
-  animation: station-photo 0.7s 0.9s var(--go) backwards;
+  animation: station-photo 0.6s 0.6s var(--go) backwards;
 }
 @keyframes station-photo {
   from {
@@ -430,7 +516,7 @@
 .station-wheel {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 1s var(--go);
+  transition: transform 0.8s var(--go);
 }
 .station-wheel path {
   stroke-width: 4;
@@ -452,25 +538,39 @@
   font-size: 18px;
   font-weight: 700;
 }
-.station-board li {
+.station-board button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: calc(100% + 12px);
   height: 39px;
+  margin-inline: -6px;
+  padding-inline: 6px;
+  cursor: pointer;
 }
-.station-board li + li {
+.station-board button + button {
   border-top: 2px solid var(--color-quiet);
 }
-.station-board li::after {
-  content: '';
+.station-board button:focus-visible {
+  outline-color: var(--color-paper);
+  outline-offset: -3px;
+}
+.station-board i {
   width: 16px;
   height: 16px;
   border-radius: 50%;
+  background: var(--color-quiet);
+  transition: 0.15s;
+}
+.station-board [aria-pressed='true'] i {
   background: var(--color-accent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
-[data-now] .station-board li::after {
-  animation: station-lamp 0.25s calc(1.8s + var(--n) * 0.16s) backwards;
+.station-board [aria-pressed='false'] {
+  font-weight: 500;
+}
+[data-now] .station-board:not(:has(:focus-visible)) [aria-pressed='true']:not([data-touched]) i {
+  animation: station-lamp 0.2s calc(1.2s + var(--n) * 0.1s) backwards;
 }
 @keyframes station-lamp {
   from {
@@ -480,25 +580,56 @@
 }
 
 .station-platform {
+  --time: var(--chosen);
   justify-items: center;
   align-content: start;
 }
 .station-clock {
+  position: relative;
   width: 190px;
   margin-top: 8px;
-  overflow: visible;
+  border-radius: 50%;
   transform-origin: 50% 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.station-clock:active {
+  cursor: grabbing;
+}
+.station-clock svg {
+  display: block;
+  overflow: visible;
+}
+/* For the keyboard and screen readers. The pointer turns the clock itself. */
+.station-clock input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.station-clock:has(:focus-visible) {
+  outline: 3px solid var(--color-focus);
 }
 .station-hours,
-.station-minutes {
+.station-minutes,
+.station-knob {
   transform-origin: 110px 110px;
 }
 .station-hours {
-  transform: rotate(450deg);
+  transform: rotate(calc(var(--time) * 0.5deg));
+}
+.station-minutes {
+  transform: rotate(calc(var(--time) * 6deg));
+}
+/* Where the hour hand will be when it is time. */
+.station-knob {
+  transform: rotate(calc(var(--chosen) * 0.5deg));
 }
 .station-time {
-  --hour: 15;
-  counter-reset: hour var(--hour);
+  /* Rounded, because it is a whole number: the half hour less makes it round down. */
+  --hour: calc((var(--time) - 29.5) / 60);
+  counter-reset: hour var(--hour) minute calc(var(--time) - var(--hour) * 60);
   margin-top: 4px;
   font-size: 44px;
   font-weight: 900;
@@ -507,33 +638,17 @@
   font-variant-numeric: tabular-nums;
 }
 .station-time::after {
-  content: counter(hour, decimal-leading-zero) ':00';
+  content: counter(hour, decimal-leading-zero) ':' counter(minute, decimal-leading-zero);
 }
-[data-now] .station-hours {
-  animation: station-hours 1.8s 1.2s linear backwards;
+.station:not([data-touched]) [data-now].station-platform {
+  animation: station-time 1.2s 0.9s linear backwards;
 }
-[data-now] .station-minutes {
-  animation: station-minutes 1.8s 1.2s linear backwards;
-}
-[data-now] .station-time {
-  animation: station-time 1.8s 1.2s steps(6) backwards;
-}
-[data-now] .station-clock {
-  animation: station-rings 0.45s 3s;
-}
-@keyframes station-hours {
-  from {
-    transform: rotate(270deg);
-  }
-}
-@keyframes station-minutes {
-  from {
-    transform: rotate(-2160deg);
-  }
+.station:not([data-touched]) [data-now] .station-clock {
+  animation: station-rings 0.4s 2.1s;
 }
 @keyframes station-time {
   from {
-    --hour: 9;
+    --time: var(--early);
   }
 }
 @keyframes station-rings {
@@ -612,6 +727,18 @@
   bottom: 7px;
   height: 40px;
 }
+/* The signal of the network that is down can be touched while its copy waits. */
+.station-raise {
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--stop) + var(--wait) / 2 - 26px);
+  bottom: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  visibility: hidden;
+  cursor: pointer;
+}
 .station-main {
   bottom: calc(var(--rail) - 4px);
   left: 18px;
@@ -647,6 +774,18 @@
   offset-distance: 100%;
   offset-rotate: 0deg;
 }
+.station-lines [data-off] path {
+  stroke: var(--color-faint);
+}
+.station-lines [data-off] path + path {
+  stroke: var(--color-paper);
+}
+.station-row[data-off] {
+  color: var(--color-quiet);
+}
+.station :is(.station-copy[data-off], .station-row[data-off] :is(.station-signal, .station-status > *)) {
+  visibility: hidden;
+}
 .station-copy .station-photo {
   border: 0;
 }
@@ -655,37 +794,38 @@
   visibility: hidden;
 }
 
-/* Publish: the signal goes up, and one copy runs along each track. The held one stops at its own signal. */
-[data-step='2'] .station-held .station-arm {
+/* Publish: the signal goes up, and one copy runs along each track. The held one stops at its own signal.
+   Without motion, it also waits there in Recover until the visitor raises that signal. */
+:is([data-step='2'], [data-still][data-step='3']:not([data-raised])) .station-held .station-arm {
   transform: none;
 }
-[data-step='2'] .station-held .station-sent {
+:is([data-step='2'], [data-still][data-step='3']:not([data-raised])) .station-held .station-sent {
   visibility: hidden;
 }
-[data-step='2'] .station-held .station-waiting {
+:is([data-step='2'], [data-still][data-step='3']:not([data-raised])) .station-held .station-waiting {
   visibility: visible;
 }
-[data-step='2'] .station-copy.station-held {
+:is([data-step='2'], [data-still][data-step='3']:not([data-raised])) .station-copy.station-held {
   offset-distance: calc(100% - var(--wait));
 }
 [data-step='2'] .station-main .station-arm {
-  animation: station-raise 0.4s 1.2s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation: station-raise 0.3s 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
 }
 [data-step='2'] .station-post {
-  animation: station-leave 1.6s;
+  animation: station-shown 1.2s;
 }
 [data-step='2'] .station-copy {
-  animation: station-ride 1.3s calc(1.6s + var(--n) * 0.16s) cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation: station-ride 1.1s calc(1.2s + var(--n) * 0.1s) cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }
 [data-step='2'] .station-status > * {
-  animation: played-in 0.2s calc(2.8s + var(--n) * 0.16s) backwards;
+  animation: played-in 0.2s calc(2.2s + var(--n) * 0.1s) backwards;
 }
 @keyframes station-raise {
   from {
     transform: none;
   }
 }
-@keyframes station-leave {
+@keyframes station-shown {
   from,
   to {
     visibility: visible;
@@ -707,19 +847,25 @@
 
 /* Recover: the others step back while the held copy waits for its signal, then goes on. */
 [data-step='3'] :is(.station-row, .station-copy, .station-lines g):not(.station-held) {
-  animation: station-back 4.7s;
+  animation: station-back 3.5s;
 }
 [data-step='3'] .station-held .station-arm {
-  animation: station-raise 0.4s 2.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  animation: station-raise 0.3s 2s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
 }
 [data-step='3'] .station-copy.station-held {
-  animation: station-goes 0.9s 3.4s var(--go) backwards;
+  animation: station-goes 0.7s 2.3s var(--go) backwards;
 }
 [data-step='3'] .station-held .station-sent {
-  animation: station-arrived 0.2s 4.2s backwards;
+  animation: station-arrived 0.2s 2.9s backwards;
 }
 [data-step='3'] .station-held .station-waiting {
-  animation: station-leave 4.2s;
+  animation: station-shown 2.9s;
+}
+[data-step='3'] .station-held .station-raise {
+  animation: station-shown 2s;
+}
+[data-still][data-step='3']:not([data-raised]) .station-held .station-raise {
+  visibility: visible;
 }
 /* Its own name: under one it already had in the step before, it would count as over. */
 @keyframes station-arrived {
@@ -736,6 +882,34 @@
 @keyframes station-goes {
   from {
     offset-distance: calc(100% - var(--wait));
+  }
+}
+/* The visitor raised it: the same movements, from now. */
+[data-raised][data-step='3'] .station-yard :is(.station-row, .station-lines g, .station-copy, .station-arm, .station-status > *, .station-raise) {
+  animation: none;
+}
+[data-raised] :is(.station-row, .station-copy, .station-lines g) {
+  transition:
+    opacity 0.3s 0.8s,
+    offset-distance 0.7s 0.2s var(--go);
+}
+[data-raised] .station-held .station-arm {
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-raised] .station-held .station-sent {
+  transition: opacity 0.2s 0.8s;
+}
+[data-raised] .station-held .station-waiting {
+  transition: visibility 0s 0.8s;
+}
+@media (hover: hover) {
+  .station-board button:hover i,
+  .station-clock:hover .station-knob {
+    box-shadow: 0 0 0 4px var(--color-quiet);
+    stroke-width: 9;
+  }
+  .station-raise:hover {
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
   }
 }
 
@@ -809,7 +983,7 @@
     transition: none !important;
     animation: none !important;
   }
-  .played-button {
+  .played-bar button {
     display: none;
   }
 }
